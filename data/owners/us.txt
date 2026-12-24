@@ -72,7 +72,7 @@ NASDAQ:BRKR: laukien{Frank Laukien; US} 26f
 NASDAQ:CELH: pepsico 11
 NASDAQ:DKNG: robins{Jason Robins; US} fC
 NASDAQ:MORN: mansueto{Joe Mansueto; US} 36f
-NYSE:MGM: iac{IAC (Barry Diller); US; pvu} 24
+NYSE:MGM: =NASDAQ:PPLI 24
 NYSE:LEVI: haas{Haas family; US} 60/90f
 NASDAQ:WYNN: fertitta{Tilman Fertitta; US} 13
 NASDAQ:DUOL: vonahn{Luis von Ahn and Severin Hacker; US} fC
@@ -108,4 +108,4 @@ NYSE:BAP: romero{Romero family; PE} 13f
 NYSE:ONON: on_founders{On's founders and co-CEOs; CH} fC
 NYSE:TX: techint{Techint (Rocca family); IT; pvu} 62f
 OTC:LKNCY: centurium{Centurium Capital; CN; fund} C
-NASDAQ:ANT: anthropic_cofounders{Anthropic's co-founders; US} -/50.1f     # one Class F share, 50.1% of the votes
+NASDAQ:ANT: anthropic_cofounders{Anthropic's co-founders; US} 12.8/50.1f     # about 240 million shares each; one Class F share carries 50.1% of the votes

@@ -69,7 +69,6 @@ NSE:KEI: gupta_kei{Anil Gupta family (KEI); IN} 35f
 NSE:FORCEMOT: firodia{Abhay Firodia family; IN} 61.6f
 NSE:ANGELONE: thakkar{Dinesh Thakkar family; IN} 29f
 NSE:CRAFTSMAN: ravi_craftsman{Srinivasan Ravi family; IN} 48.7f
-NSE:IRCTC: gov_in 62.4
 NSE:MINDSPACE.RR: raheja_k{K Raheja Corp; IN; pvu} 64f
 NSE:EXIDEIND: raheja_exide{Rajan Raheja group (Chloride Eastern); IN} 46f
 NSE:PAGEIND: genomal{Genomal family; IN} 42.9f

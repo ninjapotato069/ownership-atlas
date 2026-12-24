@@ -1,0 +1,97 @@
+# Companies of the hand-built atlas whose controlling holder had not been recorded: until December 2026 the app called
+# them ownerless. Same format as the other files; stakes as last published by October 2026, rounded.
+
+# ---- founders and families with most of the votes, or with an effective block ----
+NASDAQ:PLTR: palantir_founders{Alex Karp, Peter Thiel and Stephen Cohen; US} 9/49.9f
+NASDAQ:SHOP: lutke{Tobi Lütke; CA} 6/40f
+NASDAQ:IBKR: peterffy{Thomas Peterffy; US} 68fC
+NYSE:NET: cloudflare_founders{Matthew Prince and Michelle Zatlyn; US} 11/48f
+NASDAQ:ABNB: airbnb_founders{Brian Chesky, Nathan Blecharczyk and Joe Gebbia; US} 27/78f
+NASDAQ:DDOG: datadog_founders{Olivier Pomel and Alexis Lê-Quôc; US} 6/38f
+NASDAQ:APP: applovin_founders{Adam Foroughi and partners (AppLovin); US} fC
+NASDAQ:CRWV: coreweave_founders{Michael Intrator, Brian Venturo and Brannin McBee; US} 15/60f
+NYSE:FIG: dylan_field{Dylan Field; US} 12/74f
+NYSE:CRCL: allaire{Jeremy Allaire; US} 7/23f
+NASDAQ:WDAY: workday_founders{Dave Duffield and Aneel Bhusri; US} 20/68f
+NASDAQ:TEAM: atlassian_founders{Mike Cannon-Brookes and Scott Farquhar; AU} 39/86f
+NASDAQ:OKTA: okta_founders{Todd McKinnon and Frederic Kerrest; US} 5/36f
+NASDAQ:ZM: eric_yuan{Eric Yuan; US} 8/31f
+NASDAQ:DBX: drew_houston{Drew Houston; US} 29/77f
+NASDAQ:GTLB: sijbrandij{Sid Sijbrandij; US} 14/46f
+NYSE:COMP: reffkin{Robert Reffkin; US} 3/27f
+NYSE:SN: wang_xuning{Wang Xuning; CN} 40f
+NYSE:HLI: hl_trust{Houlihan Lokey employees (voting trust); US} 22/74
+NYSE:AOS: aosmith_fam{Smith family (A. O. Smith); US} C
+NYSE:HCA: frist{Frist family; US} 29f
+NYSE:BX: schwarzman{Stephen Schwarzman and partners (Blackstone); US} 19fC
+NASDAQ:TPG: tpg_partners{TPG partners; US} fC
+AMEX:ET: warren_kelcy{Kelcy Warren; US} 10fC
+NYSE:MANU: glazer{Glazer family; US} 48/68f
+TSX:BBD.A: bombardier_fam{Bombardier and Beaudoin family; CA} 12fC
+TSX:TECK.A: keevil{Keevil family; CA} fC
+EURONEXT:ABI: abi_holders{Belgian founding families and the 3G partners; BE} 42fC
+EURONEXT:EN: bouygues_fam{Bouygues family (SCDM); FR} 28/30f
+EURONEXT:RI: ricard{Ricard family; FR} 14/21f
+XETR:HEI: merckle{Merckle family; DE} 29f
+XETR:SHA0: schaeffler_fam{Schaeffler family; DE} 79f
+TSE:9983: yanai_fam{Yanai family; JP} 43f
+SGX:O39: lee_ocbc{Lee family (OCBC); SG} 27f
+SGX:J36: keswick{Keswick family and the 1947 Trust; GB} fC
+NASDAQ:GRAB: anthony_tan{Anthony Tan; SG} 3/62f
+HKEX:625: chris_xu{Chris Xu; SG} fC
+HKEX:9863: zhu_jiangming{Zhu Jiangming and partners (Leapmotor); CN} 24f
+HKEX:9868: he_xiaopeng{He Xiaopeng; CN} 19/69f
+HKEX:288: wan_long{Wan Long and managers (WH Group); CN} 35f
+HKEX:656: guo_guangchang{Guo Guangchang; CN} 73f
+HKEX:148: cheung_kb{Cheung family (Kingboard); HK} 43f
+SZSE:002493: li_shuirong{Li Shuirong (Rongsheng); CN} 52f
+KRX:006260: koo_ls{Koo family (LS); KR} 32f
+KRX:259960: chang_krafton{Chang Byung-gyu; KR} 15f
+NSE:NAUKRI: bikhchandani{Sanjeev Bikhchandani and partners; IN} 37.6f
+NSE:SRF: bharat_ram{Arun Bharat Ram family; IN} 50f
+NSE:SHRIRAMFIN: shriram_trust{Shriram Ownership Trust; IN} 20f
+NSE:AUBANK: agarwal_au{Sanjay Agarwal family (AU Bank); IN} 23f
+NSE:UPL: shroff_upl{Jai Shroff family; IN} 33f
+NSE:URBANCO: urban_founders{Abhiraj Singh Bhal and co-founders (Urban Company); IN} 20f
+NSE:M&M: mahindra_fam{Mahindra family; IN} 18.5fC
+NYSE:KEN: idan_ofer{Idan Ofer; IL} 62f
+TSX:FFH: watsa{Prem Watsa; CA} 9/43f
+OMXCOP:DEMANT: demant_found{William Demant Foundation; DK} 57f
+
+# ---- parents and funds ----
+HKEX:992: legend_holdings 31
+SSE:600690: haier_group{Haier Group (owned by its employees); CN; pvu} 35
+MYX:IHH: =TSE:8031 33
+NSE:STARHEALTH: westbridge{WestBridge Capital; IN; fund} 40
+NSE:ICICIAMC: =NSE:ICICIBANK 53
+HKEX:220: =TWSE:1216 71
+SIX:SMG: tx_group{TX Group; CH; pvu} 24, ringier{Ringier; CH; pvu} 21, mobiliar{Swiss Mobiliar; CH} 21
+TWSE:6505: wang_fpg C
+
+# ---- who stands behind the parent companies (names in quotes, as they appear in the atlas) ----
+"IHO Beteiligungs": schaeffler_fam 100f
+"KKCG": komarek{Karel Komárek; CZ} 100f
+"Tilaris Group": strnad{Michal Strnad; CZ} 100f
+"Interros": interros_fam 100f
+"Basic Element": deripaska{Oleg Deripaska; RU} 100f
+"NantWorks": soon_shiong{Patrick Soon-Shiong; US} 100f
+"Fine Properties": villar{Manuel Villar family; PH} 100f
+"Corporación América": eurnekian{Eduardo Eurnekian family; AR} 100f
+"K Raheja Corp": raheja_fam{Raheja family (K Raheja Corp); IN} 100f
+"Penske Corporation": penske_fam{Roger Penske; US} fC
+"Holtzbrinck Publishing Group": holtzbrinck_fam{Holtzbrinck family; DE} 100f
+"Metalúrgica Gerdau": gerdau_fam{Gerdau Johannpeter family; BR} fC
+"Amorepacific Holdings": suh_kb{Suh Kyung-bae; KR} 50f
+"LIG Group": koo_lig{Koo family (LIG); KR} fC
+"Pacific Century Group": richard_li{Richard Li; HK} 100f
+"Gilinski Group": gilinski_fam{Jaime Gilinski family; CO} 100f
+"Al Mada (Moroccan royal family)": alaoui{Moroccan royal family; MA} fC
+"Techint (Rocca family)": rocca{Rocca family; IT} fC
+"Transalpina di Energia": edf 100
+"Cascade Investment (Bill Gates)": bill_gates{Bill Gates; US} 100f
+"Access Industries (Len Blavatnik)": blavatnik{Len Blavatnik; US} 100f
+"Diethelm Keller Holding": keller_dk{Keller family (Diethelm Keller); CH} 100f
+"Leif Höegh & Co": hoegh_fam{Høegh family; NO} fC
+"House Colruyt": colruyt_fam{Colruyt family; BE} fC
+"Thrive Capital": kushner_j{Joshua Kushner; US} 100f
+"Millenium Investments Elad": idan_ofer fC

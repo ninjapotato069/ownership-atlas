@@ -1,1048 +1,3 @@
-<title>Global Ownership Atlas</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<script>/* apply the saved theme before first paint */(function(){try{var t=localStorage.getItem('atlas-theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..800&display=swap">
-<style>
-/* Layout: an atlas page on cool banknote paper; one instrument table holds the live ownership network,
-   reference sections (stories, paths, deals, maps, directory, fallen giants) sit on paper below it.
-   Themes: every colour is a token. Day is the base; Night, Paper, Vintage, Terminal, Blueprint and High contrast
-   override the full set ([data-theme]); with no data-theme the device setting picks Day or Night.
-   Ownership colours, map ramps and tie colours were checked for colour-blind separation per surface. */
-:root{
-  --bg:#edf1ef; --surface:#f8faf9; --surface-2:#ffffff; --ink:#0f1c1e; --ink-2:#435254; --muted:#66757a;
-  --line:#d6dfdc; --line-strong:#b6c3bf; --accent:#13453f; --accent-ink:#f2f7f5; --accent-soft:#dce8e4; --hover:rgba(15,28,30,.05);
-  --own-private:#2a78d6; --own-state:#eb6834; --own-gov:#1baf7a;
-  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b; --neutral:#7c8a8c;
-  --bin0:#e3e9e6; --bin1:#86b4ec; --bin2:#5a99e4; --bin3:#3479d2; --bin4:#1f5aa8; --bin5:#0f3b75;
-  --land:#dde4e1; --land-line:#f8faf9; --sea:#eef3f1; --grat:rgba(15,28,30,.07); --tie-out:#0b8b7c; --tie-in:#9b4fdc; --div-mid:#cbd3d0;
-  --shadow:rgba(5,20,22,.55);
-  --i-bg:#0b1315; --i-surface:#10191c; --i-raised:#162327; --i-line:#22343a; --i-line-2:#2f454c; --i-line-3:#4a6a73;
-  --i-ink:#e7efed; --i-ink-2:#a9bab8; --i-muted:#7a8e90;
-  --i-private:#3987e5; --i-state:#d95926; --i-gov:#199e70; --i-accent:#9fd8c9; --i-critical:#e66767; --i-pend:#e8c46a;
-  --i-glass:rgba(16,25,28,.92); --i-halo:rgba(11,19,21,.88); --i-grid:rgba(159,216,201,.045); --i-mark:rgba(231,239,237,.05); --i-histo:#2f4a52;
-  --i-blend:lighter; --i-scheme:dark;
-  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --font-body:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --radius:12px;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme]){
-    --bg:#0a1011; --surface:#111a1c; --surface-2:#152124; --ink:#e6eeec; --ink-2:#a9b8b6; --muted:#869597;
-    --line:#22313a; --line-strong:#33474d; --accent:#9fd8c9; --accent-ink:#08201c; --accent-soft:#18302c; --hover:rgba(230,238,236,.06);
-    --own-private:#3987e5; --own-state:#d95926; --own-gov:#199e70; --neutral:#8a9a9c;
-    --bin0:#1b2629; --bin1:#1f5fae; --bin2:#2f78d0; --bin3:#5596e2; --bin4:#8ab8ef; --bin5:#c2dbf8;
-    --land:#1b2629; --land-line:#111a1c; --sea:#0d1517; --grat:rgba(230,238,236,.06); --tie-out:#1f9c8d; --tie-in:#9a66da; --div-mid:#3d4b4f;
-    --shadow:rgba(0,0,0,.6);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0a1011; --surface:#111a1c; --surface-2:#152124; --ink:#e6eeec; --ink-2:#a9b8b6; --muted:#869597;
-  --line:#22313a; --line-strong:#33474d; --accent:#9fd8c9; --accent-ink:#08201c; --accent-soft:#18302c; --hover:rgba(230,238,236,.06);
-  --own-private:#3987e5; --own-state:#d95926; --own-gov:#199e70; --neutral:#8a9a9c;
-  --bin0:#1b2629; --bin1:#1f5fae; --bin2:#2f78d0; --bin3:#5596e2; --bin4:#8ab8ef; --bin5:#c2dbf8;
-  --land:#1b2629; --land-line:#111a1c; --sea:#0d1517; --grat:rgba(230,238,236,.06); --tie-out:#1f9c8d; --tie-in:#9a66da; --div-mid:#3d4b4f;
-  --shadow:rgba(0,0,0,.6);
-  color-scheme:dark;
-}
-/* Paper: newsprint, serif headlines, a light instrument table */
-:root[data-theme="paper"]{
-  --bg:#f3eee4; --surface:#fffdf8; --surface-2:#ffffff; --ink:#1d1a16; --ink-2:#47413a; --muted:#706858;
-  --line:#e4dccd; --line-strong:#cbbfaa; --accent:#8f2d1f; --accent-ink:#fff8f0; --accent-soft:#f3dfd6; --hover:rgba(29,26,22,.05);
-  --own-private:#2b62a8; --own-state:#e0701e; --own-gov:#1f9a6c;
-  --good:#2f7d32; --warning:#c98a00; --serious:#d0661f; --critical:#b3261e; --neutral:#7d766a;
-  --bin0:#ebe5d9; --bin1:#93b4dc; --bin2:#6b95c9; --bin3:#4475b2; --bin4:#2a5891; --bin5:#173c6a;
-  --land:#e6e0d3; --land-line:#fffdf8; --sea:#fbf8f2; --grat:rgba(29,26,22,.08); --tie-out:#0b8b7c; --tie-in:#9b4fdc; --div-mid:#d3ccbf;
-  --shadow:rgba(60,45,25,.28);
-  --i-bg:#fffdf8; --i-surface:#f7f2e8; --i-raised:#efe8db; --i-line:#e2d9c9; --i-line-2:#cdc2ae; --i-line-3:#9e927c;
-  --i-ink:#1d1a16; --i-ink-2:#4f483f; --i-muted:#7d7466;
-  --i-private:#2b62a8; --i-state:#e0701e; --i-gov:#1f9a6c; --i-accent:#8f2d1f; --i-critical:#d0312d; --i-pend:#a87400;
-  --i-glass:rgba(255,253,248,.94); --i-halo:rgba(255,253,248,.92); --i-grid:rgba(29,26,22,.05); --i-mark:rgba(29,26,22,.05); --i-histo:#d9cfbd;
-  --i-blend:source-over; --i-scheme:light;
-  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
-  color-scheme:light;
-}
-/* Vintage: an old atlas on parchment, sepia ink, blue seas, a leather-dark instrument */
-:root[data-theme="vintage"]{
-  --bg:#ece0c6; --surface:#f6edd8; --surface-2:#fbf5e6; --ink:#3a2a1a; --ink-2:#5c4630; --muted:#7f6a52;
-  --line:#dccdae; --line-strong:#c2ad87; --accent:#7a3b1d; --accent-ink:#fbf5e6; --accent-soft:#ead8bb; --hover:rgba(58,42,26,.06);
-  --own-private:#2d6cb0; --own-state:#d4782a; --own-gov:#2a7d55;
-  --good:#3c7a2c; --warning:#b98a1d; --serious:#c06a2b; --critical:#a8322a; --neutral:#85745d;
-  --bin0:#e8dcc2; --bin1:#cfa063; --bin2:#b8803f; --bin3:#9a6129; --bin4:#77441b; --bin5:#532c10;
-  --land:#e4d4b1; --land-line:#a8916b; --sea:#c9dcd6; --grat:rgba(58,42,26,.16); --tie-out:#0b8b7c; --tie-in:#9b4fdc; --div-mid:#d6c6a4;
-  --shadow:rgba(58,42,26,.35);
-  --i-bg:#1f1a14; --i-surface:#262017; --i-raised:#30281d; --i-line:#3d3326; --i-line-2:#544634; --i-line-3:#7a6649;
-  --i-ink:#f1e6cf; --i-ink-2:#cdbb9b; --i-muted:#9c8a6c;
-  --i-private:#3a85d4; --i-state:#d96c22; --i-gov:#259a63; --i-accent:#e3c27e; --i-critical:#e0675a; --i-pend:#f0d58a;
-  --i-glass:rgba(38,32,23,.93); --i-halo:rgba(31,26,20,.9); --i-grid:rgba(227,194,126,.06); --i-mark:rgba(241,230,207,.05); --i-histo:#4d3f2c;
-  --i-blend:lighter; --i-scheme:dark;
-  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
-  color-scheme:light;
-}
-/* Terminal: amber on black, monospace everything */
-:root[data-theme="terminal"]{
-  --bg:#050505; --surface:#0c0c0c; --surface-2:#121212; --ink:#ffc04d; --ink-2:#d9a03a; --muted:#a07a30;
-  --line:#2a2112; --line-strong:#4d3b1a; --accent:#ffb000; --accent-ink:#0a0700; --accent-soft:#2b2007; --hover:rgba(255,176,0,.08);
-  --own-private:#1f9be0; --own-state:#e0479e; --own-gov:#22a861;
-  --good:#22a861; --warning:#ffb000; --serious:#ff7a3d; --critical:#ff5555; --neutral:#8a7a5a;
-  --bin0:#17120a; --bin1:#7a5409; --bin2:#a3700b; --bin3:#c98a0d; --bin4:#eaa412; --bin5:#ffc85a;
-  --land:#231b0d; --land-line:#050505; --sea:#0a0907; --grat:rgba(255,176,0,.08); --tie-out:#1f9c8d; --tie-in:#9a66da; --div-mid:#3a3226;
-  --shadow:rgba(255,176,0,.10);
-  --i-bg:#050505; --i-surface:#0c0c0c; --i-raised:#151107; --i-line:#2a2112; --i-line-2:#4d3b1a; --i-line-3:#80611f;
-  --i-ink:#ffc04d; --i-ink-2:#d9a03a; --i-muted:#a07a30;
-  --i-private:#1f9be0; --i-state:#e0479e; --i-gov:#22a861; --i-accent:#ffb000; --i-critical:#ff5555; --i-pend:#fff09a;
-  --i-glass:rgba(12,12,12,.94); --i-halo:rgba(5,5,5,.9); --i-grid:rgba(255,176,0,.06); --i-mark:rgba(255,176,0,.06); --i-histo:#4d3b1a;
-  --i-blend:lighter; --i-scheme:dark;
-  --font-display:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --font-body:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --radius:4px;
-  color-scheme:dark;
-}
-/* Blueprint: drafting-table navy with white linework */
-:root[data-theme="blueprint"]{
-  --bg:#0b2545; --surface:#0e2c52; --surface-2:#12345f; --ink:#eef4ff; --ink-2:#bccfe9; --muted:#8ba6cb;
-  --line:#22497a; --line-strong:#3a679e; --accent:#e8f1ff; --accent-ink:#0b2545; --accent-soft:#1b416e; --hover:rgba(232,241,255,.07);
-  --own-private:#3b8fd8; --own-state:#e06c26; --own-gov:#1f9e6c;
-  --good:#3ccf7a; --warning:#f2c14e; --serious:#f08a4b; --critical:#ff6b6b; --neutral:#8ba6cb;
-  --bin0:#143a69; --bin1:#3a6fae; --bin2:#5a8fca; --bin3:#7eaadb; --bin4:#a9c8ea; --bin5:#dceaff;
-  --land:#143a69; --land-line:#6f93c4; --sea:#0b2545; --grat:rgba(232,241,255,.12); --tie-out:#1f9c8d; --tie-in:#9a66da; --div-mid:#4a6690;
-  --shadow:rgba(0,10,30,.55);
-  --i-bg:#08203d; --i-surface:#0b2648; --i-raised:#103059; --i-line:#1f4475; --i-line-2:#2f5a91; --i-line-3:#5a86c0;
-  --i-ink:#eef4ff; --i-ink-2:#bccfe9; --i-muted:#8ba6cb;
-  --i-private:#3b8fd8; --i-state:#e06c26; --i-gov:#1f9e6c; --i-accent:#ffffff; --i-critical:#ff6b6b; --i-pend:#f2c14e;
-  --i-glass:rgba(11,38,72,.94); --i-halo:rgba(8,32,61,.9); --i-grid:rgba(232,241,255,.07); --i-mark:rgba(232,241,255,.06); --i-histo:#2f5a91;
-  --i-blend:lighter; --i-scheme:dark;
-  color-scheme:dark;
-}
-/* High contrast: black on white, white on black, strong lines */
-:root[data-theme="contrast"]{
-  --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff; --ink:#000000; --ink-2:#1a1a1a; --muted:#3d3d3d;
-  --line:#767676; --line-strong:#000000; --accent:#000000; --accent-ink:#ffffff; --accent-soft:#e6e6e6; --hover:rgba(0,0,0,.08);
-  --own-private:#0b62d6; --own-state:#e0601a; --own-gov:#00875a;
-  --good:#006b00; --warning:#8a5a00; --serious:#b34700; --critical:#c00000; --neutral:#4d4d4d;
-  --bin0:#eeeeee; --bin1:#7fb0dd; --bin2:#4a8ccb; --bin3:#2167b0; --bin4:#0d4a8c; --bin5:#062f5e;
-  --land:#e0e0e0; --land-line:#000000; --sea:#ffffff; --grat:rgba(0,0,0,.18); --tie-out:#0b8b7c; --tie-in:#9b4fdc; --div-mid:#bdbdbd;
-  --shadow:rgba(0,0,0,.4);
-  --i-bg:#000000; --i-surface:#000000; --i-raised:#141414; --i-line:#5c5c5c; --i-line-2:#9a9a9a; --i-line-3:#ffffff;
-  --i-ink:#ffffff; --i-ink-2:#f0f0f0; --i-muted:#c8c8c8;
-  --i-private:#3887e8; --i-state:#e66d22; --i-gov:#1da26a; --i-accent:#ffee00; --i-critical:#ff4d4d; --i-pend:#ffd166;
-  --i-glass:rgba(0,0,0,.96); --i-halo:rgba(0,0,0,.95); --i-grid:rgba(255,255,255,.07); --i-mark:rgba(255,255,255,.07); --i-histo:#5c5c5c;
-  --i-blend:lighter; --i-scheme:dark;
-  color-scheme:light;
-}
-:root[data-theme="contrast"] .lnk,:root[data-theme="contrast"] .notes a{text-decoration:underline;text-underline-offset:3px}
-:root[data-theme="contrast"] :focus-visible{outline:3px solid #000;outline-offset:2px}
-:root[data-theme="contrast"] .instrument :focus-visible{outline-color:#ffee00}
-:root[data-theme="paper"] .mast h1,:root[data-theme="vintage"] .mast h1{font-weight:700;letter-spacing:-.015em}
-:root[data-theme="terminal"] .mast h1{font-weight:600;letter-spacing:-.04em;text-transform:uppercase}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--own-private);outline-offset:2px}
-.page{max-width:1520px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 56px}
-.mono{font-family:var(--font-mono)}
-.eyebrow{font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.num{font-variant-numeric:tabular-nums}
-
-/* ---------- masthead ---------- */
-.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:end;padding-bottom:18px}
-.mast h1{font-family:var(--font-display);font-stretch:122%;font-weight:800;font-size:clamp(30px,4.6vw,54px);line-height:.98;letter-spacing:-.025em;margin:6px 0 10px;text-wrap:balance}
-.mast .lede{margin:0;max-width:72ch;color:var(--ink-2);font-size:16px}
-.register{display:grid;grid-template-columns:repeat(2,auto);gap:6px 22px;padding:12px 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
-.register b{display:block;font-family:var(--font-display);font-stretch:110%;font-size:20px;font-weight:750;color:var(--ink);letter-spacing:-.01em;line-height:1.1}
-@media (max-width:760px){.mast{grid-template-columns:1fr}.register{grid-template-columns:repeat(4,auto);justify-content:start}}
-.topline{grid-column:1/-1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:-12px}
-.mast > *{min-width:0}
-.topline .eyebrow{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.themepick{position:relative;flex:none}
-.themebtn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:4px 12px 4px 5px;font-size:13px;font-weight:600;color:var(--ink);min-height:34px}
-.themebtn:hover{border-color:var(--ink-2)}
-.tsw{position:relative;flex:none;width:40px;height:28px;border-radius:7px;border:1px solid rgba(127,127,127,.45);background:linear-gradient(var(--a) 0 50%,var(--b) 50% 100%)}
-.tsw::before{content:"";position:absolute;left:5px;top:4px;width:15px;height:4px;border-radius:2px;background:var(--c)}
-.tsw::after{content:"";position:absolute;left:5px;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--p);box-shadow:8px 0 0 var(--s),16px 0 0 var(--g)}
-.themebtn .tsw{width:30px;height:22px;border-radius:999px}
-.themebtn .tsw::before{left:6px;top:3px;width:10px;height:3px}
-.themebtn .tsw::after{left:6px;bottom:3px;width:4px;height:4px;box-shadow:6px 0 0 var(--s),12px 0 0 var(--g)}
-.thememenu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:min(430px,calc(100vw - 32px));background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:8px;box-shadow:0 18px 44px -16px var(--shadow);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.thememenu[hidden]{display:none}
-.thememenu .hd{grid-column:1/-1;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 6px 2px}
-.thememenu button{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:9px;padding:7px 8px;color:var(--ink);min-width:0}
-.thememenu button:hover{background:var(--hover)}
-.thememenu button[aria-checked="true"]{border-color:var(--ink-2);background:var(--hover)}
-.thememenu b{display:block;font-size:13.5px;font-weight:650}
-.thememenu small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
-@media (max-width:420px){.thememenu{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:420px){.register{grid-template-columns:repeat(2,auto)}}
-
-/* ---------- instrument (always dark) ---------- */
-.instrument{background:var(--i-bg);color:var(--i-ink);border:1px solid var(--i-line);border-radius:16px;overflow:hidden;color-scheme:var(--i-scheme);box-shadow:0 20px 50px -30px var(--shadow)}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--i-line);background:var(--i-surface)}
-.toolbar .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.toolbar .lbl{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--i-muted);margin-right:2px}
-.ifield{background:var(--i-raised);border:1px solid var(--i-line-2);border-radius:8px;color:var(--i-ink);padding:6px 9px;font-size:13.5px;min-height:34px;max-width:100%}
-.ifield:hover{border-color:var(--i-line-3)}
-select.ifield{padding-right:26px}
-#search{width:230px}
-.toolbar select.ifield{max-width:230px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--i-line-2);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--i-ink-2);min-height:32px}
-.chip[aria-pressed="true"]{background:var(--i-raised);color:var(--i-ink);border-color:var(--i-line-3)}
-.chip .sw{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.chip .sw.sq{border-radius:2px}
-.seg{display:inline-flex;border:1px solid var(--i-line-2);border-radius:9px;overflow:hidden}
-.seg button{background:transparent;border:0;border-right:1px solid var(--i-line-2);color:var(--i-ink-2);padding:6px 11px;font-size:13px;min-height:32px}
-.seg button:last-child{border-right:0}
-.seg button[aria-pressed="true"]{background:var(--i-raised);color:var(--i-ink)}
-.ibtn{background:var(--i-raised);border:1px solid var(--i-line-2);border-radius:8px;color:var(--i-ink);padding:6px 11px;font-size:13px;min-height:32px}
-.ibtn:hover{border-color:var(--i-line-3)}
-.spacer{flex:1}
-.tb-more{display:contents}
-.tb-toggle{display:none}
-@media (max-width:760px){
-  .tb-search{width:100%;flex-wrap:nowrap}
-  .tb-search #search{flex:1;width:auto;min-width:0}
-  .tb-toggle{display:inline-flex;align-items:center;flex:none}
-  .tb-more{display:none;width:100%;flex-wrap:wrap;gap:8px 10px;align-items:center}
-  .toolbar.open .tb-more{display:flex}
-  .tb-more .spacer{display:none}
-}
-
-.timeline{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 14px 12px;border-bottom:1px solid var(--i-line)}
-.playbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--i-line-3);background:var(--i-raised);display:grid;place-items:center;color:var(--i-ink)}
-.playbtn svg{width:18px;height:18px}
-.yearbox{display:flex;flex-direction:column;line-height:1}
-.yearbig{font-family:var(--font-display);font-stretch:115%;font-weight:800;font-size:38px;letter-spacing:-.02em}
-.yearsub{font-family:var(--font-mono);font-size:11px;color:var(--i-muted);margin-top:3px}
-.track{position:relative;min-width:0}
-#histo{display:block;width:100%;height:26px}
-#histo rect{fill:var(--i-histo)}#histo rect.on{fill:var(--i-accent)}
-#year{width:100%;margin:2px 0 0;accent-color:var(--i-accent)}
-.ticks{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--i-muted)}
-.tl-right{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.stats-line{font-family:var(--font-mono);font-size:11.5px;color:var(--i-ink-2);text-align:right;white-space:nowrap}
-@media (max-width:760px){.timeline{grid-template-columns:auto auto minmax(0,1fr)}.tl-right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;width:100%}.tl-right .seg{flex:none}.stats-line{text-align:left;white-space:normal}}
-
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 370px}
-.cwrap{position:relative;height:clamp(500px,74vh,860px);background:var(--i-bg)}
-#net{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-#net.hovering{cursor:pointer}
-.side{border-left:1px solid var(--i-line);background:var(--i-surface);height:clamp(500px,74vh,860px);overflow:auto;padding:16px 16px 22px;font-size:14px}
-@media (max-width:1000px){.stage{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--i-line);height:auto;max-height:none}.cwrap{height:64vh;min-height:430px}}
-
-.ovl{position:absolute;z-index:2}
-.legend{top:12px;right:12px;background:var(--i-glass);border:1px solid var(--i-line-2);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--i-ink-2);max-width:240px;backdrop-filter:blur(4px)}
-.legend summary{cursor:pointer;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--i-muted);list-style:none}
-.legend summary::-webkit-details-marker{display:none}
-.legend .row{display:flex;align-items:center;gap:8px;margin-top:6px}
-.legend .g{width:12px;height:12px;flex:none;display:inline-block}
-.legend .ln{width:22px;height:0;border-top:2px solid var(--i-ink-2);flex:none}
-.legend .ln.d{border-top-style:dashed}
-.legend .ln.x{border-top:2px dashed var(--i-critical)}
-.legend hr{border:0;border-top:1px solid var(--i-line);margin:8px 0 2px}
-.zoombar{right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
-.zoombar button{width:34px;height:34px;border-radius:8px;border:1px solid var(--i-line-2);background:var(--i-glass);color:var(--i-ink);font-size:16px;line-height:1}
-.ticker{left:12px;bottom:12px;right:60px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
-.ticker button{pointer-events:auto;background:var(--i-glass);border:1px solid var(--i-line-2);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--i-ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ticker button b{font-weight:600}
-.ticker .v{font-family:var(--font-mono);color:var(--i-accent);margin-left:4px}
-@media (max-width:760px){.ticker button:nth-child(n+3){display:none}}
-.caption{left:12px;top:12px;width:min(460px,calc(100% - 24px));background:var(--i-glass);border:1px solid var(--i-line-3);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--i-ink)}
-.caption .cap-h{display:flex;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--i-accent)}
-.caption p{margin:6px 0 10px;line-height:1.45}
-.caption .row{display:flex;gap:6px;flex-wrap:wrap}
-.tooltip{pointer-events:none;background:var(--i-glass);border:1px solid var(--i-line-2);border-radius:9px;padding:8px 10px;font-size:12.5px;color:var(--i-ink);max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.tooltip b{font-size:13.5px}
-.tooltip .m{color:var(--i-ink-2);font-family:var(--font-mono);font-size:11px;margin-top:2px}
-.nolib{position:absolute;inset:0;display:grid;place-items:center;color:var(--i-ink-2);padding:20px;text-align:center}
-
-/* side panel content */
-.side h2{font-family:var(--font-display);font-stretch:108%;font-size:22px;font-weight:750;line-height:1.15;margin:2px 0 6px;letter-spacing:-.01em;text-wrap:balance}
-.side h3{font-family:var(--font-mono);font-size:10.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--i-muted);margin:18px 0 8px}
-.side .ey{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--i-accent)}
-.side p{margin:6px 0;color:var(--i-ink-2);line-height:1.5}
-.side .triv{border-left:2px solid var(--i-accent);padding-left:10px;color:var(--i-ink)}
-.side .triv span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--i-accent)}
-.pchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
-.pchip{font-family:var(--font-mono);font-size:11px;border:1px solid var(--i-line-2);border-radius:6px;padding:2px 7px;color:var(--i-ink-2);display:inline-flex;align-items:center;gap:5px}
-.pchip .sw{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
-.statgrid div{background:var(--i-raised);border:1px solid var(--i-line);border-radius:9px;padding:8px 10px}
-.statgrid dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--i-muted)}
-.statgrid dd{margin:2px 0 0;font-family:var(--font-display);font-stretch:108%;font-size:19px;font-weight:700}
-.pact{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.rel{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.rel li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:5px 0;border-bottom:1px solid var(--i-line)}
-.rel .meta{font-family:var(--font-mono);font-size:11px;color:var(--i-ink-2);white-space:nowrap;margin-left:auto}
-.nm{background:none;border:0;padding:0;color:var(--i-ink);text-align:left;display:inline-flex;align-items:baseline;gap:6px;font-size:13.5px;min-width:0}
-.nm:hover{text-decoration:underline;text-underline-offset:3px}
-.nm .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c);transform:translateY(-1px)}
-.deals{list-style:none;margin:0;padding:0}
-.deals li{padding:7px 0;border-bottom:1px solid var(--i-line);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
-.deals .yr{font-family:var(--font-mono);font-size:11px;color:var(--i-muted)}
-.deals .val{font-family:var(--font-mono);font-size:12px;color:var(--i-accent);white-space:nowrap}
-.deals .vb{color:var(--i-ink-2)}
-.deals .note{grid-column:2/-1;font-size:12px;color:var(--i-muted);line-height:1.4}
-.flag{font-family:var(--font-mono);font-size:10px;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid currentColor}
-.flag.p{color:var(--i-pend)}.flag.x{color:var(--i-critical)}
-.chipsline{display:flex;flex-wrap:wrap;gap:5px}
-.minichip{background:var(--i-raised);border:1px solid var(--i-line-2);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--i-ink)}
-.spark{margin-top:6px}
-.spark svg{display:block;width:100%;height:auto;overflow:visible}
-.spark .cap{font-family:var(--font-mono);font-size:10.5px;color:var(--i-muted);display:flex;justify-content:space-between}
-.hint{font-size:12.5px;color:var(--i-muted);margin-top:16px}
-.closex{background:none;border:1px solid var(--i-line-2);border-radius:8px;color:var(--i-ink-2);width:30px;height:30px;flex:none}
-.prof-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-
-/* ---------- light sections ---------- */
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 12px;flex-wrap:wrap}
-.sectionhead h2{font-family:var(--font-display);font-stretch:112%;font-size:26px;font-weight:780;letter-spacing:-.015em;margin:0}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line-strong);margin-bottom:18px}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px 9px;font-size:14.5px;font-weight:600;color:var(--ink-2);margin-bottom:-1px}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.tabs button:hover{color:var(--ink)}
-.panel{min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:980px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
-.card h3{font-family:var(--font-display);font-stretch:108%;font-size:17px;font-weight:720;margin:0 0 4px;letter-spacing:-.005em}
-.card .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;padding:8px 14px;font-weight:600;font-size:14px;min-height:36px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
-.btn:hover{filter:brightness(1.08)}
-.lfield{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:9px;padding:8px 10px;min-height:38px;font-size:14px;color:var(--ink);max-width:100%}
-.segl{display:inline-flex;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;flex-wrap:wrap}
-.segl button{background:var(--surface-2);border:0;border-right:1px solid var(--line-strong);padding:7px 12px;font-size:13.5px;color:var(--ink-2);min-height:36px}
-.segl button:last-child{border-right:0}
-.segl button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.scrollx{overflow-x:auto}
-table.dt{width:100%;border-collapse:collapse;font-size:13.5px}
-.dt th{position:sticky;top:0;background:var(--surface);text-align:left;font-family:var(--font-mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap;z-index:1}
-.dt th button{background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}
-.dt td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.dt tr.click{cursor:pointer}
-.dt tr.click:hover td{background:var(--hover)}
-.dt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-mono);font-size:12.5px}
-.dt .muted{color:var(--muted);font-size:12.5px}
-.tbl-wrap{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.lnk{background:none;border:0;padding:0;color:var(--ink);font-weight:600;text-align:left}
-.lnk:hover{text-decoration:underline;text-underline-offset:3px}
-.odot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:0}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.kpis div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.kpis dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.kpis dd{margin:2px 0 0;font-family:var(--font-display);font-stretch:108%;font-size:22px;font-weight:720}
-.kpis dd small{display:block;font-family:var(--font-body);font-size:12.5px;font-weight:400;color:var(--ink-2);font-stretch:100%}
-@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.chart svg{display:block;width:100%;height:auto}
-.chart .axis text{fill:var(--muted);font-family:var(--font-mono);font-size:10.5px}
-.chart .axis line,.chart .axis path{stroke:var(--line-strong)}
-.chart .grid line{stroke:var(--line);stroke-width:1}
-.chart .bar{fill:var(--line-strong)}
-.chart .bar.on{fill:var(--accent)}
-.chart .bar:hover{fill:var(--ink-2)}
-.legend-l{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-2);margin:4px 0 8px}
-.legend-l span{display:inline-flex;align-items:center;gap:6px}
-.legend-l i{width:10px;height:10px;border-radius:2px;background:var(--c);display:inline-block}
-.race text{font-size:12.5px;fill:var(--ink)}
-.race .val{font-family:var(--font-mono);font-size:11.5px;fill:var(--ink-2)}
-.ctip{position:fixed;pointer-events:none;z-index:50;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:300px}
-
-/* stories */
-.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.story{display:flex;flex-direction:column;gap:6px}
-.story .meta{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
-.story p{margin:0;color:var(--ink-2);font-size:14px;flex:1}
-.story .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.story .years{font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
-
-/* path finder */
-.pf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:10px;align-items:end}
-.pf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
-.pf input{width:100%}
-@media (max-width:760px){.pf{grid-template-columns:1fr}}
-.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.examples button{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--ink)}
-.pathlist{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:0}
-.pathlist .pn{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px}
-.pathlist .pn small{color:var(--muted);font-family:var(--font-mono);font-size:11px}
-.pathlist .pe{margin-left:22px;padding:8px 0 8px 18px;border-left:2px solid var(--line-strong);font-size:13.5px;color:var(--ink-2)}
-.pathlist .pe b{color:var(--ink);font-weight:600}
-.pathlist .pe small{display:block;color:var(--muted);font-size:12.5px}
-.empty{color:var(--muted);font-size:14px;padding:12px 0}
-
-/* maps */
-.maphead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.mapctl{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
-.mapctl .chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;color:var(--ink-2);max-width:100%}
-.mapctl .chk select,.mapctl .chk input[type=text],.mapctl .chk input:not([type]){min-width:0;max-width:min(240px,62vw)}
-.mapbody{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 20px;align-items:start}
-.mapbody.two{grid-template-columns:minmax(0,620px) minmax(0,1fr)}
-@media (max-width:1000px){.mapbody.two{grid-template-columns:minmax(0,1fr)}}
-.mapwrap{position:relative;border-radius:10px;overflow:hidden;background:var(--sea);border:1px solid var(--line)}
-.mapwrap[hidden]{display:none}
-.mapwrap svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.mapwrap svg.zoomed{touch-action:none;cursor:grab}
-.mapwrap .sphere{fill:var(--sea)}
-.mapwrap .grat{fill:none;stroke:var(--grat);stroke-width:.6px;vector-effect:non-scaling-stroke}
-.mapwrap .land,.mapwrap .st{fill:var(--land)}
-.mapwrap .nb{fill:var(--land);opacity:.5}
-.mapwrap .land.has,.mapwrap .st{cursor:pointer}
-#wSvg.cities .land.has{cursor:inherit}
-.mapwrap .land.has:hover,.mapwrap .st:hover{stroke:var(--ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
-#wSvg.cities .land.has:hover{stroke:none}
-.mapwrap .land.sel,.mapwrap .st.sel{stroke:var(--ink);stroke-width:2px;vector-effect:non-scaling-stroke}
-.mapwrap .land.tie-o{stroke:var(--tie-out);stroke-width:1.5px;vector-effect:non-scaling-stroke}
-.mapwrap .land.tie-i{stroke:var(--tie-in);stroke-width:1.5px;vector-effect:non-scaling-stroke}
-.mapwrap .borders{fill:none;stroke:var(--land-line);stroke-width:.7px;vector-effect:non-scaling-stroke;pointer-events:none}
-.mapwrap .outline{fill:none;stroke:var(--ink-2);stroke-width:1.2px;vector-effect:non-scaling-stroke;pointer-events:none}
-.mapwrap .mk{stroke:var(--surface);stroke-width:1.2px;cursor:pointer;vector-effect:non-scaling-stroke}
-.mapwrap .flow{fill:none;stroke:var(--ink);stroke-linecap:round;opacity:.38;vector-effect:non-scaling-stroke}
-.mapwrap .flow:hover{opacity:.9}
-.mapwrap .arc{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
-.mapwrap .bub{stroke:var(--surface);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer;fill-opacity:.85}
-.mapwrap .bub:hover,.mapwrap .bub.sel{stroke:var(--ink);stroke-width:2px}
-.mapwrap .bub.dim{fill-opacity:.16;stroke-opacity:.35}
-.mapwrap .lab{font-family:var(--font-body);font-size:11px;font-weight:650;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
-.mapwrap .lab.small{font-weight:500;fill:var(--ink-2);font-size:10.5px;opacity:.75}
-.mapzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
-.mapzoom button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:15px;line-height:1}
-.maphint{position:absolute;left:10px;bottom:10px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;pointer-events:none;opacity:.9}
-@media (hover:none){.maphint{display:none}}
-#globe{display:block;width:100%;touch-action:pan-y;cursor:grab}
-#globe.drag{cursor:grabbing}
-.mlegend{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:10px}
-.mlegend span{display:inline-flex;align-items:center;gap:5px}
-.mlegend .sw{width:22px;height:10px;display:inline-block;border-radius:2px}
-.mlegend .ln{width:20px;height:0;border-top:3px solid var(--c);display:inline-block;border-radius:2px}
-.mlegend .dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
-.msel{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
-.mapbody.two .msel{border-top:0;margin-top:4px;padding-top:0}
-.msel h4{margin:0 0 4px;font-family:var(--font-display);font-size:17px;font-weight:720}
-.msel .stats{font-size:13.5px;color:var(--ink-2);line-height:1.5}
-.ents{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:10px}
-.ents button{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:999px;padding:2px 9px;font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:5px;max-width:100%}
-.ents button .odot{margin:0;flex:none}
-.msel .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:900px){.ranks{grid-template-columns:minmax(0,1fr)}}
-
-/* graveyard */
-.gfilters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
-.fchip{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center;min-height:32px}
-.fchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.fchip .c{font-family:var(--font-mono);font-size:11px;opacity:.75}
-.graves{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.grave{display:flex;flex-direction:column;gap:8px}
-.grave .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.grave h3{margin:0}
-.grave .yrs{font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
-.grave dl{margin:0;display:grid;gap:6px}
-.grave dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.grave dd{margin:0;font-size:14px;color:var(--ink);line-height:1.45}
-.grave .tv{font-size:13.5px;color:var(--ink-2);border-left:2px solid var(--line-strong);padding-left:10px}
-.fate{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px 2px 7px;white-space:nowrap;border:1px solid var(--fc);color:var(--ink)}
-.fate svg{width:12px;height:12px;flex:none}
-.fate .ic{color:var(--fc)}
-
-/* notes */
-.notes{columns:2 340px;column-gap:32px}
-.notes section{break-inside:avoid;margin-bottom:18px}
-.notes h3{font-family:var(--font-display);font-stretch:108%;font-size:16px;margin:0 0 6px}
-.notes p,.notes li{color:var(--ink-2);font-size:14px}
-.notes ul{padding-left:18px;margin:6px 0}
-.notes a{color:var(--ink)}
-footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
-
-/* ---------- financials ---------- */
-.fin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 6px}
-.fin div{background:var(--i-raised);border:1px solid var(--i-line);border-radius:9px;padding:8px 10px;min-width:0}
-.fin div.wide{grid-column:1/-1}
-.fin dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--i-muted)}
-.fin dd{margin:2px 0 0;font-family:var(--font-display);font-stretch:108%;font-size:18px;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
-.fin dd small{display:block;font-family:var(--font-body);font-stretch:100%;font-size:12px;font-weight:400;color:var(--i-ink-2);margin-top:2px;line-height:1.35}
-.fin dd .txt{font-family:var(--font-body);font-stretch:100%;font-size:14px;font-weight:500}
-.fin .neg{color:var(--i-critical)}
-.side .finnote{color:var(--i-ink-2);font-size:13px;border-left:2px solid var(--i-line-2);padding-left:9px;margin:8px 0}
-.side .autonote{font-size:12.5px;color:var(--i-muted);border-left:2px solid var(--i-line-2);padding-left:9px;margin:6px 0 10px}
-.side .autonote a{color:var(--i-ink-2)}
-.side .finsrc{font-family:var(--font-mono);font-size:10.5px;color:var(--i-muted);line-height:1.5;margin:6px 0 2px}
-.kpis dd.neg{color:var(--critical)}
-.lbgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-@media (max-width:1100px){.lbgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.lbgrid{grid-template-columns:minmax(0,1fr)}}
-.lb ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:lb}
-.lb li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);counter-increment:lb}
-.lb li:last-child{border-bottom:0}
-.lb li::before{content:counter(lb);font-family:var(--font-mono);font-size:11px;color:var(--muted)}
-.lb li .lnk{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lb li .v{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lb li small{grid-column:2/4;color:var(--muted);font-size:12px;line-height:1.35}
-.lb .neg,.dt td.neg{color:var(--critical)}
-.chart .fsc .lbl{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
-.chart .fsc .zero{stroke:var(--ink-2);stroke-width:1.2}
-.chart .fsc .axcap{fill:var(--muted);font-family:var(--font-mono);font-size:10.5px}
-.chart .fsc circle.pt{cursor:pointer}
-.chart .fsc circle.pt:hover{stroke:var(--ink)!important;stroke-width:2px!important}
-.chart .fsc circle.sel{stroke:var(--ink)!important;stroke-width:2.5px!important}
-.chart .ilbl{fill:var(--ink);font-size:12.5px}
-.chart .ival{fill:var(--ink-2);font-family:var(--font-mono);font-size:11.5px}
-.chart rect.seg{stroke:var(--surface);stroke-width:1}
-/* ---------- markets ---------- */
-#tab-markets{--mk-out:color-mix(in srgb,var(--accent) 28%,var(--surface))}
-.mkhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
-/* news */
-.nwtools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 6px}
-.nwtools .segl{max-width:100%}
-.nwtools .lfield{min-width:0;flex:1 1 180px;max-width:320px}
-.nwday{font-family:var(--font-display);font-stretch:108%;font-size:19px;font-weight:720;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.nwday small{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
-.nwmv{list-style:none;margin:8px 0 0;padding:0}
-.nwmv>li{padding:9px 0;border-bottom:1px solid var(--line)}
-.nwmv>li:last-child{border-bottom:0}
-.nwmv .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.nwmv .top .lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.nwmv .v{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nwmv .v.neg{color:var(--critical)}
-.nwmv .meta{color:var(--muted);font-size:12px;margin-top:1px}
-.nwhl{list-style:none;margin:6px 0 0;padding:0 0 0 10px;border-left:2px solid var(--line)}
-.nwhl li{margin:4px 0;font-size:13.5px;line-height:1.35}
-.nwhl a,.nwlist a{color:var(--ink);text-decoration:none}
-.nwhl a:hover,.nwlist a:hover{text-decoration:underline;text-underline-offset:3px}
-.nwhl small,.nwlist small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
-.nwlist{list-style:none;margin:8px 0 0;padding:0}
-.nwlist>li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.38}
-.nwlist>li:last-child{border-bottom:0}
-.nwents{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.nwents button{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--ink-2);min-height:26px}
-.nwents button:hover{border-color:var(--line-strong);color:var(--ink)}
-.nwcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.nwcards .wide{grid-column:1/-1}
-@media (max-width:760px){.nwcards{grid-template-columns:minmax(0,1fr)}.nwtools .lfield{max-width:none}}
-.nwcards>.card{min-width:0}
-.nwhl li,.nwlist>li{overflow-wrap:anywhere}
-.mkhead .sub{color:var(--ink-2);margin:0;max-width:80ch;font-size:14px}
-.mkpill{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:999px;padding:4px 11px;white-space:nowrap;background:var(--surface)}
-.mkpill i{width:8px;height:8px;border-radius:50%;background:var(--neutral);flex:none}
-.mkpill.on i{background:var(--good)}
-.mkpill.warn i{background:var(--warning)}
-.mkpill a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.mklive{margin-bottom:16px;display:grid;gap:8px}
-.mklive .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.mklive .row h3{margin:0 auto 0 0}
-.mklive p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.mklive p.err{color:var(--critical)}
-.mklive summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);padding:6px 0}
-.mklive ol{margin:4px 0 10px;padding-left:20px;font-size:13px;color:var(--ink-2);display:grid;gap:4px}
-.mklive a{color:var(--ink)}
-.mklive code{font-family:var(--font-mono);font-size:12px}
-.mklive input{flex:1 1 220px;min-width:0;font-family:var(--font-mono);font-size:12.5px}
-.mktools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
-.mkfilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.mkfilters .lfield{min-width:0;max-width:min(230px,100%)}
-#mkQ{width:min(220px,100%)}
-.btn[disabled]{opacity:.6;cursor:default}
-.dt.mkt td .sym{display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
-.dt.mkt td:nth-child(2){min-width:180px}
-.dt.mkt tr.on td{background:var(--hover)}
-.dt td.neg,.mklive .neg,.mkdet .neg,.lb .v.neg{color:var(--critical)}
-.mkdet td{background:var(--surface-2)}
-.mkdet dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 16px;margin:2px 0 0}
-.mkdet dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.mkdet dd{margin:2px 0 0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.chart g.mkb{cursor:pointer;outline:none}
-.chart g.mkb .hit{fill:transparent}
-.chart g.mkb:hover .hit,.chart g.mkb:focus-visible .hit{fill:var(--hover)}
-.chart g.mkb.dim{opacity:.35}
-.mkmovers{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1200px){.mkmovers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.mkmovers{grid-template-columns:minmax(0,1fr)}}
-.mkmovers .lb .v{font-family:var(--font-mono)}
-
-/* ---------- tabs scroll on narrow screens ---------- */
-@media (max-width:1100px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;white-space:nowrap}}
-
-/* ---------- command palette, toasts ---------- */
-.tl-actions{display:flex;gap:8px;align-items:center;flex:none}
-.cmdbtn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:4px 10px 4px 10px;font-size:13px;font-weight:600;color:var(--ink);min-height:34px}
-.cmdbtn:hover{border-color:var(--ink-2)}
-.cmdbtn svg{width:15px;height:15px;flex:none}
-.cmdbtn kbd,.cmdfoot kbd{font-family:var(--font-mono);font-size:10.5px;font-weight:500;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink-2);background:var(--surface-2)}
-@media (max-width:560px){.cmdbtn kbd,.cmdbtn .lbl2{display:none}.cmdbtn{padding:4px 9px}}
-.cmdk{position:fixed;inset:0;z-index:80;display:grid;align-items:start;justify-items:center;padding:max(9vh,calc(16px + env(safe-area-inset-top,0px))) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:rgba(4,10,12,.5)}
-.cmdk[hidden]{display:none}
-.cmdbox{width:min(660px,100%);background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:14px;box-shadow:0 30px 70px -24px rgba(0,0,0,.55);overflow:hidden;display:flex;flex-direction:column;max-height:min(74vh,600px)}
-.cmdin{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 14px}
-.cmdin svg{width:18px;height:18px;color:var(--muted);flex:none}
-.cmdin input{flex:1;min-width:0;border:0;padding:15px 0;font-size:16px;background:transparent;color:var(--ink);outline:none}
-.cmdlist{overflow:auto;padding:6px;overscroll-behavior:contain}
-.cmdlist .grp{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:9px 10px 4px}
-.cmdlist [role=option]{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;cursor:pointer;min-width:0}
-.cmdlist [role=option] .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmdlist [role=option] .t b{font-weight:650}
-.cmdlist [role=option] .meta{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;padding-left:8px}
-.cmdlist [role=option][aria-selected=true]{background:var(--accent-soft)}
-.cmdlist .ico{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--hover);font-family:var(--font-mono);font-size:11px;color:var(--ink-2)}
-.cmdlist .ico .odot{margin:0}
-.cmdlist .none{padding:16px 12px;color:var(--muted);font-size:14px}
-.cmdfoot{border-top:1px solid var(--line);padding:7px 14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
-
-/* ---------- control & ownership in the profile ---------- */
-.ctrlhead{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0 2px}
-.ctrlbadge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;border:1px solid var(--i-line-3);border-radius:999px;padding:2px 9px;color:var(--i-ink)}
-.ctrlbadge i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-.chainlist{list-style:none;margin:8px 0 4px;padding:0}
-.chainlist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:5px 0 5px 16px;border-left:2px solid var(--i-line-2);position:relative;margin-left:4px}
-.chainlist li::before{content:"";position:absolute;left:-4px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--i-line-3)}
-.chainlist li.top::before{left:-6px;top:10px;width:10px;height:10px;background:var(--i-accent)}
-.chainlist li:last-child{border-left-color:transparent}
-.chainlist .how{font-family:var(--font-mono);font-size:11px;color:var(--i-ink-2);margin-left:auto;white-space:nowrap}
-.lookthru{font-size:12.5px;color:var(--i-ink-2);line-height:1.55;margin:6px 0}
-.lookthru b{color:var(--i-ink);font-weight:600}
-.empbox{background:var(--i-raised);border:1px solid var(--i-line);border-radius:10px;padding:10px 12px;margin-top:10px}
-.empbox .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--i-muted)}
-.empbox p{margin:4px 0 8px;color:var(--i-ink)}
-.gantt{margin-top:4px}
-.gantt svg{display:block;width:100%;height:auto;overflow:visible}
-.gantt .cap{font-family:var(--font-mono);font-size:10.5px;color:var(--i-muted);margin-top:4px}
-
-/* ---------- empires ---------- */
-.emp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
-@media (max-width:1000px){.emp-grid{grid-template-columns:minmax(0,1fr)}}
-.cardhead{display:flex;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;align-items:flex-start}
-.cardhead > div{min-width:0}
-.ctlrow{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
-.rankbars{list-style:none;margin:0;padding:0;display:grid;gap:1px}
-.rankbars button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:3px 10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:7px 8px;color:var(--ink)}
-.rankbars button:hover{background:var(--hover)}
-.rankbars button[aria-pressed="true"]{background:var(--accent-soft)}
-.rankbars .rk{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
-.rankbars .nm2{font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px;min-width:0}
-.rankbars .nm2 span{overflow:hidden;text-overflow:ellipsis}
-.rankbars .v{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rankbars .bar{grid-column:2/4;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.rankbars .bar i{display:block;height:100%;border-radius:3px;background:var(--c)}
-.rankbars small{grid-column:2/4;color:var(--muted);font-size:12px;line-height:1.35}
-.treeout{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:8px 10px}
-.tree,.tree ul{list-style:none;margin:0;padding:0}
-.tree ul{margin-left:11px;padding-left:12px;border-left:1px solid var(--line-strong)}
-.tree details > summary{list-style:none;cursor:pointer}
-.tree details > summary::-webkit-details-marker{display:none}
-.tree .row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:2px 8px;padding:5px 2px;border-radius:7px}
-.tree .row:hover{background:var(--hover)}
-.tree .tw{font-family:var(--font-mono);font-size:12px;color:var(--muted);width:18px;text-align:center;transition:transform .15s}
-.tree details[open] > summary .tw{transform:rotate(90deg)}
-.tree .leaf .tw{visibility:hidden}
-.tree .nmw{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tree .nmw .lnk{font-size:14px}
-.tree .meta2{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2);white-space:nowrap;text-align:right}
-@media (max-width:560px){.tree .row{grid-template-columns:18px minmax(0,1fr)}.tree .meta2{grid-column:2;text-align:left;white-space:normal}.tree .sub2{grid-column:2}}
-.tree .sub2{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.35}
-.badge{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.03em;border:1px solid var(--line-strong);border-radius:999px;padding:0 6px;color:var(--ink-2);white-space:nowrap}
-.badge.acc{border-color:var(--accent);color:var(--accent)}
-.minorlist{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px}
-.minorlist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:13.5px;min-width:0}
-.minorlist li .lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.minorlist li span{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
-.chains{list-style:none;margin:0;padding:0}
-.chains li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6}
-.chains li:last-child{border-bottom:0}
-.chains .arr{color:var(--muted);margin:0 4px}
-.chains .lnk{font-weight:600}
-.chart .dmb .lab{fill:var(--ink);font-size:12px}
-.chart .dmb .sm{fill:var(--muted);font-size:11px}
-.chart .dmb .v{fill:var(--ink-2);font-family:var(--font-mono);font-size:11px}
-
-/* ---------- power & flows ---------- */
-.lb .bari{grid-column:2/4;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:3px}
-.lb .bari i{display:block;height:100%;background:var(--accent);border-radius:2px}
-.chord text{font-size:11.5px;fill:var(--ink)}
-.chord .arc{cursor:pointer;stroke:var(--surface);stroke-width:1px}
-.chord .rib{stroke:var(--surface);stroke-width:.5px;cursor:pointer}
-.regchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.econ text{font-size:12px;fill:var(--ink)}
-.econ .pct{font-family:var(--font-mono);font-size:10.5px;fill:var(--ink-2)}
-.econ rect.seg{stroke:var(--surface);stroke-width:1.5px;cursor:pointer}
-.econ .rowhit{fill:transparent;cursor:pointer}
-.alv text{font-size:12px;fill:var(--ink)}
-.alv .val{font-family:var(--font-mono);font-size:10.5px;fill:var(--ink-2)}
-.alv path.fl{fill:none;stroke-opacity:.2;cursor:pointer}
-.alv rect.nd{cursor:pointer}
-.swatch{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px}
-.tablemini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
-.tablemini th,.tablemini td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
-.tablemini th{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.tablemini td.n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-
-/* ---------- compare ---------- */
-.cmp-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.cmp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:999px;padding:3px 4px 3px 10px;font-size:13.5px;font-weight:600;max-width:100%}
-.cmp-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmp-chip button{background:none;border:0;border-radius:50%;width:24px;height:24px;color:var(--ink-2);font-size:14px;flex:none}
-.cmp-chip button:hover{background:var(--hover)}
-.cmptable th{min-width:150px}
-.cmptable td.lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 18px;margin-top:8px}
-.smgrid h4{margin:0 0 2px;font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.smgrid svg{display:block;width:100%;height:auto;overflow:visible}
-.dlrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn.sm{min-height:32px;padding:5px 11px;font-size:13px}
-/* ---------- ergonomics ----------
-   Phones get a bottom bar for the main places and a side tab for details; pickers, search suggestions and
-   notices are drawn by the page, so they look and behave the same in every browser and in the Android app. */
-:root{--bnav:0px}
-@media (max-width:760px){:root{--bnav:58px}}
-.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.panel .card,.panel .nwday,.panel .mkhead{scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
-.seg button[aria-selected="true"]{background:var(--i-raised);color:var(--i-ink)}
-.ibtn.pri{background:var(--i-accent);border-color:var(--i-accent);color:var(--i-bg);font-weight:650}
-a.btn{text-decoration:none;display:inline-flex;align-items:center}
-
-/* bottom bar (phones) */
-.bnav{display:none}
-@media (max-width:760px){
-  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line-strong);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px))}
-  .bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:58px;min-width:0;background:none;border:0;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.01em}
-  .bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .bnav button[aria-current="true"]{color:var(--ink)}
-  .bnav button[aria-current="true"]::before{content:"";position:absolute;top:-1px;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
-  .page{padding-bottom:calc(40px + var(--bnav))}
-  body.kb .bnav,body.netfull .bnav{display:none}
-}
-
-/* side tab: a handle on the right edge and the drawer it opens */
-.docktab{position:fixed;right:0;top:calc(env(safe-area-inset-top,0px) + 22vh);z-index:45;display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--i-raised);color:var(--i-ink);border:1px solid var(--i-line-3);border-right:0;border-radius:10px 0 0 10px;padding:12px calc(5px + env(safe-area-inset-right,0px)) 12px 6px;min-height:86px;box-shadow:-6px 6px 18px -8px var(--shadow)}
-.docktab .dt-l{writing-mode:vertical-rl;font-size:12.5px;font-weight:650;letter-spacing:.05em}
-.docktab .dt-dot{width:8px;height:8px;border-radius:50%;background:var(--i-accent);flex:none}
-.docktab .dt-dot[hidden]{display:none}
-.docktab .dt-c{display:none;font-size:15px;line-height:1}
-body.dock-open .docktab{visibility:hidden}
-body.netfull .docktab{z-index:66}
-@media (min-width:1001px){.docktab{min-height:68px;width:16px;padding:10px 0;justify-content:center;border-radius:8px 0 0 8px}.docktab .dt-l{display:none}.docktab .dt-c{display:block}.docktab .dt-dot{width:6px;height:6px}}
-.dockbtn{display:none}
-@media (min-width:761px){.dockbtn{display:inline-flex}}
-.dockbtn .dt-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.dockbtn .dt-dot[hidden]{display:none}
-.dockscrim{position:fixed;inset:0;z-index:70;background:rgba(4,10,12,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;touch-action:none}
-.dockscrim.open{opacity:1;visibility:visible;transition:opacity .2s}
-.dock{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(420px,calc(100vw - 44px));display:flex;flex-direction:column;background:var(--i-surface);color:var(--i-ink);color-scheme:var(--i-scheme);border-left:1px solid var(--i-line-2);box-shadow:-24px 0 60px -30px var(--shadow);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 0;transform:translateX(104%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s;outline:none}
-.dock.open{transform:none;visibility:visible;transition:transform .22s ease}
-.dockhead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--i-line);flex:none}
-.dockhead .seg{flex:1;min-width:0;display:flex}
-.dockhead .seg button{flex:1;min-height:40px;min-width:0}
-.dockhead .seg button[hidden]{display:none}
-.dockhead .closex{width:40px;height:40px;font-size:20px;line-height:1}
-.dockbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px}
-.dockpane[hidden]{display:none}
-.dock .side{height:auto;max-height:none;overflow:visible;border:0;padding:0;background:none}
-.dock .neg{color:var(--i-critical)}
-.dock .dmeta{font-family:var(--font-mono);font-size:11.5px;color:var(--i-muted);margin:2px 0 10px;line-height:1.5}
-.dupd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--i-raised);border:1px solid var(--i-line-3);border-radius:10px;padding:10px 12px;margin:10px 0}
-.dupd p{margin:0;flex:1 1 170px;min-width:0;color:var(--i-ink)}
-.dupd p small{display:block;color:var(--i-ink-2);font-size:12.5px;margin-top:2px}
-.dupd a.ibtn{text-decoration:none;display:inline-flex;align-items:center}
-.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.dgrid .ibtn{display:flex;align-items:center;min-height:44px;text-align:left;line-height:1.25;padding:6px 11px}
-.dgrid .ibtn[aria-current="true"]{border-color:var(--i-accent);color:var(--i-accent)}
-.dthemes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.dthemes button{display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;background:none;border:1px solid var(--i-line-2);border-radius:9px;color:var(--i-ink);padding:6px 8px;font-size:13.5px;text-align:left}
-.dthemes button[aria-checked="true"]{border-color:var(--i-accent);background:var(--i-raised)}
-.dthemes .tsw{width:30px;height:22px;border-radius:6px}
-.dthemes .tsw::before{left:4px;top:3px;width:10px;height:3px}
-.dthemes .tsw::after{left:4px;bottom:3px;width:4px;height:4px;box-shadow:6px 0 0 var(--s),12px 0 0 var(--g)}
-.dnews{list-style:none;margin:0;padding:0}
-.dnews li{padding:8px 0;border-bottom:1px solid var(--i-line);font-size:13.5px;line-height:1.38;overflow-wrap:anywhere}
-.dnews a{color:var(--i-ink);text-decoration:none}
-.dnews a:hover{text-decoration:underline;text-underline-offset:3px}
-.dnews small{display:block;color:var(--i-muted);font-size:12px;margin-top:1px}
-.dock details summary{cursor:pointer;color:var(--i-ink);font-weight:600;padding:8px 0}
-.dock details ul{margin:2px 0 8px;padding-left:18px;color:var(--i-ink-2);display:grid;gap:5px;font-size:13.5px}
-
-/* the selected company, on the network (narrow screens; wide screens show the profile beside it) */
-.peek{left:12px;right:60px;bottom:12px;max-width:460px;display:flex;align-items:stretch;background:var(--i-glass);border:1px solid var(--i-line-3);border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.35);overflow:hidden}
-.peek[hidden]{display:none}
-.peek .pk-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;background:none;border:0;color:var(--i-ink);padding:8px 10px 8px 12px;text-align:left}
-.peek .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.peek .pk-t{flex:1;min-width:0}
-.peek .pk-t b{display:block;font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.peek .pk-t small{display:block;font-size:11.5px;color:var(--i-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.peek .go{flex:none;font-family:var(--font-mono);font-size:11.5px;color:var(--i-accent);white-space:nowrap}
-.peek .pk-x{flex:none;width:44px;background:none;border:0;border-left:1px solid var(--i-line-2);color:var(--i-ink-2);font-size:14px}
-@media (min-width:1001px){.peek{display:none!important}}
-@media (max-width:1000px){.cwrap.has-peek .ticker{display:none}}
-
-/* the network: page scrolling wins until it is zoomed, a hint, and full screen */
-#net{touch-action:pan-y}
-#net.eng{touch-action:none}
-.nethint{left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(320px,calc(100% - 32px));background:var(--i-glass);border:1px solid var(--i-line-3);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.4;color:var(--i-ink);text-align:center;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.nethint[hidden]{display:none}
-.zoombar button svg{display:block;margin:auto}
-.cwrap.full{position:fixed;inset:0;z-index:65;height:auto;min-height:0}
-.cwrap.full .legend{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
-.cwrap.full .caption{top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px))}
-.cwrap.full .zoombar{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-.cwrap.full .ticker,.cwrap.full .peek{left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-@media (max-width:760px){.zoombar #zpng{display:none}}
-body.netfull{overflow:hidden}
-
-/* picker: a sheet from the bottom on phones, a list under the field on wider screens */
-.pick{position:fixed;inset:0;z-index:85}
-.pick[hidden]{display:none}
-.pick.sheet{display:flex;align-items:flex-end;justify-content:center;background:rgba(4,10,12,.5);touch-action:none}
-.pickbox{display:flex;flex-direction:column;min-height:0;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);box-shadow:0 24px 60px -20px var(--shadow);outline:none}
-.pick.sheet .pickbox{width:100%;max-width:560px;max-height:min(78%,640px);border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
-.pick.pop .pickbox{position:fixed;border-radius:12px}
-.pickhead{display:flex;align-items:center;gap:10px;padding:14px 8px 8px 18px;flex:none}
-.pickhead h2{flex:1;min-width:0;margin:0;font-family:var(--font-display);font-stretch:108%;font-size:17px;font-weight:720;letter-spacing:-.005em}
-.pickhead button{width:40px;height:40px;border-radius:9px;background:none;border:0;color:var(--ink-2);font-size:15px;flex:none}
-.pick.pop .pickhead{display:none}
-.pickq{flex:none;margin:0 12px 6px;background:var(--surface);border:1px solid var(--line-strong);border-radius:9px;padding:9px 11px;min-height:42px;font-size:15px;color:var(--ink)}
-.pick.pop .pickq{margin:8px 8px 4px;min-height:36px;padding:6px 9px;font-size:14px}
-.pickq[hidden]{display:none}
-.picklist{overflow:auto;overscroll-behavior:contain;min-height:0;padding:4px 6px 10px;touch-action:pan-y}
-.picklist [role=option]{display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 10px;border-radius:9px;font-size:15px;line-height:1.3;cursor:pointer}
-.pick.pop .picklist [role=option]{min-height:34px;font-size:14px}
-.picklist [role=option].act{background:var(--hover)}
-.picklist [role=option][aria-selected="true"]{font-weight:650}
-.picklist .ck{flex:none;width:18px;color:var(--accent);font-size:14px}
-.picklist .none{padding:14px 12px;color:var(--muted);font-size:14px}
-
-/* search suggestions under a field */
-.aclist{position:fixed;z-index:86;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 18px 44px -16px var(--shadow);overflow:auto;overscroll-behavior:contain;padding:4px}
-.aclist[hidden]{display:none}
-.aclist [role=option]{display:flex;align-items:center;gap:8px;min-height:46px;padding:5px 10px;border-radius:8px;cursor:pointer}
-.aclist [role=option].act{background:var(--accent-soft)}
-.aclist .odot{flex:none;margin:0}
-.aclist .t{flex:1;min-width:0}
-.aclist .t b{display:block;font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.aclist .t small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* notices: a stack above the bottom bar */
-.ntcs{position:fixed;z-index:90;left:0;right:0;bottom:calc(var(--bnav) + 12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));pointer-events:none}
-body.kb .ntcs,body.netfull .ntcs{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-.ntc{pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(520px,100%);background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;padding:7px 6px 7px 12px;font-size:14px;line-height:1.4;box-shadow:0 14px 34px -14px var(--shadow);touch-action:pan-y;animation:notein .18s ease-out}
-.ntc.out{opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s}
-@keyframes notein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ntc .ntc-i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--font-mono);background:var(--accent-soft);color:var(--ink)}
-.ntc.ok .ntc-i{background:var(--good);color:#fff}
-.ntc.warn .ntc-i{background:var(--warning);color:#1b1400}
-.ntc.err .ntc-i{background:var(--critical);color:#fff}
-.ntc .ntc-b{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:3px 0;overflow-wrap:anywhere}
-.ntc .ntc-b > span{flex:1 1 150px;min-width:0}
-.ntc .ntc-b input{flex:1 1 200px;min-width:0;background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;color:inherit;padding:7px 8px;font:12px var(--font-mono)}
-.ntc .ntc-x{flex:none;width:36px;height:36px;border-radius:8px;background:none;border:0;color:var(--muted);font-size:13px}
-.ntc .ntc-x:hover{background:var(--hover);color:var(--ink)}
-
-/* search box: two lines per result on phones, a close button, no keyboard hints where there is no keyboard */
-.cmdx{flex:none;width:40px;height:40px;margin-right:-8px;border-radius:9px;background:none;border:0;color:var(--ink-2);font-size:15px}
-@media (hover:hover) and (pointer:fine){.cmdx{display:none}}
-@media (hover:none){.cmdfoot{display:none}}
-@media (max-width:560px){
-  .cmdlist [role=option]{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px;row-gap:0;min-height:46px;align-content:center}
-  .cmdlist [role=option] .t{white-space:normal}
-  .cmdlist [role=option] .meta{grid-column:2;margin:0;padding:0;white-space:normal}
-}
-
-/* fingers need bigger targets than a mouse pointer */
-@media (pointer:coarse){
-  .ifield,.ibtn,.chip,.seg button,.lfield,.segl button,.btn,.btn.sm,.fchip,.examples button,.cmdbtn,.themebtn{min-height:44px}
-  .zoombar button,.mapzoom button{width:42px;height:42px}
-  .closex{width:40px;height:40px}
-  .tabs button{padding:13px 13px 12px}
-  .nm,.lnk{padding-block:6px}
-  .legend summary{padding:5px 2px}
-  .ents button,.nwents button,.minichip{min-height:36px;padding-inline:11px}
-  .cmp-chip button{width:36px;height:36px}
-  .thememenu button{padding:10px 8px}
-  input[type=checkbox]{width:20px;height:20px;flex:none}
-  #year{height:32px}
-  .ticker button{padding:8px 12px}
-  .rankbars button{padding:10px 8px}
-}
-@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
-
-<div class="page">
-  <header class="mast">
-    <div class="topline"><div class="eyebrow" id="topline">Who owns whom · 1900 → 26 Oct 2026</div>
-      <div class="tl-actions"><button class="cmdbtn" id="cmdBtn" aria-haspopup="dialog" title="Search entities and commands (Ctrl+K)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl2">Search</span><kbd id="cmdKbd">Ctrl K</kbd></button>
-      <button class="cmdbtn dockbtn" id="dockBtn" aria-controls="dock" title="Status, today's moves and deals, all sections">Today<span class="dt-dot" id="dockBtnDot" hidden></span></button>
-      <div class="themepick"><button class="themebtn" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" title="Change the colour theme"><span class="tsw" aria-hidden="true"></span><span id="themeName">Theme</span></button>
-      <div class="thememenu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div></div></div></div>
-    <div>
-      <h1>Global Ownership Atlas</h1>
-      <p class="lede" id="lede">Companies, banks, governments and funds linked by the stakes, takeovers, bailouts and mergers between them. Press play to watch capital move year by year, or click any company to see who owns it, what it owns and how it got there.</p>
-    </div>
-    <div class="register" id="register" aria-label="Dataset size"></div>
-  </header>
-
-  <section class="instrument" aria-label="Ownership network">
-    <div class="toolbar" id="toolbar" role="toolbar" aria-label="Network filters">
-      <div class="grp tb-search">
-        <input id="search" class="ifield" type="search" data-ac="node" placeholder="Search any company or fund" aria-label="Find a company">
-        <button class="ibtn tb-toggle" id="tbToggle" aria-expanded="false" aria-controls="tbMore">Filters</button>
-      </div>
-      <div class="tb-more" id="tbMore">
-      <div class="grp">
-        <select id="fInd" class="ifield" aria-label="Industry"></select>
-        <select id="fRegion" class="ifield" aria-label="Region"></select>
-        <select id="fCc" class="ifield" aria-label="Country"></select>
-      </div>
-      <div class="grp" id="ownChips" aria-label="Ownership"></div>
-      <span class="spacer"></span>
-      <div class="grp">
-        <span class="lbl">Layout</span>
-        <div class="seg" id="layoutSeg">
-          <button data-v="ind" aria-pressed="true">Industries</button>
-          <button data-v="region" aria-pressed="false">Regions</button>
-          <button data-v="free" aria-pressed="false">Connections</button>
-          <button data-v="group" aria-pressed="false" title="Cluster entities around the families, states and companies that ultimately control them">Groups</button>
-        </div>
-      </div>
-      <div class="grp">
-        <span class="lbl">Dot size</span>
-        <select id="fSize" class="ifield" aria-label="Dot size">
-          <option value="tier">Rough scale</option><option value="r">Revenue</option><option value="p">Profit or loss</option><option value="m">Market value</option><option value="c">Customers</option>
-        </select>
-      </div>
-      <div class="grp">
-        <button class="chip" id="tGhost" aria-pressed="true" title="Keep merged, bankrupt and absorbed companies on the map as hollow outlines">Absorbed &amp; defunct</button>
-        <button class="chip" id="tFailed" aria-pressed="false" title="Show deals that were announced but blocked or abandoned">Failed deals</button>
-        <button class="chip" id="tFlow" aria-pressed="true" title="Animate money flowing from owner to owned">Money flow</button>
-        <button class="ibtn" id="resetAll">Reset</button>
-      </div>
-      </div>
-    </div>
-
-    <div class="timeline">
-      <button class="playbtn" id="play" aria-label="Play the timeline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></button>
-      <div class="yearbox"><span class="yearbig num" id="yearBig">2026</span><span class="yearsub" id="yearSub">year shown</span></div>
-      <div class="track">
-        <svg id="histo" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <input id="year" type="range" min="1900" max="2026" step="1" value="2026" aria-label="Year">
-        <div class="ticks"><span>1900</span><span>1925</span><span>1950</span><span>1975</span><span>2000</span><span>2026</span></div>
-      </div>
-      <div class="tl-right">
-        <div class="seg" id="speedSeg" aria-label="Playback speed">
-          <button data-v="1" aria-pressed="true">1×</button><button data-v="2" aria-pressed="false">2×</button><button data-v="4" aria-pressed="false">4×</button>
-        </div>
-        <div class="stats-line" id="statsLine"></div>
-      </div>
-    </div>
-
-    <div class="stage">
-      <div class="cwrap" id="cwrap">
-        <canvas id="net" role="img" aria-label="Animated network of ownership links between companies, banks, governments and funds. Use the directory below for a text version."></canvas>
-        <details class="ovl legend" id="legend">
-          <summary>How to read</summary>
-          <div class="row"><span class="g" style="background:var(--i-private);border-radius:50%"></span>Private sector</div>
-          <div class="row"><span class="g" style="background:var(--i-state);border-radius:50%"></span>Public sector (state-owned)</div>
-          <div class="row"><span class="g" style="background:var(--i-gov);border-radius:2px"></span>Government or sovereign fund</div>
-          <div class="row"><span class="g" style="background:var(--i-ink-2);transform:rotate(45deg) scale(.8)"></span>Investor, family or foundation</div>
-          <div class="row"><span class="g" style="border:1.5px solid var(--i-ink-2);border-radius:50%"></span>Absorbed or defunct</div>
-          <hr>
-          <div class="row"><span class="ln"></span>Ownership link; thicker = bigger stake</div>
-          <div class="row"><span class="ln d"></span>Announced, not yet closed</div>
-          <div class="row"><span class="ln x"></span>Failed or blocked deal</div>
-          <div class="row" style="color:var(--i-muted)" id="sizeLegend">Dots flow from owner to owned. Size = rough scale.</div>
-        </details>
-        <div class="ovl caption" id="caption" hidden></div>
-        <div class="ovl peek" id="peek" hidden></div>
-        <div class="ovl nethint" id="netHint" role="status" hidden></div>
-        <div class="ovl ticker" id="ticker"></div>
-        <div class="ovl zoombar">
-          <button id="zin" aria-label="Zoom in">+</button>
-          <button id="zout" aria-label="Zoom out">−</button>
-          <button id="zfit" aria-label="Fit to view" title="Fit to view">⤢</button>
-          <button id="zfull" aria-label="Network full screen" aria-pressed="false" title="Full screen"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button id="zpng" aria-label="Save this view as an image" title="Save this view as an image"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="ovl tooltip" id="tip" hidden></div>
-      </div>
-      <aside class="side" id="side" aria-live="polite"></aside>
-    </div>
-  </section>
-
-  <div class="sectionhead">
-    <h2 id="exploreHead">Explore</h2>
-    <div class="eyebrow" id="yearNote">Charts follow the year and filters set above</div>
-  </div>
-  <nav class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-tab="stories" aria-selected="true">Stories</button>
-    <button role="tab" data-tab="news" aria-selected="false">News</button>
-    <button role="tab" data-tab="empires" aria-selected="false">Empires</button>
-    <button role="tab" data-tab="power" aria-selected="false">Power &amp; flows</button>
-    <button role="tab" data-tab="paths" aria-selected="false">Connection finder</button>
-    <button role="tab" data-tab="deals" aria-selected="false">Deals</button>
-    <button role="tab" data-tab="fin" aria-selected="false">Financials</button>
-    <button role="tab" data-tab="markets" aria-selected="false">Markets</button>
-    <button role="tab" data-tab="map" aria-selected="false">Maps</button>
-    <button role="tab" data-tab="compare" aria-selected="false">Compare</button>
-    <button role="tab" data-tab="directory" aria-selected="false">Directory</button>
-    <button role="tab" data-tab="fallen" aria-selected="false">Fallen giants</button>
-    <button role="tab" data-tab="method" aria-selected="false">Method &amp; sources</button>
-  </nav>
-
-  <section class="panel" role="tabpanel" id="tab-stories"></section>
-  <section class="panel" role="tabpanel" id="tab-news" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-empires" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-power" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-paths" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-deals" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-fin" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-markets" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-map" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-compare" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-directory" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-fallen" hidden></section>
-  <section class="panel" role="tabpanel" id="tab-method" hidden></section>
-
-  <footer id="foot"></footer>
-</div>
-<div class="ctip" id="ctip" hidden></div>
-<div class="cmdk" id="cmdk" hidden><div class="cmdbox" role="dialog" aria-modal="true" aria-label="Search and commands">
-  <div class="cmdin"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  <input id="cmdQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search 1,400+ entities, countries, stories, or type a year" aria-label="Search entities and commands" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list"><button class="cmdx" id="cmdX" type="button" aria-label="Close search">✕</button></div>
-  <div class="cmdlist" id="cmdList" role="listbox" aria-label="Results"></div>
-  <div class="cmdfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span>Type a year such as 2008 to jump the timeline</span></div>
-</div></div>
-<button class="docktab" id="dockTab" aria-controls="dock" aria-expanded="false" aria-label="Open the side tab: details, today and menu"><span class="dt-dot" id="dockDot" hidden></span><span class="dt-l">Details</span><span class="dt-c" aria-hidden="true">‹</span></button>
-<div class="dockscrim" id="dockScrim"></div>
-<aside class="dock" id="dock" aria-label="Side tab" tabindex="-1">
-  <div class="dockhead">
-    <div class="seg" id="dockSeg" role="tablist" aria-label="Side tab sections"><button role="tab" data-p="details" aria-selected="false">Details</button><button role="tab" data-p="today" aria-selected="true">Today</button><button role="tab" data-p="menu" aria-selected="false">Menu</button></div>
-    <button class="closex" id="dockX" aria-label="Close the side tab">›</button>
-  </div>
-  <div class="dockbody" id="dockBody">
-    <section class="dockpane" id="dockDetails" hidden></section>
-    <section class="dockpane side" id="dockToday"></section>
-    <section class="dockpane side" id="dockMenu" hidden></section>
-  </div>
-</aside>
-<nav class="bnav" id="bnav" aria-label="Main places">
-  <button data-go="net" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="8" r="2.3"/><circle cx="11" cy="17.5" r="2.3"/><path d="M8.3 7.2l7.4.6M7 9.1l3 6.3M16.7 9.9l-4.3 5.8"/></svg><span>Atlas</span></button>
-  <button data-go="news" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9.5h8M8 13h8M8 16.2h5"/></svg><span>News</span></button>
-  <button data-go="markets" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M7 16v-4M12 16V8M17 16v-7"/></svg><span>Markets</span></button>
-  <button data-go="search" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.6"/><path d="M15 15l4.6 4.6"/></svg><span>Search</span></button>
-  <button data-go="more" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>More</span></button>
-</nav>
-<div class="pick" id="pick" hidden><div class="pickbox" role="dialog" aria-modal="true" aria-labelledby="pickT" tabindex="-1">
-  <div class="pickhead"><h2 id="pickT"></h2><button data-act="pick-x" aria-label="Close">✕</button></div>
-  <input class="pickq" id="pickQ" type="search" placeholder="Type to narrow the list" aria-label="Narrow the list" autocomplete="off" spellcheck="false" hidden>
-  <div class="picklist" id="pickList" role="listbox" aria-labelledby="pickT"></div>
-</div></div>
-<div class="aclist" id="acList" role="listbox" aria-label="Suggestions" hidden></div>
-<div class="ntcs" id="notes" role="region" aria-label="Notices"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script>
-/*__DATA__*/
-/*__ENGINE__*/
 function startAtlas(D) {
 'use strict';
 const $ = (s, el) => (el || document).querySelector(s);
@@ -1077,7 +32,7 @@ const FATE = {
 };
 
 // ---------- formatting ----------
-const fmtB = v => { if (v == null || isNaN(v)) return ''; if (v < 1) { const m = v * 1000; return '$' + (m < 10 ? +m.toFixed(1) : Math.round(m)) + 'M'; } return '$' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : +v.toFixed(1)) + 'B'; };
+const fmtB = v => { if (v == null || isNaN(v)) return ''; if (v < 1) { const m = v * 1000; return '$' + (m < 10 ? +m.toFixed(1) : Math.round(m)) + 'M'; } if (v >= 1000) return '$' + (v / 1000).toFixed(v >= 10000 ? 1 : 2) + 'T'; return '$' + (v >= 100 ? Math.round(v) : +v.toFixed(1)) + 'B'; };
 const fmtN = n => Number(n).toLocaleString('en-US');
 const fmtP = p => p == null ? '' : (+p.toFixed(2)) + '%';
 // ---------- financial figures (latest) ----------
@@ -1115,9 +70,10 @@ const yTxt = l => l.u ? 'year unknown' : l.y;
 const HOLD = new Set(['acq','stk','inv','gov','jv','fnd']);
 const CSSV = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 // Canvas colours: filled from the instrument tokens by readTheme(); HTML uses var(--i-*) directly so it follows theme switches.
-const iCol = {private:'#3987e5', state:'#d95926', gov:'#199e70'};
+const iCol = {private:'#5d5d68', state:'#b3241d', gov:'#dd7b6f'};
+const hCol = {state:'#b3241d', fam:'#2b50ee', corp:'#0ba38a', fund:'#a87c08', wide:'#c9c9c4', unk:'#9a9a95', joint:'#2b50ee'};
 const iVar = cls => `var(--i-${cls === 'state' ? 'state' : cls === 'gov' ? 'gov' : 'private'})`;
-const lCol = cls => `var(--own-${cls==='state'?'state':cls==='gov'?'gov':'private'})`;
+const kindVar = (n, Y) => { const k = kindOf(n, Y); return `var(--k-${k})`; };
 const absorbedInto = n => { const m = n.inn.find(l => l.k === 'mrg'); return m ? m.s : null; };
 
 // ---------- control engine ----------
@@ -1133,17 +89,9 @@ const pctTxt = x => x == null ? '' : (x >= 99.95 ? '100' : x >= 10 ? (+x.toFixed
 const effTxt = f => f == null ? '' : pctTxt(f * 100);
 
 // ---------- state ----------
-const state = { year:YMAX, playing:false, speed:1, layout:'ind', ghosts:true, failed:false, flow:!REDUCED,
+const state = { year:YMAX, playing:false, speed:1, layout:'group', ghosts:false, failed:false, small:false, flow:!REDUCED,
   filters:{ind:'',region:'',cc:'',own:new Set(['private','state','gov'])}, selected:null, hover:null, ego:false,
-  story:null, path:null, tab:'stories', sizeBy:'tier', finSort:{k:'r', dir:-1}, finAll:false, mapMetric:'hq', mapFlows:true, mapSel:'', mapView:'cities', cityMetric:'n', mapCity:'', mapFoot:'', mapLinks:false, indiaShade:true, indiaSel:'', raceMetric:'value', graveFate:'All', graveSort:'new', dirSort:{k:'name',dir:1}, dirAll:false, dealSort:{k:'v',dir:-1} };
-
-// ---------- static header bits ----------
-(function(){
-  const cc = new Set(nodes.map(n => n.cc)).size;
-  $('#register').innerHTML = [['Entities', nodes.length], ['Ownership links', links.length], ['Countries', cc], ['Fallen giants', D.graveyard.length]]
-    .map(([k, v]) => `<div><b>${fmtN(v)}</b>${k}</div>`).join('');
-  $('#foot').innerHTML = `Data compiled from company filings, exchange disclosures, regulators and major news coverage, current to 22 October 2026. Stakes and values are approximate and shown at the time of each deal unless noted. A curated set, not an exhaustive register. Not investment advice.`;
-})();
+  story:null, path:null, tab:'stories', sizeBy:'tier', finSort:{k:'r', dir:-1}, finAll:false, mapMetric:'hand', mapFlows:true, mapSel:'', mapView:'world', cityMetric:'n', mapCity:'', mapFoot:'', mapLinks:false, indiaShade:true, indiaSel:'', raceMetric:'value', graveFate:'All', graveSort:'new', dirSort:{k:'rev',dir:-1}, dirAll:false, dealSort:{k:'v',dir:-1} };
 
 // ---------- toolbar ----------
 function fillSelects() {
@@ -1155,7 +103,7 @@ function fillSelects() {
   $('#fCc').innerHTML = `<option value="">All countries</option>` + Object.values(COUNTRY).sort((a, b) => a.name.localeCompare(b.name)).filter(c => !state.filters.region || c.region === state.filters.region).map(c => `<option value="${c.cc}">${esc(c.name)} (${cc.get(c.cc) || 0})</option>`).join('');
   $('#fInd').value = state.filters.ind; $('#fRegion').value = state.filters.region; $('#fCc').value = state.filters.cc;
 }
-$('#ownChips').innerHTML = ['private', 'state', 'gov'].map(c => `<button class="chip" data-own="${c}" aria-pressed="true"><span class="sw${c === 'gov' ? ' sq' : ''}" style="--c:${iVar(c)}"></span>${CLASS_LABEL[c]}</button>`).join('');
+$('#ownChips').innerHTML = ['private', 'state', 'gov'].map(c => `<button class="chip" data-own="${c}" aria-pressed="true">${CLASS_LABEL[c]}</button>`).join('');
 $('#ownChips').addEventListener('click', e => { const b = e.target.closest('[data-own]'); if (!b) return; const o = b.dataset.own, s = state.filters.own;
   if (s.has(o) && s.size === 1) { ['private','state','gov'].forEach(x => s.add(x)); } else if (s.has(o)) s.delete(o); else s.add(o);
   $$('#ownChips [data-own]').forEach(x => x.setAttribute('aria-pressed', s.has(x.dataset.own))); refresh({fit:true}); });
@@ -1172,14 +120,14 @@ $('#fSize').addEventListener('change', e => { state.sizeBy = e.target.value; com
 function setLayout(v) { state.layout = v; $$('#layoutSeg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); if (v === 'group') computeGroupKeys(); applyLayout(); }
 $('#layoutSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLayout(b.dataset.v); });
 function toggleBtn(id, key) { $(id).addEventListener('click', () => { state[key] = !state[key]; $(id).setAttribute('aria-pressed', state[key]); refresh(); }); }
-toggleBtn('#tGhost', 'ghosts'); toggleBtn('#tFailed', 'failed');
+toggleBtn('#tGhost', 'ghosts'); toggleBtn('#tFailed', 'failed'); toggleBtn('#tSmall', 'small');
 $('#tFlow').setAttribute('aria-pressed', state.flow);
 $('#tFlow').addEventListener('click', () => { state.flow = !state.flow; $('#tFlow').setAttribute('aria-pressed', state.flow); });
 $('#search').addEventListener('change', e => { const v = e.target.value.trim().toLowerCase(), n = (AC.last && AC.last.k === v ? AC.last.n : null) || byName.get(v); if (n) { select(n, {center:true}); e.target.value = ''; } });
 $('#search').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value.trim().toLowerCase(); const n = byName.get(v) || nodes.find(x => x.name.toLowerCase().includes(v)); if (n) { select(n, {center:true}); e.target.value = ''; } } });
-$('#resetAll').addEventListener('click', () => { stopPlay(); exitStory(); state.path = null; state.filters = {ind:'',region:'',cc:'',own:new Set(['private','state','gov'])}; state.ego = false; state.selected = null; state.layout = 'ind';
+$('#resetAll').addEventListener('click', () => { stopPlay(); exitStory(); state.path = null; state.filters = {ind:'',region:'',cc:'',own:new Set(['private','state','gov'])}; state.ego = false; state.selected = null; state.layout = 'group';
   state.sizeBy = 'tier'; $('#fSize').value = 'tier'; computeSizes(); $('#sizeLegend').textContent = SIZE_TEXT.tier; if (sim) sim.force('collide').radius(n => R(n) + 1.8);
-  $$('#ownChips [data-own]').forEach(x => x.setAttribute('aria-pressed', true)); $$('#layoutSeg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === 'ind'));
+  $$('#ownChips [data-own]').forEach(x => x.setAttribute('aria-pressed', true)); $$('#layoutSeg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === 'group'));
   fillSelects(); setYear(YMAX, {silent:true}); applyLayout(); refresh(); });
 
 // ---------- visibility ----------
@@ -1187,11 +135,14 @@ let vis = {show:new Set(), core:new Set(), pairs:[], arr:[]};
 function filterActive() { const f = state.filters; return !!(f.ind || f.region || f.cc || f.own.size < 3); }
 function passes(n, Y) { const f = state.filters; if (f.ind && n.ind !== f.ind) return false; if (f.region && COUNTRY[n.cc].region !== f.region) return false; if (f.cc && n.cc !== f.cc) return false; if (!f.own.has(classAt(n, Y))) return false; return true; }
 function storyFocus() { if (!state.story) return []; const st = D.stories[state.story.i]; return st.steps[state.story.step].focus.map(id => byId.get(id)).filter(Boolean); }
+// The network opens with what was mapped by hand, listed companies worth $40 billion or more and whoever controls them.
+const BIG = new Map();
+function bigEnough(n) { if (BIG.has(n)) return BIG.get(n); const r = ROW.get(n), ok = r ? r.m >= 40 : below(n).some(x => (ROW.get(x) || {m:0}).m >= 40 || !x.auto); BIG.set(n, ok); return ok; }
 function computeVisible() {
   const Y = state.year, fa = filterActive();
   // Added companies with no recorded owners or holdings stay out of the network (they are in the directory,
   // search and Markets) unless opened.
-  const cand = new Set(); nodes.forEach(n => { if ((alive(n, Y) || (state.ghosts && ghostAt(n, Y))) && (!n.auto || n.deg || n === state.selected)) cand.add(n); });
+  const cand = new Set(); nodes.forEach(n => { if ((alive(n, Y) || (state.ghosts && ghostAt(n, Y))) && (!n.auto || n.deg || n === state.selected) && (state.small || !n.auto || n === state.selected || bigEnough(n))) cand.add(n); });
   const act = links.filter(l => activeAt(l, Y) && cand.has(l.s) && cand.has(l.t) && (l.flag !== 'X' || state.failed));
   const sel = state.selected && cand.has(state.selected) ? state.selected : null;
   let core, shown;
@@ -1207,7 +158,7 @@ function computeVisible() {
   if (state.path) state.path.nodes.forEach(n => { if (n.f <= Y) { show.add(n); core.add(n); } });
   const pm = new Map();
   for (const l of shown) { const key = l.s.id + '>' + l.t.id; let p = pm.get(key); if (!p) { p = {key, s:l.s, t:l.t, links:[], phase:(hashStr(key) % 1000) / 1000}; pm.set(key, p); } p.links.push(l); }
-  for (const p of pm.values()) { p.links.sort((a, b) => a.y - b.y); p.top = p.links[p.links.length - 1]; const st = p.links.filter(l => l.p != null).map(l => l.p); p.stake = st.length ? Math.max(...st) : null; p.k = p.top.k; p.flag = p.top.flag; p.fresh = p.links.some(l => l.y === Y); }
+  for (const p of pm.values()) { p.links.sort((a, b) => a.y - b.y); p.top = p.links[p.links.length - 1]; const st = p.links.filter(l => l.p != null).map(l => l.p); p.stake = st.length ? Math.max(...st) : null; p.k = p.top.k; p.flag = p.top.flag; p.fresh = p.links.some(l => l.y === Y && !l.u); }
   vis = {show, core, pairs:[...pm.values()], arr:[...show]};
 }
 function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return Math.abs(h); }
@@ -1233,7 +184,7 @@ let centers = new Map();
 let GROUP_KEYS = [], GROUP_SET = new Set();
 function computeGroupKeys() {
   const Y = state.year;
-  GROUP_KEYS = ENG.roots(Y).filter(g => g.members.length >= 2).sort((a, b) => (b.members.length + Math.sqrt(b.rev + b.mv) / 4) - (a.members.length + Math.sqrt(a.rev + a.mv) / 4)).slice(0, 18).map(g => g.root.id);
+  GROUP_KEYS = ENG.roots(Y).filter(g => g.members.length >= 2).sort((a, b) => (b.members.length + Math.sqrt(b.rev + b.mv) / 4) - (a.members.length + Math.sqrt(a.rev + a.mv) / 4)).slice(0, 26).map(g => g.root.id);
   GROUP_SET = new Set(GROUP_KEYS);
 }
 function groupKey(n) {
@@ -1241,12 +192,12 @@ function groupKey(n) {
   if (state.layout === 'group') { const r = ENG.ultimate(n, state.year); return GROUP_SET.has(r.id) ? r.id : 'o:' + COUNTRY[n.cc].region; }
   return n.ind;
 }
-const groupLabel = k => k.startsWith('o:') ? 'OTHERS · ' + REGION[k.slice(2)].toUpperCase() : (byId.get(k) ? byId.get(k).name.toUpperCase() : k);
+const groupLabel = k => k.startsWith('o:') ? 'Others in ' + REGION[k.slice(2)] : (byId.get(k) ? nmShort(byId.get(k)) : k);
 function computeCenters() {
   centers = new Map(); if (state.layout === 'free') return;
   const keys = state.layout === 'region' ? REGION_ORDER : state.layout === 'group' ? GROUP_KEYS.concat(REGION_ORDER.map(r => 'o:' + r)) : IND_ORDER;
-  const cnt = new Map(); nodes.forEach(n => { const k = groupKey(n); cnt.set(k, (cnt.get(k) || 0) + 1); });
-  const circles = keys.map(k => ({k, r:Math.sqrt(cnt.get(k) || 1) * (state.layout === 'region' ? 19 : state.layout === 'group' ? 17 : 16.5) + 26}));
+  const cnt = new Map(); (vis.arr.length ? vis.arr : nodes).forEach(n => { const k = groupKey(n); cnt.set(k, (cnt.get(k) || 0) + 1); });
+  const circles = keys.map(k => ({k, r:Math.sqrt(cnt.get(k) || 1) * (state.layout === 'region' ? 19 : state.layout === 'group' ? 15 : 16.5) + (state.layout === 'group' ? 62 : 26)}));
   d3.packSiblings(circles); const enc = d3.packEnclose(circles);
   circles.forEach(c => { c.x -= enc.x; c.y -= enc.y; centers.set(c.k, c); });
 }
@@ -1298,7 +249,7 @@ function fitTo(arr, pad, dur) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   pts.forEach(n => { const r = R(n); x0 = Math.min(x0, n.x - r); y0 = Math.min(y0, n.y - r); x1 = Math.max(x1, n.x + r); y1 = Math.max(y1, n.y + r); });
   const w = Math.max(x1 - x0, 40), h = Math.max(y1 - y0, 40); pad = pad == null ? 40 : pad;
-  let k = Math.min((cw - pad * 2) / w, (ch - pad * 2) / h); k = Math.max(0.2, Math.min(k, pts.length < 6 ? 2.6 : 4));
+  let k = Math.min((cw - pad * 2) / w, (ch - pad * 2) / h); k = Math.max(0.08, Math.min(k, pts.length < 6 ? 2.6 : 4));
   fitK = k; pinched = false;   // the resting scale: from here a finger scrolls the page again
   const t = d3.zoomIdentity.translate(cw / 2 - k * (x0 + x1) / 2, ch / 2 - k * (y0 + y1) / 2).scale(k);
   const sel = d3.select(canvas); if (REDUCED || !dur) sel.call(zoom.transform, t); else sel.transition().duration(dur).call(zoom.transform, t);
@@ -1314,23 +265,28 @@ function computeHL() {
 }
 
 // ---------- drawing ----------
-const C = {bg:'#0b1315', ink:'#e7efed', ink2:'#a9bab8', muted:'#7a8e90', accent:'#9fd8c9', crit:'#e66767', pend:'#e8c46a', halo:'rgba(11,19,21,.88)', grid:'rgba(159,216,201,.045)', mark:'rgba(231,239,237,.05)', blend:'lighter', body:'Archivo, Arial, sans-serif', display:'Archivo, Arial, sans-serif'};
+const C = {bg:'#fafaf9', ink:'#17171c', ink2:'#a9bab8', muted:'#7a8e90', accent:'#9fd8c9', crit:'#e66767', pend:'#e8c46a', halo:'rgba(11,19,21,.88)', grid:'rgba(159,216,201,.045)', mark:'rgba(231,239,237,.05)', blend:'lighter', body:'Archivo, Arial, sans-serif', display:'Archivo, Arial, sans-serif'};
 function readTheme() {
   const cs = getComputedStyle(document.documentElement), v = (n, d) => cs.getPropertyValue(n).trim() || d;
   Object.assign(C, {bg:v('--i-bg', C.bg), ink:v('--i-ink', C.ink), ink2:v('--i-ink-2', C.ink2), muted:v('--i-muted', C.muted), accent:v('--i-accent', C.accent), crit:v('--i-critical', C.crit), pend:v('--i-pend', C.pend),
     halo:v('--i-halo', C.halo), grid:v('--i-grid', C.grid), mark:v('--i-mark', C.mark), blend:v('--i-blend', 'lighter') === 'source-over' ? 'source-over' : 'lighter', body:v('--font-body', C.body), display:v('--font-display', C.display)});
   iCol.private = v('--i-private', iCol.private); iCol.state = v('--i-state', iCol.state); iCol.gov = v('--i-gov', iCol.gov);
+  Object.keys(hCol).forEach(k => { hCol[k] = v(k === 'unk' ? '--k-line' : k === 'joint' ? '--k-fam' : '--k-' + k, hCol[k]); });
+  if (hCol.wide) hCol.wide = v('--i-line-3', hCol.wide);
   labelW.clear();
 }
 const labelW = new Map();
+// whose hands an entity is in, once per year drawn
+let HANDMEMO = {Y:0, m:new Map()};
+function handKind(n, Y) { if (HANDMEMO.Y !== Y) HANDMEMO = {Y, m:new Map()}; let k = HANDMEMO.m.get(n); if (!k) { k = alive(n, Y) ? whoOf(n, Y).k : 'unk'; HANDMEMO.m.set(n, k); } return k; }
 function glyph(n, x, y, r, col, ghost, k) {
-  const t = typeAt(n, state.year);
+  const t = typeAt(n, state.year); r = Math.max(r, 1.7 / k);       // never smaller than a visible speck
   ctx.beginPath();
   if (t === 'gov') { const s = r * .9; ctx.rect(x - s, y - s, s * 2, s * 2); }
   else if (t === 'fund' || t === 'fam') { const s = r * 1.15; ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath(); }
   else ctx.arc(x, y, r, 0, Math.PI * 2);
-  if (ghost) { ctx.strokeStyle = col; ctx.lineWidth = 1.3 / k; ctx.stroke(); }
-  else { ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = C.bg; ctx.lineWidth = 1.4 / k; ctx.stroke(); }
+  if (ghost) { ctx.strokeStyle = col; ctx.lineWidth = (r * k > 3 ? 1.3 : .8) / k; ctx.stroke(); }
+  else { ctx.fillStyle = col; ctx.fill(); if (r * k > 3.4) { ctx.strokeStyle = C.bg; ctx.lineWidth = 1.2 / k; ctx.stroke(); } }
 }
 function qpt(p, t) { const u = 1 - t; return [u * u * p.s.x + 2 * u * t * p.cx + t * t * p.t.x, u * u * p.s.y + 2 * u * t * p.cy + t * t * p.t.y]; }
 function draw(now) {
@@ -1356,7 +312,7 @@ function draw(now) {
     const inHL = hl ? hl.lk.has(p.key) : false;
     const ghost = ghostAt(s, Y) || ghostAt(t, Y);
     const context = !(vis.core.has(s) && vis.core.has(t));
-    const col = iCol[classAt(s, Y)];
+    const col = hCol[handKind(s, Y)];
     let a, stroke;
     if (p.flag === 'X') { stroke = C.crit; a = hl ? (inHL ? .9 : .05) : .55; }
     else if (hl) { stroke = inHL ? col : C.ink2; a = inHL ? .9 : .035; }
@@ -1386,7 +342,7 @@ function draw(now) {
       const inHL = hl ? hl.lk.has(p.key) : true; if (!inHL) continue;
       const nP = p.stake == null ? 1 : p.stake >= 50 ? 3 : p.stake >= 10 ? 2 : 1;
       const speed = p.fresh ? .00028 : .00016;
-      const col = iCol[classAt(p.s, Y)];
+      const col = hCol[handKind(p.s, Y)];
       ctx.fillStyle = col; ctx.globalAlpha = hl ? .95 : .75;
       const rr = Math.max(1.1, Math.min(2.2, 1.5 * Math.sqrt(k))) / k;
       for (let i = 0; i < nP; i++) {
@@ -1400,9 +356,9 @@ function draw(now) {
   const lossRing = state.sizeBy === 'p';
   for (const n of vis.arr) {
     if (n.x == null) continue;
-    const ghost = ghostAt(n, Y), col = iCol[classAt(n, Y)];
+    const ghost = ghostAt(n, Y), hk = handKind(n, Y), col = hCol[hk];
     let a = ghost ? .5 : 1; if (!vis.core.has(n)) a *= .42; if (hl && !hl.ids.has(n)) a *= .13; if (n.noData) a *= .4;
-    ctx.globalAlpha = a; glyph(n, n.x, n.y, R(n), col, ghost, k);
+    ctx.globalAlpha = a; glyph(n, n.x, n.y, R(n), col, ghost || hk === 'unk', k);
     if (lossRing && !n.noData && profitOf(FIN[n.id]) < 0) { ctx.strokeStyle = C.crit; ctx.lineWidth = 2 / k; ctx.beginPath(); ctx.arc(n.x, n.y, R(n) + 1.6 / k, 0, Math.PI * 2); ctx.stroke(); }
   }
   // pulses for this year's events
@@ -1424,35 +380,37 @@ function draw(now) {
   ctx.restore();
   // labels in screen space
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
-  // island labels
+  // labels: islands first, the larger ones before the smaller, none on top of another
+  const cell = 60, gridH = new Map();
+  const hit = (x, y, w, h) => { const c0 = Math.floor(x / cell), c1 = Math.floor((x + w) / cell), r0 = Math.floor(y / cell), r1 = Math.floor((y + h) / cell);
+    for (let i = c0; i <= c1; i++) for (let j = r0; j <= r1; j++) { const a = gridH.get(i + ',' + j); if (a) for (const q of a) if (x < q[0] + q[2] && x + w > q[0] && y < q[1] + q[3] && y + h > q[1]) return true; } return false; };
+  const add = (x, y, w, h) => { const c0 = Math.floor(x / cell), c1 = Math.floor((x + w) / cell), r0 = Math.floor(y / cell), r1 = Math.floor((y + h) / cell); for (let i = c0; i <= c1; i++) for (let j = r0; j <= r1; j++) { const key = i + ',' + j; (gridH.get(key) || gridH.set(key, []).get(key)).push([x, y, w, h]); } };
   if (state.layout !== 'free' && k < 2.4) {
     const bb = new Map();
-    for (const n of vis.arr) { if (n.x == null || !vis.core.has(n)) continue; const g2 = groupKey(n); let b = bb.get(g2); if (!b) { b = {x0:Infinity, x1:-Infinity, y0:Infinity, n:0}; bb.set(g2, b); } b.x0 = Math.min(b.x0, n.x); b.x1 = Math.max(b.x1, n.x); b.y0 = Math.min(b.y0, n.y - R(n)); b.n++; }
-    ctx.font = '500 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-    for (const [g2, b] of bb) {
-      if (b.n < (state.layout === 'group' ? 3 : 2)) continue; const sx = ((b.x0 + b.x1) / 2) * k + tf.x, sy = b.y0 * k + tf.y - 8;
-      if (sx < -100 || sx > cw + 100 || sy < 0 || sy > ch) continue;
-      const txt = state.layout === 'region' ? REGION[g2].toUpperCase() : state.layout === 'group' ? groupLabel(g2) : IND_SHORT[g2];
-      ctx.fillStyle = C.muted; ctx.globalAlpha = hl ? .45 : .95; ctx.fillText(txt, sx, sy); ctx.globalAlpha = 1;
+    for (const n of vis.arr) { if (n.x == null || !vis.core.has(n)) continue; const g2 = groupKey(n); let b = bb.get(g2); if (!b) { b = {x0:Infinity, x1:-Infinity, y0:Infinity, y1:-Infinity, n:0}; bb.set(g2, b); } b.x0 = Math.min(b.x0, n.x); b.x1 = Math.max(b.x1, n.x); b.y0 = Math.min(b.y0, n.y - R(n)); b.y1 = Math.max(b.y1, n.y + R(n)); b.n++; }
+    ctx.font = `650 12.5px ${C.body}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineWidth = 3.5; ctx.strokeStyle = C.halo; ctx.lineJoin = 'round';
+    for (const [g2, b] of [...bb].sort((x, y) => y[1].n - x[1].n)) {
+      if (b.n < (state.layout === 'group' ? 3 : 2)) continue; const sx = ((b.x0 + b.x1) / 2) * k + tf.x, top = b.y0 * k + tf.y - 7, bot = b.y1 * k + tf.y + 17;
+      if (sx < -100 || sx > cw + 100 || bot < 0 || top > ch) continue;
+      const other = state.layout === 'group' && g2.startsWith('o:'), txt = state.layout === 'region' ? REGION[g2] : state.layout === 'group' ? groupLabel(g2) : indShort(g2);
+      const w = ctx.measureText(txt).width, x = Math.max(w / 2 + 4, Math.min(cw - w / 2 - 4, sx)), y = [top, bot].find(v => !hit(x - w / 2 - 3, v - 13, w + 6, 17)); if (y == null) continue;
+      add(x - w / 2 - 3, y - 13, w + 6, 17);
+      ctx.globalAlpha = hl ? .4 : 1; ctx.strokeText(txt, x, y); ctx.fillStyle = other ? C.muted : C.ink; ctx.fillText(txt, x, y); ctx.globalAlpha = 1;
     }
   }
   // node labels with simple collision avoidance
-  ctx.font = `500 11.5px ${C.body}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = `500 12.5px ${C.body}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   const cand = [];
   for (const n of vis.arr) {
     if (n.x == null) continue;
     const inH = hl && hl.ids.has(n);
     const big = state.sizeBy === 'tier' ? n.tier : n.rad >= 11 ? 5 : n.rad >= 6.5 ? 4 : n.rad >= 3.6 ? 3 : 2;
-    const show = inH || n === state.selected || (!hl && ((big >= 5 && k >= .32) || (big >= 4 && k >= .62) || (big >= 3 && k >= 1.25) || k >= 2.1));
+    const show = inH || n === state.selected || (!hl && ((big >= 5 && k >= (state.layout === 'group' ? .62 : .32)) || (big >= 4 && k >= (state.layout === 'group' ? .95 : .62)) || (big >= 3 && k >= 1.25) || k >= 2.1));
     if (!show) continue;
     const sx = n.x * k + tf.x, sy = n.y * k + tf.y; if (sx < -50 || sx > cw + 10 || sy < -10 || sy > ch + 10) continue;
     cand.push({n, sx, sy, pr:(n === state.selected ? 1e6 : 0) + (inH ? 1e5 : 0) + (state.sizeBy === 'tier' ? n.tier * 1000 : n.rad * 400) + n.deg});
   }
   cand.sort((a, b) => b.pr - a.pr);
-  const placed = [], cell = 60, gridH = new Map();
-  const hit = (x, y, w, h) => { const c0 = Math.floor(x / cell), c1 = Math.floor((x + w) / cell), r0 = Math.floor(y / cell), r1 = Math.floor((y + h) / cell);
-    for (let i = c0; i <= c1; i++) for (let j = r0; j <= r1; j++) { const a = gridH.get(i + ',' + j); if (a) for (const q of a) if (x < q[0] + q[2] && x + w > q[0] && y < q[1] + q[3] && y + h > q[1]) return true; } return false; };
-  const add = (x, y, w, h) => { const c0 = Math.floor(x / cell), c1 = Math.floor((x + w) / cell), r0 = Math.floor(y / cell), r1 = Math.floor((y + h) / cell); for (let i = c0; i <= c1; i++) for (let j = r0; j <= r1; j++) { const key = i + ',' + j; (gridH.get(key) || gridH.set(key, []).get(key)).push([x, y, w, h]); } };
   let count = 0;
   for (const c of cand) {
     if (count > 220) break;
@@ -1495,14 +453,14 @@ canvas.addEventListener('click', e => { const r = canvas.getBoundingClientRect()
 canvas.addEventListener('dblclick', e => { const r = canvas.getBoundingClientRect(); const n = nodeAt(e.clientX - r.left, e.clientY - r.top); if (n) centerOn(n, 2.4); });
 function centerOn(n, kk) { if (!zoom || !n || n.x == null) return; pinched = false; const k = kk || Math.max(tf.k, 1.6); const t = d3.zoomIdentity.translate(cw / 2 - n.x * k, ch / 2 - n.y * k).scale(k); const s = d3.select(canvas); if (REDUCED) s.call(zoom.transform, t); else s.transition().duration(650).call(zoom.transform, t); }
 function select(n, opt) {
-  opt = opt || {}; state.selected = n; state.hover = null;
+  opt = opt || {}; if (opt.scroll) { openCo(n); return; }                // from anywhere but the network: its own page
+  state.selected = n; state.hover = null;
   if (state.path && !state.path.nodes.includes(n)) state.path = null;
   if (n.f > state.year) setYear(Math.max(n.f, Math.min(YMAX, n.e || YMAX)), {silent:true});
   else if (!state.ghosts && ghostAt(n, state.year)) setYear(n.e, {silent:true});
   refresh({keepSide:false});
   if (opt.center) setTimeout(() => centerOn(n), 60);
   // narrow screens open the profile in the side tab, where the reader is; wide ones go to the network beside it
-  if (opt.scroll) { if (isNarrow()) openDock('details'); else $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); }
 }
 $('#zin').addEventListener('click', () => d3.select(canvas).transition().duration(REDUCED ? 0 : 250).call(zoom.scaleBy, 1.4));
 $('#zout').addEventListener('click', () => d3.select(canvas).transition().duration(REDUCED ? 0 : 250).call(zoom.scaleBy, 1 / 1.4));
@@ -1520,7 +478,7 @@ function autoNote(n) {
   const wdTxt = x.q ? ` ${x.s ? 'Its description' + (wdOwners ? ' and owners come' : ' comes') : 'Its details come'} from Wikidata, which volunteers keep up and which can lag behind.` : x.s ? ' Its owners are not mapped yet.' : '';
   return `<p class="autonote">${what}${wdTxt}${links.length ? ' ' + links.join(' · ') : ''}</p>`;
 }
-function nameBtn(n, Y) { return `<button class="nm" data-node="${n.id}"><span class="dot" style="--c:${iVar(classAt(n, Y))}"></span><span>${esc(n.name)}</span></button>`; }
+function nameBtn(n, Y) { return `<button class="nm" data-node="${n.id}"><span class="dot" style="--c:${handVar(n, Y)}"></span><span>${esc(n.name)}</span></button>`; }
 function dealLine(l, persp) {
   const Y = state.year, kd = KIND[l.k];
   const stake = l.p != null && l.k !== 'mrg' ? ` ${fmtP(l.p)}` : '';
@@ -1540,7 +498,7 @@ function renderSide() {
   const born = nodes.filter(n => n.f === Y && !n.fu), fell = nodes.filter(n => n.e === Y), sw = switchesIn(Y);
   const showAll = side.dataset.all === '1';
   side.innerHTML = `<div class="ey">Year at a glance</div><h2 class="num">${Y}</h2>
-  <dl class="statgrid"><div><dt>Entities</dt><dd class="num">${fmtN(aliveN)}</dd></div><div><dt>Live ownership links</dt><dd class="num">${fmtN(actL)}</dd></div><div><dt>Deals this year</dt><dd class="num">${ds.length}</dd></div><div><dt>Disclosed value</dt><dd class="num">${val ? fmtB(val) : '–'}</dd></div></dl>
+  <dl class="statgrid"><div><dt>Organisations</dt><dd class="num">${fmtN(aliveN)}</dd></div><div><dt>Live ownership links</dt><dd class="num">${fmtN(actL)}</dd></div><div><dt>Deals this year</dt><dd class="num">${ds.length}</dd></div><div><dt>Disclosed value</dt><dd class="num">${val ? fmtB(val) : '–'}</dd></div></dl>
   <h3>Deals in ${Y}</h3>${ds.length ? `<ul class="deals">${(showAll ? ds : ds.slice(0, 12)).map(l => dealLine(l)).join('')}</ul>${ds.length > 12 ? `<button class="ibtn" data-act="alldeals" style="margin-top:8px">${showAll ? 'Show fewer' : 'Show all ' + ds.length + ' deals'}</button>` : ''}` : `<p>No deals recorded for ${Y} in this dataset. Drag the timeline or press play.</p>`}
   ${born.length ? `<h3>Founded in ${Y}</h3><div class="chipsline">${born.map(n => nameBtn(n, Y)).join(' ')}</div>` : ''}
   ${fell.length ? `<h3>Last year as an independent company</h3><div class="chipsline">${fell.map(n => nameBtn(n, Y)).join(' ')}</div>` : ''}
@@ -1635,7 +593,7 @@ function controlHTML(n) {
   else if (d.how === 'wide') {
     const blk = d.block || [], key = blk.length ? (S.ult.get(blk[0].s) || blk[0].s) : null;
     const via = blk.filter(h => h.s !== key).map(h => esc(h.s.name)), direct = blk.some(h => h.s === key);
-    head = `No owner controls it on these rules. ${blk.length > 1 ? `The largest block, ${nb(key)}, holds ${pctTxt(d.pct)} through ${via.join(', ')}${direct ? ' and directly' : ''}.` : d.lead ? `The largest holder is ${nb(d.lead.s)} with ${pctTxt(d.pct)}.` : ''}`;
+    head = `No owner controls it on these rules. ${blk.length > 1 ? `The largest block on record, ${nb(key)}, holds ${pctTxt(d.pct)} through ${via.join(', ')}${direct ? ' and directly' : ''}.` : d.lead ? `The largest holder on record is ${nb(d.lead.s)} with ${pctTxt(d.pct)}.` : ''}`;
   } else if (d.how === 'unknown') head = `Its recorded owners have not disclosed their stakes.`;
   else {
     if (t === 'gov') head = ''; else if (t === 'fam') head = `Family, foundation or partnership: no outside owner.`;
@@ -1670,7 +628,7 @@ function ganttHTML(n) {
   rows.forEach((r, i) => { const y = i * rh + 4, nm = r.o.name.length > 17 ? r.o.name.slice(0, 16) + '…' : r.o.name;
     h += `<text x="${lw - 6}" y="${y + 9}" text-anchor="end" font-size="10.5" style="fill:var(--i-ink-2)">${esc(nm)}<title>${esc(r.o.name)}</title></text>`;
     r.segs.forEach(l => { const a = xs(l.y), b = xs(l.e || YMAX + 1), wdt = Math.max(2, b - a), op = l.p == null ? .55 : .35 + Math.min(l.p, 100) / 100 * .65;
-      h += `<rect x="${a.toFixed(1)}" y="${y + 2}" width="${wdt.toFixed(1)}" height="12" rx="2" style="fill:${iVar(classAt(r.o, l.y))};fill-opacity:${op.toFixed(2)}${l.flag === 'P' ? ';stroke:var(--i-pend);stroke-dasharray:3 2' : ''}"><title>${esc(r.o.name)}: ${KIND[l.k].label.toLowerCase()}${l.p != null ? ' ' + fmtP(l.p) : ''}, ${l.u ? 'start year unknown' : l.y + (l.e ? '–' + l.e : ' onward')}${l.flag === 'P' ? ' (pending)' : ''}</title></rect>`;
+      h += `<rect x="${a.toFixed(1)}" y="${y + 2}" width="${wdt.toFixed(1)}" height="12" rx="2" style="fill:${kindVar(r.o, l.y)};fill-opacity:${op.toFixed(2)}${l.flag === 'P' ? ';stroke:var(--i-pend);stroke-dasharray:3 2' : ''}"><title>${esc(r.o.name)}: ${KIND[l.k].label.toLowerCase()}${l.p != null ? ' ' + fmtP(l.p) : ''}, ${l.u ? 'start year unknown' : l.y + (l.e ? '–' + l.e : ' onward')}${l.flag === 'P' ? ' (pending)' : ''}</title></rect>`;
       if (l.p != null && wdt > 30) h += `<text x="${(a + 4).toFixed(1)}" y="${y + 11.5}" font-size="9.5" style="fill:var(--i-bg);font-family:var(--font-mono)">${pctTxt(l.p)}</text>`; }); });
   const yx = xs(Math.min(state.year, YMAX) + .5);
   h += `<line x1="${yx.toFixed(1)}" x2="${yx.toFixed(1)}" y1="0" y2="${H - 12}" style="stroke:var(--i-ink);stroke-width:1;stroke-dasharray:2 2"/>`;
@@ -1692,7 +650,9 @@ function renderProfile(n) {
   const pts = series(n), hasHold = !!pts && pts.some(d => d.hold > 0), hasVal = !!pts && pts.some(d => d.val > 0);
   const rel =(arr, persp) => arr.length ? `<ul class="rel">${arr.map(l => { const o = l.s === persp ? l.t : l.s; return `<li>${nameBtn(o, Y)}<span class="meta">${l.p != null ? fmtP(l.p) + ' · ' : ''}${KIND[l.k].label.toLowerCase()} · ${yTxt(l)}${l.flag === 'P' ? ' · pending' : ''}</span></li>`; }).join('')}</ul>` : `<p>None recorded for ${Y}.</p>`;
   side.innerHTML = `<div class="prof-head"><div><div class="ey">${esc(IND[n.ind])}</div><h2>${esc(n.name)}</h2></div><button class="closex" data-act="close" aria-label="Close profile">✕</button></div>
-  <div class="pchips"><span class="pchip">${n.city && n.city.cc === n.cc ? esc(n.city.name) + ', ' : ''}${esc(COUNTRY[n.cc].name)}</span>${n.city && n.city.cc !== n.cc ? `<span class="pchip">Head office ${esc(n.city.name)}</span>` : ''}<span class="pchip"><span class="sw" style="--c:${iVar(cls)}"></span>${esc(TYPE_LABEL[t])}</span><span class="pchip">${foundedTxt(n)}</span>${n.e ? `<span class="pchip">Ended ${n.e}</span>` : ''}</div>
+  <p style="font-family:var(--font-serif);font-size:19px;line-height:1.3;color:var(--i-ink);margin:0 0 10px">${Y === YMAX ? verdict(n).replace(/<\/?button[^>]*>/g, '') : ''}</p>
+  <div class="pact" style="margin:0 0 12px"><button class="ibtn pri" data-act="page">Open its page</button></div>
+  <div class="pchips"><span class="pchip">${n.city && n.city.cc === n.cc ? esc(n.city.name) + ', ' : ''}${esc(COUNTRY[n.cc].name)}</span>${n.city && n.city.cc !== n.cc ? `<span class="pchip">Head office ${esc(n.city.name)}</span>` : ''}<span class="pchip">${esc(TYPE_LABEL[t])}</span><span class="pchip">${foundedTxt(n)}</span>${n.e ? `<span class="pchip">Ended ${n.e}</span>` : ''}</div>
   ${status ? `<p style="color:var(--i-accent)">${status}</p>` : ''}
   <p>${esc(n.desc)}</p>${autoNote(n)}
   ${n.triv ? `<p class="triv"><span>Did you know</span>${esc(n.triv)}</p>` : ''}
@@ -1721,6 +681,7 @@ side.addEventListener('click', e => {
   else if (act === 'empire') { EMP.root = state.selected; openTab('empires', true); }
   else if (act === 'compare') { cmpAdd(state.selected.id); openTab('compare', true); }
   else if (act === 'link') copyLink();
+  else if (act === 'page') openCo(state.selected);
 });
 
 // ---------- ticker, stats, histogram ----------
@@ -1730,6 +691,7 @@ function renderTicker() {
 }
 $('#ticker').addEventListener('click', e => { const b = e.target.closest('[data-node]'); if (b) select(byId.get(b.dataset.node), {center:true}); });
 function renderStats() {
+  if (!NET.on) return;
   const Y = state.year, shown = vis.arr.filter(n => vis.core.has(n) && !ghostAt(n, Y)).length;
   $('#statsLine').textContent = `${fmtN(shown)} shown · ${fmtN(vis.pairs.length)} links · ${yearDeals(Y).length} deals in ${Y}`;
   $('#yearBig').textContent = Y; $('#year').value = Y;
@@ -1752,16 +714,17 @@ function setYear(Y, opt) {
 }
 function refresh(opt) {
   opt = opt || {};
-  computeVisible(); syncSim(opt.reheat); computeHL(); renderSide(); renderTicker(); renderStats(); renderHisto(); renderPeek(); renderFilterCount(); dockSync();
-  if (opt.fit) setTimeout(() => fitTo(vis.arr.filter(n => vis.core.has(n)), 30, 600), 250);
-  scheduleTab();
+  if (NET.on) { computeVisible(); syncSim(opt.reheat); computeHL(); renderSide(); renderTicker(); renderHisto(); renderPeek(); renderStats(); }
+  renderFilterCount(); dockSync(); syncYear();
+  if (opt.fit && NET.on) setTimeout(() => fitTo(vis.arr.filter(n => vis.core.has(n)), 30, 600), 250);
+  if (!opt.quiet) scheduleTab();
   writeHashSoon();
 }
 // Narrow screens: the selected company as a card at the foot of the network; it opens the side tab.
 function renderPeek() {
   const peek = $('#peek'), n = state.selected, on = !!n && !state.story;
   peek.hidden = !on; wrap.classList.toggle('has-peek', on); if (!on) { peek.innerHTML = ''; return; }
-  peek.innerHTML = `<button class="pk-main" data-act="peek-open" aria-label="Show details for ${esc(n.name)}"><span class="dot" style="--c:${iVar(classAt(n, state.year))}"></span><span class="pk-t"><b>${esc(n.name)}</b><small>${esc(COUNTRY[n.cc].name)} · ${esc(IND[n.ind])}</small></span><span class="go">Details ›</span></button><button class="pk-x" data-act="peek-x" aria-label="Clear the selection">✕</button>`;
+  peek.innerHTML = `<button class="pk-main" data-act="peek-open" aria-label="Show details for ${esc(n.name)}"><span class="dot" style="--c:${handVar(n, state.year)}"></span><span class="pk-t"><b>${esc(n.name)}</b><small>${esc(COUNTRY[n.cc].name)} · ${esc(IND[n.ind])}</small></span><span class="go">Details ›</span></button><button class="pk-x" data-act="peek-x" aria-label="Clear the selection">✕</button>`;
 }
 $('#peek').addEventListener('click', e => { if (e.target.closest('[data-act="peek-x"]')) { state.selected = null; state.ego = false; refresh(); } else if (e.target.closest('[data-act="peek-open"]')) openDock('details'); });
 // Android back button (app wrapper): close the innermost open thing; false means nothing was open.
@@ -1771,13 +734,14 @@ window.atlasBack = function () {
   if (!$('#cmdk').hidden) { closeCmd(); return true; }
   if (DOCK.open) { closeDock(); return true; }
   if (wrap.classList.contains('full')) { setFull(false); return true; }
-  if (state.story) { exitStory(); return true; }
-  if (state.path) { state.path = null; refresh(); return true; }
-  if (state.selected) { state.selected = null; state.ego = false; refresh(); return true; }
-  if (!$('#themeMenu').hidden) { openThemeMenu(false); return true; }
+  if (state.tab === 'net') {
+    if (state.story) { exitStory(); return true; }
+    if (state.path) { state.path = null; refresh(); return true; }
+    if (state.selected) { state.selected = null; state.ego = false; refresh(); return true; }
+  }
   const lg = $('#legend'); if (lg && lg.open) { lg.open = false; return true; }
-  if ($('#toolbar').classList.contains('open')) { setToolbarOpen(false); return true; }
-  return false;
+  if (state.tab === 'net' && $('#toolbar').classList.contains('open')) { setToolbarOpen(false); return true; }
+  return goBack();
 };
 function scheduleTab() { if (pending) return; pending = requestAnimationFrame(() => { pending = 0; renderTab(state.tab, false); }); }
 $('#year').addEventListener('input', e => { const v = +e.target.value; stopPlay(); setYear(v); }); // read before stopPlay() redraws the slider
@@ -1796,44 +760,14 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- tabs ----------
-const TABS = ['stories', 'news', 'empires', 'power', 'paths', 'deals', 'fin', 'markets', 'map', 'compare', 'directory', 'fallen', 'method'];
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) openTab(b.dataset.tab); });
-function openTab(t, scroll) {
-  closeDock(); hideC();
-  state.tab = t; $$('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
-  TABS.forEach(x => { $('#tab-' + x).hidden = x !== t; });
-  renderTab(t, true);
-  writeHashSoon();
-  const tb = $(`#tabs [data-tab="${t}"]`); if (tb && tb.scrollIntoView) { const r = tb.getBoundingClientRect(), pr = $('#tabs').getBoundingClientRect(); if (r.left < pr.left || r.right > pr.right) $('#tabs').scrollLeft += r.left - pr.left - 24; }
-  if (scroll) $('#tabs').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'});
-  navSync();
-}
 const rendered = {};
-function renderTab(t, first) {
-  if (t === 'stories') { if (!rendered.stories) renderStories(); }
-  else if (t === 'news') renderNews();
-  else if (t === 'paths') { if (!rendered.paths) renderPaths(); }
-  else if (t === 'empires') renderEmpires();
-  else if (t === 'power') renderPower();
-  else if (t === 'compare') renderCompare();
-  else if (t === 'deals') renderDeals();
-  else if (t === 'fin') renderFin();
-  else if (t === 'markets') renderMarkets();
-  else if (t === 'map') renderMap();
-  else if (t === 'directory') renderDirectory();
-  else if (t === 'fallen') { if (!rendered.fallen) renderFallen(); }
-  else if (t === 'method') { if (!rendered.method) renderMethod(); }
-}
-
 // ---------- stories ----------
 function renderStories() {
   rendered.stories = true;
-  $('#tab-stories').innerHTML = `<p class="sub" style="color:var(--ink-2);margin:0 0 14px;max-width:72ch">Guided tours through the network. Each step moves the timeline, highlights the companies involved and explains what happened. Use the arrows on the caption to move between steps.</p>
-  <div class="stories">${D.stories.map((s, i) => `<article class="card story"><div class="meta">${s.steps.length} steps</div><h3>${esc(s.title)}</h3><p>${esc(s.blurb)}</p><div class="row"><span class="years">${s.steps[0].y}–${s.steps[s.steps.length - 1].y}</span><button class="btn" data-story="${i}">Play story</button></div></article>`).join('')}</div>`;
-  $('#tab-stories').addEventListener('click', e => { const b = e.target.closest('[data-story]'); if (b) startStory(+b.dataset.story); });
+  $('#tab-stories').innerHTML = `<div class="stories">${D.stories.map((s, i) => `<article class="card story"><div class="meta">${s.steps.length} steps</div><h3>${esc(s.title)}</h3><p>${esc(s.blurb)}</p><div class="row"><span class="years">${s.steps[0].y}–${s.steps[s.steps.length - 1].y}</span><button class="btn" data-story="${i}">Play story</button></div></article>`).join('')}</div>`;
 }
 let storyTimer = null;
-function startStory(i) { stopPlay(); state.path = null; state.selected = null; state.ego = false; state.story = {i, step:0, auto:!REDUCED}; $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); applyStep(); }
+function startStory(i) { stopPlay(); state.path = null; state.selected = null; state.ego = false; showNet(); state.story = {i, step:0, auto:!REDUCED}; applyStep(); }
 function applyStep() {
   const st = D.stories[state.story.i], sp = st.steps[state.story.step];
   setYear(sp.y, {silent:true}); refresh({reheat:.3}); renderCaption();
@@ -1860,26 +794,25 @@ function exitStory() { if (!state.story) return; clearTimeout(storyTimer); state
 function renderPaths() {
   rendered.paths = true;
   const ex = D.examples.map(([a, b]) => `<button data-a="${a}" data-b="${b}">${esc(byId.get(a).name)} ↔ ${esc(byId.get(b).name)}</button>`).join('');
-  $('#tab-paths').innerHTML = `<div class="card"><h3>How are two organisations connected?</h3><p class="sub">Finds the shortest chain of ownership, investment or merger links between any two entities, in either direction.</p>
-  <form class="pf" id="pfForm"><label>From<input class="lfield" id="pfA" data-ac="node" placeholder="e.g. Amazon" autocomplete="off"></label>
+  $('#tab-paths').innerHTML = `<div class="pfc"><form class="pf" id="pfForm"><label>From<input class="lfield" id="pfA" data-ac="node" placeholder="e.g. Amazon" autocomplete="off"></label>
   <button type="button" class="btn ghost" id="pfSwap" aria-label="Swap">⇄</button>
   <label>To<input class="lfield" id="pfB" data-ac="node" placeholder="e.g. Reliance Industries" autocomplete="off"></label>
   <button class="btn" type="submit">Find connection</button></form>
-  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--ink-2)"><input type="checkbox" id="pfYear"> Only use links active in the selected year (<span id="pfYearV">${state.year}</span>)</label>
-  <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13.5px;color:var(--ink-2)"><input type="checkbox" id="pfOrg"> Allow routes through the IMF, World Bank and other multilateral lenders (every member state is linked to them)</label>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--ink-2)"><input type="checkbox" id="pfYear"><span>Only links active in <span id="pfYearV">${state.year}</span>, the year shown in the network</span></label>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13.5px;color:var(--ink-2)"><input type="checkbox" id="pfOrg"><span>Allow routes through the IMF, World Bank and other lenders that every member state is linked to</span></label>
   <div class="examples" id="pfEx"><span class="eyebrow" style="align-self:center;margin-right:4px">Try</span>${ex}</div>
   <div id="pfOut"></div></div>`;
   $('#pfForm').addEventListener('submit', e => { e.preventDefault(); runPath(); });
   $('#pfSwap').addEventListener('click', () => { const a = $('#pfA').value; $('#pfA').value = $('#pfB').value; $('#pfB').value = a; });
   $('#pfEx').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; $('#pfA').value = byId.get(b.dataset.a).name; $('#pfB').value = byId.get(b.dataset.b).name; runPath(); });
   $('#pfOut').addEventListener('click', e => { const b = e.target.closest('[data-node]'); if (b) select(byId.get(b.dataset.node), {center:true, scroll:true});
-    const s = e.target.closest('[data-showpath]'); if (s && state.lastPath) { state.path = state.lastPath; state.selected = null; exitStory(); refresh(); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); setTimeout(() => fitTo(state.path.nodes.filter(n => n.x != null), 80, 700), 300); } });
+    const s = e.target.closest('[data-showpath]'); if (s && state.lastPath) { state.path = state.lastPath; state.selected = null; exitStory(); refresh(); showNet(); setTimeout(() => fitTo(state.path.nodes.filter(n => n.x != null), 80, 700), 300); } });
 }
 function findNode(v) { v = (v || '').trim().toLowerCase(); if (!v) return null; if (AC.last && AC.last.k === v) return AC.last.n; return byName.get(v) || nodes.find(n => n.name.toLowerCase().startsWith(v)) || nodes.find(n => n.name.toLowerCase().includes(v)); }
 function runPath() {
   const A = findNode($('#pfA').value), B = findNode($('#pfB').value), out = $('#pfOut'), Y = state.year, onlyY = $('#pfYear').checked, viaOrg = $('#pfOrg').checked;
   if (!A || !B) { out.innerHTML = `<p class="empty">Pick two names from the list. Start typing and choose a suggestion.</p>`; return; }
-  if (A === B) { out.innerHTML = `<p class="empty">Choose two different entities.</p>`; return; }
+  if (A === B) { out.innerHTML = `<p class="empty">Choose two different names.</p>`; return; }
   const ok = l => l.flag !== 'X' && (!onlyY || activeAt(l, Y));
   const prev = new Map([[A, null]]), q = [A];
   while (q.length) { const x = q.shift(); if (x === B) break; for (const l of x.out.concat(x.inn)) { if (!ok(l)) continue; const o = l.s === x ? l.t : l.s; if (!prev.has(o) && (viaOrg || o === B || !isMultilateral(o))) { prev.set(o, {from:x, l}); q.push(o); } } }
@@ -1891,7 +824,7 @@ function runPath() {
   chain.forEach((c, i) => {
     if (i > 0) { const l = c.via.l, from = c.via.from, fwd = l.s === from; const kd = KIND[l.k];
       h += `<li class="pe"><b>${fwd ? kd.act : kd.pas}</b>${l.p != null && l.k !== 'mrg' ? ' · ' + fmtP(l.p) : ''} · ${yTxt(l)}${l.e && l.k !== 'asset' ? '–' + l.e : ''}${l.v ? ' · ' + fmtB(l.v) : ''}${l.flag === 'P' ? ' · pending' : ''}${l.note ? `<small>${esc(l.note)}</small>` : ''}</li>`; }
-    h += `<li class="pn"><span class="odot" style="--c:${lCol(classAt(c.n, Y))}"></span><button class="lnk" data-node="${c.n.id}">${esc(c.n.name)}</button><small>${esc(COUNTRY[c.n.cc].name)} · ${esc(IND[c.n.ind])}</small></li>`;
+    h += `<li class="pn"><span class="odot" style="--c:${handVar(c.n, Y)}"></span><button class="lnk" data-node="${c.n.id}">${esc(c.n.name)}</button><small>${esc(COUNTRY[c.n.cc].name)} · ${esc(IND[c.n.ind])}</small></li>`;
   });
   h += `</ol><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-showpath="1">Show this chain on the atlas</button><span class="empty" style="padding:6px 0">${ps.length - 1} link${ps.length > 2 ? 's' : ''} apart</span></div>`;
   out.innerHTML = h;
@@ -1926,14 +859,14 @@ function renderDeals() {
   if (!el.dataset.init) {
     el.dataset.init = 1;
     el.innerHTML = `<dl class="kpis" id="dKpis"></dl>
-    <div class="grid2"><div class="card chart"><h3>Deals per year</h3><p class="sub">Every recorded acquisition, merger, stake, funding round, bailout and asset purchase. Click a bar to jump to that year.</p><div class="scrollx"><div id="cDeals" style="min-width:560px"></div></div></div>
-    <div class="card chart"><h3>Disclosed deal value per year</h3><p class="sub">Sum of announced values in US dollars (nominal). Many deals have no public value.</p><div class="scrollx"><div id="cValue" style="min-width:560px"></div></div></div></div>
+    <div class="grid2"><div class="card chart"><h3>Deals per year</h3><p class="sub">Every recorded acquisition, merger, stake, funding round, bailout and asset purchase. Click a bar to jump to that year.</p><div id="cDeals"></div></div>
+    <div class="card chart"><h3>Disclosed deal value per year</h3><p class="sub">Sum of announced values in US dollars (nominal). Many deals have no public value.</p><div id="cValue"></div></div></div>
     <div class="card chart" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h3>Biggest buyers</h3><p class="sub" id="raceSub"></p></div>
     <div class="segl" id="raceSeg"><button data-v="value" aria-pressed="true">Money spent</button><button data-v="hold" aria-pressed="false">Active holdings</button></div></div>
-    <div class="legend-l"><span><i style="--c:var(--own-private)"></i>Private sector</span><span><i style="--c:var(--own-state)"></i>Public sector</span><span><i style="--c:var(--own-gov)"></i>Government &amp; sovereign</span></div><div id="cRace"></div><p class="sub" style="margin:8px 0 0">For who controls whom today, see Empires.</p></div>
+    ${keyHTML()}<div id="cRace"></div></div>
     <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3 id="bigH">Biggest deals</h3><p class="sub">Largest disclosed values up to the selected year. Click a name to open it in the atlas.</p></div><button class="btn ghost sm" data-act="dealcsv">CSV of every deal</button></div><div class="tbl-wrap"><table class="dt" id="bigT"></table></div></div>
     <div class="grid2" style="margin-top:16px"><div class="card"><h3>Deals that died</h3><p class="sub">Announced but blocked, abandoned or outbid.</p><div class="tbl-wrap" style="max-height:420px"><table class="dt" id="xT"></table></div></div>
-    <div class="card"><h3>Privatisations &amp; nationalisations</h3><p class="sub">When an entity switched between private, public-sector and government ownership.</p><div class="tbl-wrap" style="max-height:420px"><table class="dt" id="swT"></table></div></div></div>`;
+    <div class="card"><h3>Privatisations &amp; nationalisations</h3><p class="sub">When a company moved between private, public-sector and government ownership.</p><div class="tbl-wrap" style="max-height:420px"><table class="dt" id="swT"></table></div></div></div>`;
     $('#raceSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.raceMetric = b.dataset.v; $$('#raceSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawRace(); });
     el.addEventListener('click', e => { const b = e.target.closest('[data-node]'); if (b) select(byId.get(b.dataset.node), {center:true, scroll:true}); const s = e.target.closest('[data-sort]'); if (s) { const k = s.dataset.sort; state.dealSort = {k, dir:state.dealSort.k === k ? -state.dealSort.dir : -1}; drawBig(); }
       if (e.target.closest('[data-act="dealcsv"]')) { const Y = state.year, rows = links.filter(l => isDeal(l) && l.y <= Y && linkPassesFilter(l)).sort((a, b) => b.y - a.y || (b.v || 0) - (a.v || 0));
@@ -1952,10 +885,11 @@ function renderDeals() {
   $('#xT').innerHTML = `<thead><tr><th>Year</th><th>Bidder → target</th><th class="n">Value</th></tr></thead><tbody>${xs.map(l => `<tr><td class="num">${l.y}</td><td><button class="lnk" data-node="${l.s.id}">${esc(l.s.name)}</button> → <button class="lnk" data-node="${l.t.id}">${esc(l.t.name)}</button><div class="muted">${esc(l.note)}</div></td><td class="n">${fmtB(l.v)}</td></tr>`).join('')}</tbody>`;
   const sw = []; nodes.forEach(n => { for (let i = 1; i < n.types.length; i++) { const a = CLASS_OF[n.types[i - 1][1]], b = CLASS_OF[n.types[i][1]]; if (a !== b && n.types[i][0] <= Y) sw.push({n, y:n.types[i][0], a, b}); } });
   sw.sort((a, b) => b.y - a.y);
-  $('#swT').innerHTML = `<thead><tr><th>Year</th><th>Entity</th><th>Switch</th></tr></thead><tbody>${sw.map(s => `<tr><td class="num">${s.y}</td><td><button class="lnk" data-node="${s.n.id}">${esc(s.n.name)}</button><div class="muted">${esc(COUNTRY[s.n.cc].name)}</div></td><td>${s.b === 'private' ? 'Privatised' : s.b === 'state' ? 'Nationalised / state-controlled' : 'Became government'}<div class="muted">${CLASS_LABEL[s.a]} → ${CLASS_LABEL[s.b]}</div></td></tr>`).join('')}</tbody>`;
+  $('#swT').innerHTML = `<thead><tr><th>Year</th><th>Company</th><th>Switch</th></tr></thead><tbody>${sw.map(s => `<tr><td class="num">${s.y}</td><td><button class="lnk" data-node="${s.n.id}">${esc(s.n.name)}</button><div class="muted">${esc(COUNTRY[s.n.cc].name)}</div></td><td>${s.b === 'private' ? 'Privatised' : s.b === 'state' ? 'Nationalised / state-controlled' : 'Became government'}<div class="muted">${CLASS_LABEL[s.a]} → ${CLASS_LABEL[s.b]}</div></td></tr>`).join('')}</tbody>`;
 }
 function barYears(sel, data, key, fmt, tipFn) {
-  const W = Math.max(560, Math.round(document.querySelector(sel).clientWidth) || 900), H = 230, m = {l:44, r:8, t:10, b:24};
+  if (isPhone()) data = data.filter(d => d.y >= 1975);          // a phone has room for fifty years
+  const W = Math.max(300, Math.round(document.querySelector(sel).clientWidth) || 900), H = 230, m = {l:44, r:8, t:10, b:24};
   const x = d3.scaleBand().domain(data.map(d => d.y)).range([m.l, W - m.r]).paddingInner(.18);
   const mx = d3.max(data, d => d[key]) || 1, y = d3.scaleLinear().domain([0, mx]).nice(4).range([H - m.b, m.t]);
   const svg = d3.select(sel).selectAll('svg').data([0]).join('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
@@ -1995,7 +929,7 @@ function drawRace() {
     .each(function (d) { if (!this.getComputedTextLength) return; let s = d.n.name.slice(0, maxCh); while (s.length > 4 && this.getComputedTextLength() > m.l - 14) { s = s.slice(0, -1); this.textContent = s.trimEnd() + '…'; } });
   ge.append('title'); gm.select('title').text(d => d.n.name + ': ' + (metric === 'value' ? fmtB(d.v) : d.v + ' holdings'));
   gm.select('rect').attr('x', m.l);
-  gm.select('rect').style('fill', d => lCol(classAt(d.n, Y))).transition().duration(dur).attr('width', d => Math.max(2, x(d.v)));
+  gm.select('rect').style('fill', d => handFill(whoOf(d.n, Y).k)).transition().duration(dur).attr('width', d => Math.max(2, x(d.v)));
   gm.select('text.val').text(d => metric === 'value' ? fmtB(d.v) : d.v).transition().duration(dur).attr('x', d => m.l + Math.max(2, x(d.v)) + 6);
   gm.style('cursor', 'pointer').on('click', (e, d) => select(d.n, {center:true, scroll:true}));
   g.exit().transition().duration(dur).style('opacity', 0).remove();
@@ -2025,7 +959,7 @@ function renderEmpires() {
   const el = $('#tab-empires'), Y = state.year;
   if (!el.dataset.init) {
     el.dataset.init = 1;
-    el.innerHTML = `<p class="sub" style="color:var(--ink-2);margin:0 0 14px;max-width:80ch">Who sits at the top. Each entity is traced up its chain of controlling owners to a family, state, foundation or widely held company. Control means a majority of the votes, a takeover, or an effective controlling block (30%, or 20% for a founder, promoter or joint-venture partner or a block of affiliated holders). The year follows the timeline.</p>
+    el.innerHTML = `<p class="sub" style="color:var(--ink-2);margin:0 0 14px;max-width:80ch">Each company is traced up its chain of controlling owners to whoever sits at the top. Control means a majority of the votes, a takeover, or a block large enough to decide: 30%, or 20% for a founder, promoter, joint-venture partner or allied holders.</p>
     <dl class="kpis" id="empKpis"></dl>
     <div class="emp-grid">
       <div class="card"><div class="cardhead"><div><h3 id="empRankH">Biggest groups</h3><p class="sub" id="empRankSub"></p></div><button class="btn ghost sm" data-dl="emp">CSV</button></div>
@@ -2054,19 +988,20 @@ function renderEmpires() {
   }
   const rows = empireRows(Y);
   // headline figures: share of tracked company revenue by who ultimately controls it
-  const S = ENG.solve(Y); let tot = 0, st = 0, wide = 0, fam = 0;
-  S.live.forEach(n => { if (!isCompany(n) || consolidatedInto(n)) return; const r = ENG.revenue(n); if (!r) return; tot += r; const c = ENG.holderClass(n, Y); if (c.startsWith('state')) st += r; else if (c === 'wide') wide += r; else { const top = ENG.ultimate(n, Y); if (typeAt(top, Y) === 'fam') fam += r; } });
+  const S = ENG.solve(Y), hR = {}; let tot = 0;
+  S.live.forEach(n => { if (!isCompany(n) || consolidatedInto(n)) return; const r = ENG.revenue(n); if (!r) return; tot += r; tally(hR, whoOf(n, Y).k, r); });
+  const st = hR.state || 0, fam = hR.fam || 0, wide = hR.wide || 0;
   const big = rows.slice().sort((a, b) => b.mv - a.mv)[0];
   $('#empKpis').innerHTML = `<div><dt>Control groups in ${Y}</dt><dd>${fmtN(rows.length)}<small>${fmtN(rows.filter(r => r.cnt >= 5).length)} control five or more companies</small></dd></div>
   <div><dt>Largest by listed value</dt><dd>${big ? fmtB(big.mv) : '–'}<small>${big ? esc(big.n.name) : ''}</small></dd></div>
-  <div><dt>Under state control</dt><dd>${tot ? Math.round(st / tot * 100) + '%' : '–'}<small>of the revenue tracked here</small></dd></div>
-  <div><dt>Family-controlled</dt><dd>${tot ? Math.round(fam / tot * 100) + '%' : '–'}<small>${tot ? Math.round(wide / tot * 100) + '% has no controlling owner' : ''}</small></dd></div>`;
+  <div><dt>In state hands</dt><dd>${tot ? Math.round(st / tot * 100) + '%' : '–'}<small>of the revenue tracked here</small></dd></div>
+  <div><dt>In family or founder hands</dt><dd>${tot ? Math.round(fam / tot * 100) + '%' : '–'}<small>${tot ? Math.round(wide / tot * 100) + '% has no controlling owner' : ''}</small></dd></div>`;
   const m = EMP.metric, list = rows.filter(r => EMP.kind === 'all' || r.kind === EMP.kind).filter(r => empVal(r, m) > 0).sort((a, b) => empVal(b, m) - empVal(a, m) || b.cnt - a.cnt).slice(0, 25);
   EMP.list = list;
   $('#empRankH').textContent = `Biggest groups in ${Y}`;
   $('#empRankSub').textContent = EMP_TEXT[m] + '. Click one to open its tree.';
   const mx = list.length ? empVal(list[0], m) : 1;
-  $('#empRank').innerHTML = list.length ? list.map((r, i) => `<li><button data-root="${r.n.id}" aria-pressed="${EMP.root === r.n}"><span class="rk">${i + 1}</span><span class="nm2"><span class="odot" style="--c:${lCol(classAt(r.n, Y))}"></span><span>${esc(r.n.name)}</span></span><span class="v">${empFmt(empVal(r, m), m)}</span><span class="bar"><i style="width:${(empVal(r, m) / mx * 100).toFixed(1)}%;--c:${lCol(classAt(r.n, Y))}"></i></span><small>${r.cnt} compan${r.cnt === 1 ? 'y' : 'ies'} · ${r.cc} countr${r.cc === 1 ? 'y' : 'ies'} · ${esc(COUNTRY[r.n.cc].name)}</small></button></li>`).join('') : '<li class="empty">No groups in this view.</li>';
+  $('#empRank').innerHTML = list.length ? list.map((r, i) => `<li><button data-root="${r.n.id}" aria-pressed="${EMP.root === r.n}"><span class="rk">${i + 1}</span><span class="nm2"><span class="odot" style="--c:${handVar(r.n, Y)}"></span><span>${esc(r.n.name)}</span></span><span class="v">${empFmt(empVal(r, m), m)}</span><span class="bar"><i style="width:${(empVal(r, m) / mx * 100).toFixed(1)}%;--c:${handVar(r.n, Y)}"></i></span><small>${r.cnt} compan${r.cnt === 1 ? 'y' : 'ies'} · ${r.cc} countr${r.cc === 1 ? 'y' : 'ies'} · ${esc(COUNTRY[r.n.cc].name)}</small></button></li>`).join('') : '<li class="empty">No groups in this view.</li>';
   if (!EMP.root || !alive(EMP.root, Y) || !S.groups.has(topOf(EMP.root))) EMP.root = list[0] ? list[0].n : null;
   else EMP.root = topOf(EMP.root);
   renderEmpTree(); drawDumbbell(); drawChains();
@@ -2088,7 +1023,7 @@ function renderEmpTree() {
     const d = S.dec.get(n), ks = kids.get(n) || [], f = FIN[n.id], e = eff.get(n); count++;
     const meta = n === root ? '' : [d && d.pct != null ? pctTxt(d.pct) : '', d ? HOW_SHORT[d.how] : '', e != null && d && Math.abs(e * 100 - (d.pct || 0)) > .5 ? 'effective ' + effTxt(e) : ''].filter(Boolean).join(' · ');
     const fig = f && !f.w ? [f.r ? 'revenue ' + fmtB(f.r) : '', f.m != null ? 'value ' + fmtB(f.m) : f.v != null ? 'valued ' + fmtB(f.v) : ''].filter(Boolean).join(' · ') : f && f.w ? 'reported inside its parent' : '';
-    const row = `<span class="tw" aria-hidden="true">▸</span><span class="nmw"><button class="lnk" data-node="${n.id}"><span class="odot" style="--c:${lCol(classAt(n, Y))}"></span>${esc(n.name)}</button>${n.cc !== root.cc ? `<span class="badge">${esc(COUNTRY[n.cc].name)}</span>` : ''}${d && d.how === 'votes' ? '<span class="badge acc">votes</span>' : ''}</span><span class="meta2">${meta}</span><span class="sub2">${esc(IND[n.ind])}${fig ? ' · ' + fig : ''}${ks.length ? ` · controls ${ks.length}` : ''}</span>`;
+    const row = `<span class="tw" aria-hidden="true">▸</span><span class="nmw"><button class="lnk" data-node="${n.id}"><span class="odot" style="--c:${handVar(n, Y)}"></span>${esc(n.name)}</button>${n.cc !== root.cc ? `<span class="badge">${esc(COUNTRY[n.cc].name)}</span>` : ''}${d && d.how === 'votes' ? '<span class="badge acc">votes</span>' : ''}</span><span class="meta2">${meta}</span><span class="sub2">${esc(IND[n.ind])}${fig ? ' · ' + fig : ''}${ks.length ? ` · controls ${ks.length}` : ''}</span>`;
     if (!ks.length) return `<li class="leaf"><div class="row">${row}</div></li>`;
     return `<li><details${depth < openTo ? ' open' : ''}><summary class="row">${row}</summary><ul>${ks.map(k => node(k, depth + 1)).join('')}</ul></details></li>`;
   };
@@ -2100,7 +1035,7 @@ function renderEmpTree() {
 }
 function showGroupOnAtlas(root, g) {
   stopPlay(); exitStory(); state.path = {nodes:[root, ...g.members], links:g.members.map(n => { const p = ENG.solve(state.year).ctrl.get(n); return n.inn.find(l => l.s === p && activeAt(l, state.year)); }).filter(Boolean)};
-  state.selected = null; refresh(); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'});
+  state.selected = null; refresh(); showNet();
   setTimeout(() => fitTo(state.path.nodes.filter(n => n.x != null && vis.show.has(n)), 60, 700), 300);
 }
 // Dumbbell: equity stake against voting power.
@@ -2135,7 +1070,7 @@ function dlTree() {
   const rows = [root, ...g.members].map(n => { const d = S.dec.get(n), p = S.ctrl.get(n), f = FIN[n.id] || {};
     return [n.name, COUNTRY[n.cc].name, IND[n.ind], n === root ? '' : p ? p.name : '', d && n !== root ? HOW[d.how] : 'Group head', d && d.pct != null && n !== root ? r2(d.pct) : '', n === root ? '' : eff.has(n) ? r2(eff.get(n) * 100) : '', f.r != null && !f.w ? r2(f.r) : '', f.m != null ? r2(f.m) : ''];
   });
-  saveFile(`group-${root.id}-${Y}.csv`, toCSV([['Entity', 'Country', 'Industry', 'Controlled by', 'How', 'Controlling stake %', `Effective stake of ${root.name} %`, 'Revenue US$bn', 'Market value US$bn'], ...rows]), 'text/csv');
+  saveFile(`group-${root.id}-${Y}.csv`, toCSV([['Name', 'Country', 'Industry', 'Controlled by', 'How', 'Controlling stake %', `Effective stake of ${root.name} %`, 'Revenue US$bn', 'Market value US$bn'], ...rows]), 'text/csv');
 }
 
 // ---------- power & flows ----------
@@ -2166,7 +1101,7 @@ function renderPower() {
       const p = e.target.closest('[data-png]'); if (p) { const svg = $('#' + p.dataset.png + ' svg'); if (svg) svgToPng(svg, `${p.dataset.png === 'chord' ? 'cross-border-ownership' : p.dataset.png === 'econ' ? 'who-controls-each-economy' : 'industry-ownership-flows'}-${state.year}.png`); return; }
       const d = e.target.closest('[data-dl]'); if (d && d.dataset.dl === 'econ') { dlEcon(); return; }
       const nb = e.target.closest('[data-node]'); if (nb) { select(byId.get(nb.dataset.node), {center:true, scroll:true}); return; }
-      const cc = e.target.closest('[data-cc]'); if (cc) { state.filters.cc = cc.dataset.cc; state.filters.region = ''; fillSelects(); refresh({fit:true}); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); }
+      const cc = e.target.closest('[data-cc]'); if (cc) { state.filters.cc = cc.dataset.cc; state.filters.region = ''; fillSelects(); refresh({fit:true}); showNet(); }
     });
   }
   drawPowerLists(); drawChord(); drawEcon(); drawAlluvial();
@@ -2175,8 +1110,8 @@ function drawPowerLists() {
   const Y = state.year, P = ENG.power(Y), B = ENG.brokers(Y), H = ENG.holdings(Y);
   const hold = [...H.hold].map(([n, a]) => ({n, c:a.length, cc:new Set(a.map(h => h.t.cc)).size})).sort((a, b) => b.c - a.c || b.cc - a.cc).slice(0, 12);
   const li = (n, v, sm, w) => `<li><button class="lnk" data-node="${n.id}">${esc(n.name)}</button><span class="v">${v}</span><small>${sm}</small><span class="bari"><i style="width:${Math.max(2, w).toFixed(1)}%"></i></span></li>`;
-  $('#pwLB').innerHTML = `<div class="card lb"><h3>Network power</h3><p class="sub">An entity's own size plus a share of the power of everything it owns, in proportion to its stakes. Index: top = 100.</p><ol>${P.arr.slice(0, 12).map(x => li(x.n, x.idx.toFixed(1), `${esc(COUNTRY[x.n.cc].name)} · ${x.own > 0 && (x.s - x.own) / x.s < .995 ? Math.round((x.s - x.own) / x.s * 100) + '% from what it owns' : 'nearly all from what it owns'}`, x.idx)).join('')}</ol></div>
-  <div class="card lb"><h3>Brokers</h3><p class="sub">Entities that sit on the most shortest routes between others: remove them and the network falls apart fastest.</p><ol>${B.arr.slice(0, 12).map(x => li(x.n, x.idx.toFixed(1), `${esc(COUNTRY[x.n.cc].name)} · ${x.deg} direct link${x.deg === 1 ? '' : 's'}`, x.idx)).join('')}</ol></div>
+  $('#pwLB').innerHTML = `<div class="card lb"><h3>Network power</h3><p class="sub">An owner's own size plus a share of the power of everything it owns, in proportion to its stakes. Index: top = 100.</p><ol>${P.arr.slice(0, 12).map(x => li(x.n, x.idx.toFixed(1), `${esc(COUNTRY[x.n.cc].name)} · ${x.own > 0 && (x.s - x.own) / x.s < .995 ? Math.round((x.s - x.own) / x.s * 100) + '% from what it owns' : 'nearly all from what it owns'}`, x.idx)).join('')}</ol></div>
+  <div class="card lb"><h3>Brokers</h3><p class="sub">Those that sit on the most shortest routes between others: remove them and the network falls apart fastest.</p><ol>${B.arr.slice(0, 12).map(x => li(x.n, x.idx.toFixed(1), `${esc(COUNTRY[x.n.cc].name)} · ${x.deg} direct link${x.deg === 1 ? '' : 's'}`, x.idx)).join('')}</ol></div>
   <div class="card lb"><h3>Most holdings</h3><p class="sub">Owners with the most companies in their portfolio in ${Y}, and how many countries those span.</p><ol>${hold.map(x => li(x.n, x.c, `${x.cc} countr${x.cc === 1 ? 'y' : 'ies'} · ${esc(TYPE_LABEL[typeAt(x.n, Y)])}`, x.c / hold[0].c * 100)).join('')}</ol></div>`;
 }
 // Region-to-region ownership matrix for active cross-border holdings.
@@ -2221,26 +1156,28 @@ function drawChord() {
   svg.addEventListener('click', e => { const g = e.target.closest('.arc'); if (g) { const r = R[+g.dataset.g]; PWR.reg = PWR.reg === r ? '' : r; drawChord(); } });
   $('#chTable').innerHTML = `<thead><tr><th>Region</th><th class="n">Owns in other regions</th><th class="n">Owned from other regions</th><th class="n">Across borders within it</th></tr></thead><tbody>${R.map((r, i) => `<tr><td>${REG_SHORT[r]}</td><td class="n">${fmt(totOut[i])}</td><td class="n">${fmt(totIn[i])}</td><td class="n">${fmt(inner[i])}</td></tr>`).join('')}</tbody>`;
 }
-const EC_SEG = [['state-dom', 'State, domestic', 'var(--own-gov)', false], ['state-for', 'State, foreign', 'var(--own-gov)', true], ['priv-dom', 'Private, domestic', 'var(--own-private)', false], ['priv-for', 'Private, foreign', 'var(--own-private)', true], ['wide', 'No controlling owner', 'var(--neutral)', false]];
+const EC_LAB = {fam:'Families and founders', state:'States', corp:'Other companies', fund:'Investment funds'};
+const EC_SEG = [['wide', 'No controlling owner', false], ...['fam', 'state', 'corp', 'fund'].flatMap(k => [[k + '-dom', EC_LAB[k] + ', domestic', false], [k + '-for', EC_LAB[k] + ', foreign', true]]), ['unk', 'Not recorded', false]];
+const ecKey = (n, Y) => { const w = whoOf(n, Y), k = w.k === 'joint' ? 'corp' : w.k; return k === 'wide' || k === 'unk' ? k : k + (w.u && w.u.cc !== n.cc ? '-for' : '-dom'); };
 function econData(Y, by) {
   const per = new Map();
   ENG.solve(Y).live.forEach(n => { if (!isCompany(n)) return; const w = by === 'r' ? (consolidatedInto(n) ? 0 : ENG.revenue(n)) : 1; if (!w) return;
     let o = per.get(n.cc); if (!o) { o = {cc:n.cc, tot:0, n:0, seg:{}, top:{}}; per.set(n.cc, o); }
-    const c = ENG.holderClass(n, Y); o.tot += w; o.n++; o.seg[c] = (o.seg[c] || 0) + w;
+    const c = ecKey(n, Y); o.tot += w; o.n++; o.seg[c] = (o.seg[c] || 0) + w;
     if (!o.top[c] || ENG.revenue(n) > ENG.revenue(o.top[c])) o.top[c] = n; });
   return [...per.values()].filter(o => o.n >= 6).sort((a, b) => b.tot - a.tot).slice(0, 18);
 }
 function drawEcon() {
   const box = $('#econ'), Y = state.year, by = PWR.econBy, rows = econData(Y, by);
   $('#ecSub').textContent = `Companies in each country by who ultimately controls them in ${Y}, ${by === 'r' ? 'weighted by revenue (each group counted once)' : 'by number of companies'}. The 18 countries with the most ${by === 'r' ? 'revenue' : 'companies'} in this dataset. Click a country to filter the atlas.`;
-  $('#ecLeg').innerHTML = EC_SEG.map(([k, l, c, hat]) => `<span><i class="swatch" style="background:${hat ? `repeating-linear-gradient(45deg,${c} 0 2px,transparent 2px 5px),color-mix(in srgb,${c} 28%,transparent)` : c}"></i>${l}</span>`).join('');
+  $('#ecLeg').innerHTML = ['wide', 'fam', 'state', 'corp', 'fund', 'unk'].map(k => `<span>${sq(k)}${HANDS[k]}</span>`).join('') + '<span><i class="swatch" style="background:repeating-linear-gradient(45deg,var(--ink-2) 0 2px,transparent 2px 5px)"></i>Striped: the owner is from abroad</span>';
   const W = Math.max(320, Math.round(box.clientWidth) || 560), ml = W < 460 ? 92 : 118, rh = 24, H = rows.length * rh + 6, x = d3.scaleLinear().domain([0, 1]).range([ml, W - 8]);
   let h = `<svg class="econ" viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of each country's companies by type of ultimate controller"><defs>${hatchDefs()}</defs>`;
   rows.forEach((o, i) => { const y = i * rh; let x0 = 0;
     h += `<text x="${ml - 8}" y="${y + rh / 2}" dy=".35em" text-anchor="end">${esc(COUNTRY[o.cc].name)}</text>`;
-    EC_SEG.forEach(([k, l, c, hat]) => { const v = o.seg[k] || 0; if (!v) return; const f = v / o.tot, a = x(x0), b = x(x0 + f);
-      h += `<rect class="seg" data-cc="${o.cc}" data-k="${k}" x="${a.toFixed(1)}" y="${y + 4}" width="${Math.max(.5, b - a).toFixed(1)}" height="${rh - 8}" rx="2" style="fill:${hat ? `url(#ec-h-${k.slice(0, 1)})` : c}"></rect>`;
-      if (b - a > 34) h += `<text class="pct" x="${(a + 4).toFixed(1)}" y="${y + rh / 2}" dy=".35em" style="fill:${k === 'wide' || hat ? 'var(--ink)' : 'var(--surface)'}">${Math.round(f * 100)}%</text>`;
+    EC_SEG.forEach(([k, l, hat]) => { const v = o.seg[k] || 0, kk = k.split('-')[0]; if (!v) return; const f = v / o.tot, a = x(x0), b = x(x0 + f);
+      h += `<rect class="seg" data-cc="${o.cc}" data-k="${k}" x="${a.toFixed(1)}" y="${y + 4}" width="${Math.max(.5, b - a).toFixed(1)}" height="${rh - 8}" style="${hat ? `fill:url(#ec-h-${kk})` : handStyle(kk)}"></rect>`;
+      if (b - a > 34) h += `<text class="pct" x="${(a + 4).toFixed(1)}" y="${y + rh / 2}" dy=".35em" style="fill:${kk === 'wide' || kk === 'unk' || hat ? 'var(--ink)' : '#fff'}">${Math.round(f * 100)}%</text>`;
       x0 += f; }); });
   box.innerHTML = h + '</svg>';
   const byCc = new Map(rows.map(o => [o.cc, o])), svg = box.querySelector('svg');
@@ -2248,7 +1185,7 @@ function drawEcon() {
     showC(e, `<b>${esc(COUNTRY[o.cc].name)}</b><br>${seg[1]}: ${Math.round(o.seg[k] / o.tot * 100)}%${by === 'r' ? ` (${fmtB(o.seg[k])})` : ` (${o.seg[k]} companies)`}${t ? `<br>Largest: ${esc(t.name)}${ENG.ultimate(t, Y) !== t ? ' ← ' + esc(ENG.ultimate(t, Y).name) : ''}` : ''}`); });
   svg.addEventListener('mouseleave', hideC);
 }
-function hatchDefs() { return [['s', 'var(--own-gov)'], ['p', 'var(--own-private)']].map(([k, c]) => `<pattern id="ec-h-${k}" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:${c};fill-opacity:.28"/><rect width="2.2" height="5" style="fill:${c}"/></pattern>`).join(''); }
+function hatchDefs() { return ['fam', 'state', 'corp', 'fund'].map(k => [k, `var(--k-${k})`]).map(([k, c]) => `<pattern id="ec-h-${k}" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:${c};fill-opacity:.28"/><rect width="2.2" height="5" style="fill:${c}"/></pattern>`).join(''); }
 function dlEcon() {
   const Y = state.year, rows = econData(Y, PWR.econBy);
   saveFile(`who-controls-each-economy-${Y}.csv`, toCSV([['Country', PWR.econBy === 'r' ? 'Revenue tracked US$bn' : 'Companies', ...EC_SEG.map(s => s[1] + ' %')], ...rows.map(o => [COUNTRY[o.cc].name, PWR.econBy === 'r' ? r2(o.tot) : o.tot, ...EC_SEG.map(s => r2((o.seg[s[0]] || 0) / o.tot * 100))])]), 'text/csv');
@@ -2305,11 +1242,10 @@ function renderCompare() {
   const el = $('#tab-compare'), Y = state.year;
   if (!el.dataset.init) {
     el.dataset.init = 1;
-    el.innerHTML = `<div class="card"><div class="cardhead"><div><h3>Compare up to four</h3><p class="sub">Side by side: ownership, control, size, deals and reach. Add any company, family, fund or government; the year follows the timeline.</p></div><button class="btn ghost sm" data-dl="cmp">CSV</button></div>
-      <div class="cmp-pick" id="cmpPick"></div>
-      <form id="cmpForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input class="lfield" id="cmpQ" data-ac="node" data-ac-go placeholder="Add an entity" autocomplete="off" style="width:min(320px,100%)"><button class="btn" type="submit">Add</button>
+    el.innerHTML = `<div class="cmpc"><div class="cmp-pick" id="cmpPick"></div>
+      <form id="cmpForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input class="lfield" id="cmpQ" data-ac="node" data-ac-go placeholder="Add a company or owner" autocomplete="off" style="flex:1 1 200px;max-width:360px;min-width:0"><button class="btn" type="submit">Add</button>
       <span class="examples" style="margin:0" id="cmpEx"><span class="eyebrow" style="align-self:center;margin-right:2px">Try</span><button type="button" data-set="tcs,infosys,hcltech,wipro">Indian IT</button><button type="button" data-set="gov_cn,gov_in,gov_sa,gov_us">States</button><button type="button" data-set="walton,ambani_fam,arnault,page_brin">Families</button><button type="button" data-set="lic,sbi,bajaj_life,hdfclife">Indian insurers &amp; SBI</button></span></form>
-      <div class="scrollx" style="margin-top:14px"><table class="dt cmptable" id="cmpT"></table></div></div>
+      <div class="scrollx" style="margin-top:14px"><table class="dt cmptable" id="cmpT"></table></div><p style="margin:12px 0 0"><button type="button" class="btn ghost sm" data-dl="cmp">Download as CSV</button></p></div>
       <div class="card chart" style="margin-top:16px"><h3>Holdings over time</h3><p class="sub">Companies held in each year, on the same scale.</p><div class="smgrid" id="cmpHold"></div></div>
       <div class="card chart" style="margin-top:16px"><h3>Money spent on deals</h3><p class="sub">Cumulative disclosed deal value, on the same scale.</p><div class="smgrid" id="cmpVal"></div></div>
       <div class="card" style="margin-top:16px"><h3>What they share</h3><p class="sub" id="cmpShareSub"></p><div id="cmpShare"></div></div>`;
@@ -2322,7 +1258,7 @@ function renderCompare() {
     });
   }
   const ns = CMP.ids.map(i => byId.get(i)).filter(Boolean);
-  $('#cmpPick').innerHTML = ns.length ? ns.map(n => `<span class="cmp-chip"><span class="odot" style="--c:${lCol(classAt(n, Y))}"></span><span>${esc(n.name)}</span><button data-rm="${n.id}" aria-label="Remove ${esc(n.name)}">✕</button></span>`).join('') : '<span class="empty">Add something to compare.</span>';
+  $('#cmpPick').innerHTML = ns.length ? ns.map(n => `<span class="cmp-chip"><span class="odot" style="--c:${handVar(n, Y)}"></span><span>${esc(n.name)}</span><button data-rm="${n.id}" aria-label="Remove ${esc(n.name)}">✕</button></span>`).join('') : '<span class="empty">Add something to compare.</span>';
   if (!ns.length) { $('#cmpT').innerHTML = ''; $('#cmpHold').innerHTML = ''; $('#cmpVal').innerHTML = ''; $('#cmpShare').innerHTML = ''; return; }
   const rows = cmpRows(ns, Y).filter(r => r.slice(1).some(v => v !== '' && v != null));
   $('#cmpT').innerHTML = `<thead><tr><th></th>${ns.map(n => `<th><button class="lnk" data-node="${n.id}" style="text-transform:none;letter-spacing:0;font-size:13.5px;font-family:var(--font-body)">${esc(n.name)}</button></th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td class="lbl">${r[0]}</td>${r.slice(1).map(v => `<td>${v == null || v === '' ? '<span class="muted">–</span>' : v}</td>`).join('')}</tr>`).join('')}</tbody>`;
@@ -2397,12 +1333,11 @@ const metroName = k => (D.metroNames && D.metroNames[k]) || (CITY[k] ? CITY[k].n
 const METRO_SHORT = {sanfrancisco:'San Francisco', washington:'Washington', dallas:'Dallas', minneapolis:'Minneapolis'};
 const metroLabel = k => METRO_SHORT[k] || metroName(k);
 const metroMembers = k => Object.values(CITY).filter(c => c.m === k && c.k !== k).map(c => c.name);
-const CLS = ['private', 'state', 'gov'];
 // Ownership for the maps: stakes, takeovers, funding and joint ventures with a known stake (a partnership such as
 // SAIC with Volkswagen, recorded without a stake, is not ownership of the partner).
 const OWNS = l => HOLD.has(l.k) && !(l.k === 'jv' && l.p == null);
-const domCls = c => c.state > c.private && c.state >= c.gov ? 'state' : c.gov > c.private && c.gov > c.state ? 'gov' : 'private';
 const cv = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const mixC = (a, b, t) => d3.interpolateLab(cv(a), cv(b))(t);      // a colour between two of the theme's, t of the way
 
 function topoFeatures(topo, name) {
   const T = topo.transform, sx = T.scale[0], sy = T.scale[1], tx = T.translate[0], ty = T.translate[1];
@@ -2446,16 +1381,16 @@ function indiaGeo() {
 }
 
 // ---------- aggregates ----------
-const CITY_METRIC = {n:['Entities', v => fmtN(v)], r:['Revenue', v => fmtB(v)], mv:['Market value', v => fmtB(v)]};
+const CITY_METRIC = {n:['Organisations', v => fmtN(v)], r:['Revenue', v => fmtB(v)], mv:['Market value', v => fmtB(v)]};
 // Entities headquartered in each city (level 'city') or metro area (level 'metro'), for the year and atlas filters.
 function cityAgg(Y, level, onlyIndia) {
   const m = new Map();
   for (const n of nodes) {
     if (!n.city || !alive(n, Y) || !passes(n, Y) || (onlyIndia && n.city.cc !== 'IN')) continue;
     const key = level === 'metro' ? n.city.m : n.city.k;
-    let a = m.get(key); if (!a) { a = {key, n:0, r:0, mv:0, cls:{private:0, state:0, gov:0}, list:[]}; m.set(key, a); }
-    a.n++; a.cls[classAt(n, Y)]++; a.list.push(n);
-    const f = FIN[n.id]; if (f && !f.w && !consolidatedInto(n)) { if (f.r > 0) a.r += f.r; if (f.m > 0) a.mv += f.m; }
+    let a = m.get(key); if (!a) { a = {key, n:0, r:0, mv:0, who:{n:{}, r:{}, mv:{}}, list:[]}; m.set(key, a); }
+    const k = whoOf(n, Y).k; a.n++; tally(a.who.n, k, 1); a.list.push(n);
+    const f = FIN[n.id]; if (f && !f.w && !consolidatedInto(n)) { if (f.r > 0) { a.r += f.r; tally(a.who.r, k, f.r); } if (f.m > 0) { a.mv += f.m; tally(a.who.mv, k, f.m); } }
   }
   return m;
 }
@@ -2468,8 +1403,8 @@ function cityLinks(Y, level, keep) {
     if (keep && !keep(l)) continue;
     const a = level === 'metro' ? l.s.city.m : l.s.city.k, b = level === 'metro' ? l.t.city.m : l.t.city.k;
     if (a === b) continue;
-    const key = a + '>' + b; let e = m.get(key); if (!e) { e = {a, b, n:0, cls:{private:0, state:0, gov:0}, ls:[]}; m.set(key, e); }
-    e.n++; e.cls[classAt(l.s, Y)]++; e.ls.push(l);
+    const key = a + '>' + b; let e = m.get(key); if (!e) { e = {a, b, n:0, who:{}, ls:[]}; m.set(key, e); }
+    e.n++; tally(e.who, whoOf(l.s, Y).k, 1); e.ls.push(l);
   }
   return [...m.values()];
 }
@@ -2498,9 +1433,8 @@ function arcD(A, B, bend) { const dx = B[0] - A[0], dy = B[1] - A[1], d = Math.h
   const cx = (A[0] + B[0]) / 2 + dy / d * k, cy = (A[1] + B[1]) / 2 - dx / d * k; return `M${A[0].toFixed(1)},${A[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}`; }
 function entChips(list, Y, max) {
   const top = list.slice().sort((a, b) => (FIN[b.id] && FIN[b.id].r || 0) - (FIN[a.id] && FIN[a.id].r || 0) || b.tier - a.tier || a.name.localeCompare(b.name));
-  return `<div class="ents">${top.slice(0, max).map(n => `<button data-node="${n.id}"><span class="odot" style="--c:${lCol(classAt(n, Y))}"></span>${esc(n.name)}</button>`).join('')}${top.length > max ? `<span class="muted" style="align-self:center;font-size:12.5px">+${top.length - max} more</span>` : ''}</div>`;
+  return `<div class="ents">${top.slice(0, max).map(n => `<button data-node="${n.id}"><span class="odot" style="--c:${handVar(n, Y)}"></span>${esc(n.name)}</button>`).join('')}${top.length > max ? `<span class="muted" style="align-self:center;font-size:12.5px">+${top.length - max} more</span>` : ''}</div>`;
 }
-const clsSplit = c => CLS.filter(k => c[k]).map(k => `${c[k]} ${k === 'private' ? 'private' : k === 'state' ? 'public sector' : 'government'}`).join(' · ');
 
 // ---------- zoom for the SVG maps ----------
 // Pinch or Ctrl/⌘ + scroll zooms; one-finger drags scroll the page until the map is zoomed in.
@@ -2540,9 +1474,9 @@ function placeLabels(gEl, items, t, w, h, max, s) {
 
 // ---------- the Maps tab ----------
 const MAP_VIEWS = [['world', 'Countries'], ['cities', 'Cities'], ['india', 'India'], ['globe', 'Globe']];
-const WORLD_METRICS = [['hq', 'Entities'], ['rev', 'Revenue'], ['mcap', 'Market value'], ['share', 'State-owned share'], ['buy', 'Deals as buyer'], ['sell', 'Deals as target'], ['in', 'Foreign money in']];
+const WORLD_METRICS = [['hand', 'Whose hands'], ['hq', 'Organisations'], ['rev', 'Revenue'], ['mcap', 'Market value'], ['share', 'State-owned share'], ['buy', 'Deals as buyer'], ['sell', 'Deals as target'], ['in', 'Foreign money in']];
 const MONEY_MAP = new Set(['in', 'rev', 'mcap']);
-function mapUnit() { return {hq:'entities', buy:'deals as buyer', sell:'deals as target', in:'foreign money in', rev:'combined revenue', mcap:'combined market value', share:'state-controlled'}[state.mapMetric]; }
+function mapUnit() { return {hq:'organisations', buy:'deals as buyer', sell:'deals as target', in:'foreign money in', rev:'combined revenue', mcap:'combined market value', share:'state-controlled'}[state.mapMetric]; }
 function renderMap() {
   const el = $('#tab-map');
   if (!rendered.map) {
@@ -2589,7 +1523,7 @@ function pickCity(k) {
   renderMap();
 }
 function mapAct(act, ds) {
-  if (act === 'net') { state.filters.cc = state.mapSel; state.filters.region = ''; fillSelects(); refresh({fit:true}); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); }
+  if (act === 'net') { state.filters.cc = state.mapSel; state.filters.region = ''; fillSelects(); refresh({fit:true}); showNet(); }
   else if (act === 'clr') { state.mapSel = ''; state.mapCity = ''; state.mapFoot = ''; state.indiaSel = ''; const f = $('#mFoot'); if (f) f.value = ''; renderMap(); }
   else if (act === 'cc') { state.mapView = 'world'; state.mapSel = ds.cc; $$('#mapView [data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === 'world')); renderMap(); }
   else if (act === 'city') { pickCity(ds.city); }
@@ -2601,7 +1535,7 @@ function renderMapCtl() {
   const seg = (opts, cur) => `<div class="segl">${opts.map(([k, l]) => `<button data-m="${k}" aria-pressed="${k === cur}">${l}</button>`).join('')}</div>`;
   const cm = seg(Object.entries(CITY_METRIC).map(([k, x]) => [k, x[0]]), state.cityMetric);
   let h = '';
-  if (v === 'world') h = seg(WORLD_METRICS, state.mapMetric) + `<label class="chk"><input type="checkbox" id="mFlows"${state.mapFlows ? ' checked' : ''}> Deal corridors</label>` + ind;
+  if (v === 'world') h = seg(WORLD_METRICS, state.mapMetric) + (state.mapMetric === 'hand' ? '' : `<label class="chk"><input type="checkbox" id="mFlows"${state.mapFlows ? ' checked' : ''}> Deal corridors</label>` + ind);
   else if (v === 'cities') h = cm + `<label class="chk"><input type="checkbox" id="mLinks"${state.mapLinks ? ' checked' : ''}> Ownership links</label>` + ind +
     `<label class="chk">Reach of <input class="lfield" id="mFoot" data-ac="node" placeholder="any company or fund" autocomplete="off" style="width:210px" value="${state.mapFoot ? esc(byId.get(state.mapFoot).name) : ''}"></label>`;
   else if (v === 'india') h = cm + `<label class="chk"><input type="checkbox" id="mShade"${state.indiaShade ? ' checked' : ''}> Shade states</label>` + ind;
@@ -2615,11 +1549,12 @@ function mapHover(e) {
   const c = e.target.closest('[data-cc]'), ci = e.target.closest('[data-city]'), s = e.target.closest('[data-st]');
   if (ci) { const a = (MAP.lastAgg || new Map()).get(ci.dataset.city); if (!a) { hideC(); return; }
     const nm = v === 'india' ? CITY[a.key].name : metroName(a.key);
-    showC(e, `<b>${esc(nm)}</b><br>${a.n} entit${a.n === 1 ? 'y' : 'ies'} · ${clsSplit(a.cls)}${a.r ? '<br>Revenue ' + fmtB(a.r) : ''}${a.mv ? ' · value ' + fmtB(a.mv) : ''}`); return; }
+    showC(e, `<b>${esc(nm)}</b><br>${a.n} organisation${a.n === 1 ? '' : 's'}: ${handSplit(a.who.n)}${a.r ? '<br>Revenue ' + fmtB(a.r) : ''}${a.mv ? ' · value ' + fmtB(a.mv) : ''}`); return; }
   if (s && v === 'india') { const a = (MAP.lastStates || new Map()).get(s.dataset.st), nm = indiaGeo().names[s.dataset.st] || s.dataset.st;
-    showC(e, `<b>${esc(nm)}</b><br>${a ? `${a.n} entit${a.n === 1 ? 'y' : 'ies'}${a.r ? ' · revenue ' + fmtB(a.r) : ''}` : 'No headquarters in this dataset'}`); return; }
+    showC(e, `<b>${esc(nm)}</b><br>${a ? `${a.n} organisation${a.n === 1 ? '' : 's'}${a.r ? ' · revenue ' + fmtB(a.r) : ''}` : 'No headquarters in this dataset'}`); return; }
   if (c && v === 'world') { const cc = c.dataset.cc, val = state.mapVals && state.mapVals.get(cc);
-    let txt; if (state.mapMetric === 'share') { const x = state.mapShare.get(cc); txt = x ? (x.tot < 3 ? `${x.tot} entit${x.tot === 1 ? 'y' : 'ies'}: too few to rate` : `${Math.round(x.st / x.tot * 100)}% state-controlled (${x.st} of ${x.tot})`) : 'No entities'; }
+    let txt; if (state.mapMetric === 'hand') { const x = state.mapHand.get(cc); txt = x ? x.text : 'No listed company worth $3 billion or more'; }
+    else if (state.mapMetric === 'share') { const x = state.mapShare.get(cc); txt = x ? (x.tot < 3 ? `${x.tot} organisation${x.tot === 1 ? '' : 's'}: too few to rate` : `${Math.round(x.st / x.tot * 100)}% state-controlled (${x.st} of ${x.tot})`) : 'Nothing recorded'; }
     else txt = `${MONEY_MAP.has(state.mapMetric) ? fmtB(val || 0) || '$0' : fmtN(val || 0)} ${mapUnit()}`;
     showC(e, `<b>${esc(COUNTRY[cc].name)}</b><br>${txt}`); return; }
   hideC();
@@ -2645,7 +1580,15 @@ function scaleWorld(t) {
   else $('#wLab').innerHTML = '';
 }
 // Four classes (0–25–50–75–100%), so no class sits on a grey that could be mistaken for "no data".
-function shareColors() { const a = cv('--own-private'), m = cv('--div-mid'), b = cv('--own-state'); return [a, d3.interpolateLab(a, m)(.5), d3.interpolateLab(b, m)(.5), b]; }
+function shareColors() { const mix = d3.interpolateLab(cv('--surface'), cv('--k-state')); return [mix(.14), mix(.4), mix(.7), mix(1)]; }
+// Whose hands the listed companies of each country are in: by value today, by number of companies in earlier years.
+function countryHands(Y) {
+  const out = new Map(), put = (cc, who, tot, unit, n) => { const k = topHand(who), sh = (who[k] || 0) / tot; out.set(cc, {k, sh, who, tot, n, text:HK.filter(x => who[x] / tot >= .005).sort((a, b) => (a === 'unk') - (b === 'unk') || who[b] - who[a]).map(x => `${Math.round(who[x] / tot * 100)}% ${HAND_LOW[x]}`).join('<br>') + `<br><span class="muted">${unit}</span>`}); };
+  if (Y === YMAX && MK.data) ctyStats().forEach(c => { const w = {}; c.mix.forEach(m => tally(w, m.k, m.p)); put(c.cc, w, c.v, `${fmtN(c.rows.length)} listed compan${c.rows.length === 1 ? 'y' : 'ies'} worth ${fmtV(c.v)}`, c.rows.length); });
+  else { const by = new Map(); nodes.forEach(n => { if (!alive(n, Y) || !isCompany(n)) return; const o = by.get(n.cc) || {w:{}, n:0}; tally(o.w, whoOf(n, Y).k, 1); o.n++; by.set(n.cc, o); });
+    by.forEach((o, cc) => { if (o.n >= 3) put(cc, o.w, o.n, `${o.n} companies in the atlas in ${Y}`, o.n); }); }
+  return out;
+}
 function renderWorldCountries() {
   ensureWorldSvg(); $('#wSvg').classList.remove('cities');
   const Y = state.year, G = worldGeo(), metric = state.mapMetric, vals = new Map(), share = new Map();
@@ -2658,12 +1601,12 @@ function renderWorldCountries() {
   if (metric === 'rev' || metric === 'mcap') nodes.forEach(n => { if (!alive(n, YMAX) || !passes(n, YMAX)) return; const f = FIN[n.id]; if (!f || f.w || consolidatedInto(n)) return; const v = metric === 'rev' ? f.r : f.m; if (v > 0) vals.set(n.cc, (vals.get(n.cc) || 0) + v); });
   state.mapVals = vals; state.mapShare = share;
   const mx = d3.max([...vals.values()]) || 1, bin = v => !v ? 0 : Math.min(5, 1 + Math.floor(Math.sqrt(v / mx) * 5 - 1e-9));
-  const SC = metric === 'share' ? shareColors() : null;
-  const fillOf = cc => { if (SC) { const x = share.get(cc); if (!x || x.tot < 3) return 'var(--land)'; return SC[Math.min(3, Math.floor(x.st / x.tot * 4))]; } return `var(--bin${bin(vals.get(cc) || 0)})`; };
+  const SC = metric === 'share' ? shareColors() : null, HM = state.mapHand = metric === 'hand' ? countryHands(Y) : null;
+  const fillOf = cc => { if (HM) { const x = HM.get(cc); return !x || x.k === 'unk' ? 'var(--land-none)' : x.sh >= .5 ? handFill(x.k) : mixC('--bg', x.k === 'joint' ? '--k-fam' : '--k-' + x.k, .55); } if (SC) { const x = share.get(cc); if (!x || x.tot < 3) return 'var(--land)'; return SC[Math.min(3, Math.floor(x.st / x.tot * 4))]; } return `var(--bin${bin(vals.get(cc) || 0)})`; };
   const sel = state.mapSel, ties = sel ? countryTies(sel, Y) : null;
   $$('#wLand path').forEach(p => { const cc = p.dataset.cc; p.style.fill = cc ? fillOf(cc) : ''; p.classList.toggle('sel', !!cc && cc === sel);
     p.classList.toggle('tie-o', !!(ties && cc && ties.out.has(cc))); p.classList.toggle('tie-i', !!(ties && cc && !ties.out.has(cc) && ties.inn.has(cc))); });
-  $('#wMarks').innerHTML = Object.entries(G.pts).filter(([cc, p]) => p[2]).map(([cc, p]) => { const r = 3.5 + (SC ? 1.5 : bin(vals.get(cc) || 0)); return `<circle class="mk" data-cc="${cc}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" data-r="${r}" r="${r}" style="fill:${SC ? fillOf(cc) : `var(--bin${Math.max(1, bin(vals.get(cc) || 0))})`}"/>`; }).join('');
+  $('#wMarks').innerHTML = Object.entries(G.pts).filter(([cc, p]) => p[2]).map(([cc, p]) => { const r = 3.5 + (SC || HM ? 1.5 : bin(vals.get(cc) || 0)); return `<circle class="mk" data-cc="${cc}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" data-r="${r}" r="${r}" style="fill:${SC || HM ? fillOf(cc) : `var(--bin${Math.max(1, bin(vals.get(cc) || 0))})`}"/>`; }).join('');
   $('#wBub').innerHTML = ''; MAP.wLabels = null; $('#wLab').innerHTML = '';
   // deal corridors, or the selected country's ownership ties
   const cor = new Map();
@@ -2677,28 +1620,33 @@ function renderWorldCountries() {
   } else {
     $('#wArcs').innerHTML = '';
     const fl = top.filter(c => c.v > 0).slice(0, 22), fmx = d3.max(fl, c => c.v) || 1, P = G.pts;
-    $('#wFlows').innerHTML = state.mapFlows ? fl.map(c => { const A = P[c.a], B = P[c.b]; return `<path class="flow" d="${arcD(A, B, .25)}" style="stroke-width:${(1 + Math.sqrt(c.v / fmx) * 7).toFixed(1)}px"><title>${esc(COUNTRY[c.a].name)} → ${esc(COUNTRY[c.b].name)}: ${fmtB(c.v)} across ${c.n} deals</title></path>`; }).join('') : '';
+    $('#wFlows').innerHTML = state.mapFlows && !HM ? fl.map(c => { const A = P[c.a], B = P[c.b]; return `<path class="flow" d="${arcD(A, B, .25)}" style="stroke-width:${(1 + Math.sqrt(c.v / fmx) * 7).toFixed(1)}px"><title>${esc(COUNTRY[c.a].name)} → ${esc(COUNTRY[c.b].name)}: ${fmtB(c.v)} across ${c.n} deals</title></path>`; }).join('') : '';
   }
   scaleWorld(MAP.wT || d3.zoomIdentity);
-  const labels = {hq:['Where the entities are', `Entities headquartered in each country in ${Y}.`], buy:['Deals made', `Deals where a company from the country was the buyer or investor, up to ${Y}.`], sell:['Deals received', `Deals where a company from the country was the target, up to ${Y}.`], in:['Foreign money in', `Disclosed value of cross-border deals into each country, up to ${Y}.`], rev:['Revenue of companies based here', 'Combined latest revenue of companies headquartered in each country, each group counted once.'], mcap:['Market value of companies based here', `Combined market value of listed companies headquartered in each country${MK.data ? ` (prices as of ${mkWhen()})` : ', 20 Oct 2026'}.`], share:['State-owned share', `Share of each country's entities in ${Y} that are state companies, governments or sovereign funds. Countries with fewer than three entities are left grey.`]};
-  $('#mapH').textContent = labels[metric][0]; $('#mapSub').textContent = labels[metric][1] + (filterActive() ? ' Atlas filters applied.' : '') + ' Click a country to see who it owns abroad and who owns it.';
+  const labels = {hand:['Who controls each country’s companies', Y === YMAX && MK.data ? `The kind of owner that controls the most listed value. Paler: less than half of it.` : `The kind of owner that controls the most companies in ${Y}, by number. Paler: less than half of them.`], hq:['Where the organisations are', `Organisations headquartered in each country in ${Y}.`], buy:['Deals made', `Deals where a company from the country was the buyer or investor, up to ${Y}.`], sell:['Deals received', `Deals where a company from the country was the target, up to ${Y}.`], in:['Foreign money in', `Disclosed value of cross-border deals into each country, up to ${Y}.`], rev:['Revenue of companies based here', 'Combined latest revenue of companies headquartered in each country, each group counted once.'], mcap:['Market value of companies based here', `Combined market value of listed companies headquartered in each country${MK.data ? ` (prices as of ${mkWhen()})` : ', 20 Oct 2026'}.`], share:['State-owned share', `Share of each country's organisations in ${Y} that are state companies, governments or sovereign funds. Countries with fewer than three are left grey.`]};
+  $('#mapH').textContent = labels[metric][0]; $('#mapSub').textContent = labels[metric][1] + (filterActive() ? ' Atlas filters applied.' : '') + ' Pick a country to see who owns it and what it owns abroad.';
   const f = v => MONEY_MAP.has(metric) ? fmtB(v) : Math.round(v);
-  if (SC) $('#mapLeg').innerHTML = `<span>State-controlled share:</span>${SC.map((c, i) => `<span class="sw" style="background:${c}"></span><span>${['0–25%', '25–50%', '50–75%', '75–100%'][i]}</span>`).join('')}<span class="sw" style="background:var(--land);margin-left:10px;outline:1px solid var(--line-strong)"></span><span>fewer than 3 entities</span>`;
+  if (HM) $('#mapLeg').innerHTML = ['wide', 'fam', 'state', 'corp', 'fund'].filter(k => [...HM.values()].some(x => x.k === k)).map(k => `<span>${sq(k)}${HANDS[k]}</span>`).join('') + '<span><span class="sw" style="background:var(--land-none);box-shadow:inset 0 0 0 1px var(--line-strong);width:12px;height:12px"></span>No listed company worth $3 billion</span>'.replace('No listed company worth $3 billion', Y === YMAX && MK.data ? 'No listed company worth $3 billion' : 'Too few companies recorded');
+  else if (SC) $('#mapLeg').innerHTML = `<span>State-controlled share:</span>${SC.map((c, i) => `<span class="sw" style="background:${c}"></span><span>${['0–25%', '25–50%', '50–75%', '75–100%'][i]}</span>`).join('')}<span class="sw" style="background:var(--land);margin-left:10px;outline:1px solid var(--line-strong)"></span><span>fewer than 3</span>`;
   else $('#mapLeg').innerHTML = `<span>None</span><span class="sw" style="background:var(--bin0)"></span>` + [1, 2, 3, 4, 5].map(b => `<span class="sw" style="background:var(--bin${b})"></span><span>${f(Math.pow(b / 5, 2) * mx)}</span>`).join('');
   if (ties) $('#mapLeg').innerHTML += `<span style="margin-left:12px"><i class="ln" style="--c:var(--tie-out)"></i> owns stakes there</span><span><i class="ln" style="--c:var(--tie-in)"></i> owned from there</span>`;
-  else if (state.mapFlows) $('#mapLeg').innerHTML += `<span style="margin-left:12px">Arcs: biggest cross-border deal corridors (width = value)</span>`;
+  else if (state.mapFlows && !HM) $('#mapLeg').innerHTML += `<span style="margin-left:12px">Arcs: biggest cross-border deal corridors (width = value)</span>`;
   // selection panel and table
   if (sel) {
     const hq = nodes.filter(n => n.cc === sel && alive(n, Y) && passes(n, Y)), b = deals.filter(l => l.s.cc === sel).length, t = deals.filter(l => l.t.cc === sel).length;
     const inV = deals.filter(l => l.t.cc === sel && l.s.cc !== sel && l.flag === '').reduce((s, l) => s + (l.v || 0), 0), outV = deals.filter(l => l.s.cc === sel && l.t.cc !== sel && l.flag === '').reduce((s, l) => s + (l.v || 0), 0);
     const list = (m, lab) => m.size ? `<p class="stats" style="margin:8px 0 0"><b>${lab}</b> ${[...m].sort((a, b) => b[1].length - a[1].length).slice(0, 8).map(([cc, ls]) => `<button class="lnk" data-act="cc" data-cc="${cc}">${esc(COUNTRY[cc].name)}</button> ${ls.length}`).join(' · ')}${m.size > 8 ? ` · +${m.size - 8} more` : ''}</p>` : '';
-    $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(COUNTRY[sel].name)}</h4><div class="stats">${hq.length} entities · ${b} deals as buyer · ${t} as target · ${fmtB(inV) || '$0'} foreign money in · ${fmtB(outV) || '$0'} out</div>
+    $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(COUNTRY[sel].name)}</h4>${ctyStats().some(c => c.cc === sel) && Y === YMAX ? ctyRow(ctyStats().find(c => c.cc === sel)).replace(/<span class="nm3">[^<]*<\/span>/, '<span class="nm3">Listed value</span>') : ''}<div class="stats">${fmtN(hq.length)} organisations. ${b} deals as buyer and ${t} as target; ${fmtB(inV) || '$0'} of foreign money in, ${fmtB(outV) || '$0'} out.</div>
       ${list(ties.out, 'Owns stakes in:')}${list(ties.inn, 'Owned from:')}${entChips(hq, Y, 14)}
-      <div class="acts"><button class="btn" data-act="net">Show in the atlas</button><button class="btn ghost" data-act="clr">Clear</button></div></div>`;
+      <div class="acts"><button class="btn" data-to="country-${sel}">Who owns ${esc(ctyIn(sel))}</button><button class="btn ghost" data-act="net">In the network</button><button class="btn ghost" data-act="clr">Clear</button></div></div>`;
     const part = new Set([...ties.out.keys(), ...ties.inn.keys()]), rows = [...part].map(cc => ({cc, o:(ties.out.get(cc) || []), i:(ties.inn.get(cc) || [])})).sort((a, b) => (b.o.length + b.i.length) - (a.o.length + a.i.length));
     $('#rankH').textContent = `${COUNTRY[sel].name}'s ownership ties in ${Y}`; $('#rankSub').textContent = 'Active stakes, acquisitions, investments and joint ventures that cross the border, by partner country.';
     const nm = ls => ls.slice(0, 3).map(l => esc(l.s.cc === sel ? l.t.name : l.s.name)).join(', ') + (ls.length > 3 ? ` +${ls.length - 3}` : '');
     $('#mapRank').innerHTML = `<div class="tbl-wrap" style="max-height:440px"><table class="dt"><thead><tr><th>Country</th><th class="n">Owns there</th><th>Examples</th><th class="n">Owned from there</th><th>Examples</th></tr></thead><tbody>${rows.map(r => `<tr><td><button class="lnk" data-act="cc" data-cc="${r.cc}">${esc(COUNTRY[r.cc].name)}</button></td><td class="n">${r.o.length || ''}</td><td class="muted">${nm(r.o)}</td><td class="n">${r.i.length || ''}</td><td class="muted">${nm(r.i)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No cross-border ties recorded for this year.</td></tr>'}</tbody></table></div>`;
+  } else if (HM && Y === YMAX && MK.data) {
+    $('#mapSel').innerHTML = '';
+    $('#rankH').textContent = 'Country by country'; $('#rankSub').textContent = 'By listed value. Pick a country for its owners.';
+    $('#mapRank').innerHTML = ctyStats().slice(0, 30).map(ctyRow).join('') + '<p style="margin:10px 0 0"><button class="more" data-to="countries">Every country</button></p>';
   } else {
     $('#mapSel').innerHTML = '';
     $('#rankH').textContent = 'Top cross-border corridors'; $('#rankSub').textContent = `Country pairs ranked by disclosed cross-border deal value up to ${Y}.`;
@@ -2733,7 +1681,7 @@ function renderWorldCities() {
   let arcs = '';
   if (state.mapLinks && !focusLinks) {
     const all = cityLinks(Y, 'metro').sort((a, b) => a.n - b.n), amx = d3.max(all, e => e.n) || 1;
-    arcs = all.map(e => { const A = G.cityPt[e.a], B = G.cityPt[e.b]; return `<path class="arc" d="${arcD(A, B, .2)}" style="stroke:var(--own-${domCls(e.cls)});stroke-width:${(.6 + Math.sqrt(e.n / amx) * 3.4).toFixed(2)}px;opacity:.32"/>`; }).join('');
+    arcs = all.map(e => { const A = G.cityPt[e.a], B = G.cityPt[e.b]; return `<path class="arc" d="${arcD(A, B, .2)}" style="stroke:${handFill(topHand(e.who))};stroke-width:${(.6 + Math.sqrt(e.n / amx) * 3.4).toFixed(2)}px;opacity:.32"/>`; }).join('');
   }
   if (focusLinks) {
     const amx = d3.max(focusLinks, e => e.n) || 1;
@@ -2742,7 +1690,7 @@ function renderWorldCities() {
   }
   $('#wArcs').innerHTML = arcs;
   $('#wBub').innerHTML = arr.map(a => { const p = G.cityPt[a.key], r = R(aggVal(a, mk), mx), dim = (selK || foot) && a.key !== selK && !partners.has(a.key);
-    return `<circle class="bub${a.key === selK ? ' sel' : ''}${dim ? ' dim' : ''}" data-city="${a.key}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" data-r="${r.toFixed(2)}" r="${r.toFixed(2)}" style="fill:var(--own-${domCls(a.cls)})"/>`; }).join('');
+    return `<circle class="bub${a.key === selK ? ' sel' : ''}${dim ? ' dim' : ''}" data-city="${a.key}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" data-r="${r.toFixed(2)}" r="${r.toFixed(2)}" style="${handStyle(topHand(a.who[mk]))}"/>`; }).join('');
   // a picked city or reach target that has no bubble of its own (filtered out) still gets a ring
   if (selK && !agg.has(selK) && G.cityPt[selK]) $('#wBub').insertAdjacentHTML('beforeend', `<circle class="bub sel" data-city="${selK}" cx="${G.cityPt[selK][0].toFixed(1)}" cy="${G.cityPt[selK][1].toFixed(1)}" data-r="4" r="4" style="fill:var(--surface)"/>`);
   MAP.wLabels = arr.slice(0, 80).map(a => ({x:G.cityPt[a.key][0], y:G.cityPt[a.key][1], r:R(aggVal(a, mk), mx), text:metroLabel(a.key), small:!!(selK || foot) && a.key !== selK && !partners.has(a.key)}))
@@ -2750,14 +1698,14 @@ function renderWorldCities() {
   scaleWorld(MAP.wT || d3.zoomIdentity);
   const [ml, mf] = CITY_METRIC[mk];
   $('#mapH').textContent = foot ? `Where ${foot.name} reaches` : 'Headquarters cities';
-  $('#mapSub').textContent = foot ? `Cities where ${foot.name} holds stakes, directly or through companies it controls, and where its owners sit, in ${Y}.` : `${ml} by headquarters city in ${Y}${mk === 'n' ? '' : ' (latest figures)'}; nearby suburbs are grouped into one metro area.${filterActive() ? ' Atlas filters applied.' : ''} Colour shows the most common ownership type. Click a city for its companies and links.`;
+  $('#mapSub').textContent = foot ? `Cities where ${foot.name} holds stakes, directly or through companies it controls, and where its owners sit, in ${Y}.` : `${ml} by headquarters city in ${Y}${mk === 'n' ? '' : ' (latest figures)'}; nearby suburbs are grouped into one metro area.${filterActive() ? ' Atlas filters applied.' : ''} Colour shows whose hands ${mk === 'n' ? 'most of them are' : 'most of it is'} in. Click a city for its companies and links.`;
   cityLegend(mk, mx, R, !!(selK || foot) || state.mapLinks, !!(selK || foot), !!foot);
   cityPanel(selK, foot, focusLinks, agg, Y);
   cityRank(agg, Y, mk, 'metro');
 }
 function cityLegend(mk, mx, R, withArcs, focus, reach) {
   const steps = [mx, mx / 4, mx / 16].map(v => mk === 'n' ? Math.max(1, Math.round(v)) : v);
-  $('#mapLeg').innerHTML = `${CLS.map(c => `<span><i class="dot" style="--c:var(--own-${c})"></i> ${CLASS_LABEL[c]}</span>`).join('')}<span style="margin-left:10px">Bubbles: ${steps.map(v => (mk === 'n' ? fmtN(v) : fmtB(v))).join(', ')}${mk === 'n' ? ' entities' : ''}</span>` +
+  $('#mapLeg').innerHTML = `${['wide', 'fam', 'state', 'corp', 'fund'].map(k => `<span><i class="dot" style="--c:var(--k-${k})"></i> ${HANDS[k]}</span>`).join('')}<span style="margin-left:10px">Bubbles: ${steps.map(v => (mk === 'n' ? fmtN(v) : fmtB(v))).join(', ')}${mk === 'n' ? ' organisations' : ''}</span>` +
     (focus ? `<span style="margin-left:10px"><i class="ln" style="--c:var(--tie-out)"></i> owns stakes there</span>${reach ? `<span><i class="ln" style="--c:var(--tie-out);border-top-style:dashed"></i> through companies it controls</span>` : ''}<span><i class="ln" style="--c:var(--tie-in)"></i> owned from there</span>` : withArcs ? `<span style="margin-left:10px">Lines: ownership links between cities, coloured by owner</span>` : '');
 }
 function cityPanel(selK, foot, focusLinks, agg, Y) {
@@ -2773,7 +1721,7 @@ function cityPanel(selK, foot, focusLinks, agg, Y) {
   const a = agg.get(selK), mem = metroMembers(selK);
   const outC = new Map(), inC = new Map(); (focusLinks || []).forEach(e => { if (e.a === selK) outC.set(e.b, e.n); else inC.set(e.a, e.n); });
   const lst = (m, lab) => m.size ? `<p class="stats" style="margin:8px 0 0"><b>${lab}</b> ${[...m].sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k, n]) => `<button class="lnk" data-act="city" data-city="${k}">${esc(metroName(k))}</button> ${n}`).join(' · ')}${m.size > 8 ? ` · +${m.size - 8} more` : ''}</p>` : '';
-  $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(metroName(selK))}</h4><div class="stats">${a ? `${a.n} entities · ${clsSplit(a.cls)}${a.r ? ' · revenue ' + fmtB(a.r) : ''}${a.mv ? ' · market value ' + fmtB(a.mv) : ''}` : 'No entities match the current filters'}${mem.length ? `<br><span class="muted">Includes ${esc(mem.slice(0, 5).join(', '))}${mem.length > 5 ? ` and ${mem.length - 5} more` : ''}</span>` : ''}</div>
+  $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(metroName(selK))}</h4><div class="stats">${a ? `${a.n} organisations: ${handSplit(a.who.n)}${a.r ? ' · revenue ' + fmtB(a.r) : ''}${a.mv ? ' · market value ' + fmtB(a.mv) : ''}` : 'Nothing matches the current filters'}${mem.length ? `<br><span class="muted">Includes ${esc(mem.slice(0, 5).join(', '))}${mem.length > 5 ? ` and ${mem.length - 5} more` : ''}</span>` : ''}</div>
     ${lst(outC, 'Owns stakes in:')}${lst(inC, 'Owned from:')}${a ? entChips(a.list, Y, 18) : ''}
     <div class="acts">${state.mapView === 'cities' ? `<button class="btn" data-act="zoomto" data-city="${selK}">Zoom in</button>` : ''}<button class="btn ghost" data-act="clr">Clear</button></div></div>`;
 }
@@ -2781,7 +1729,7 @@ function cityRank(agg, Y, mk, level) {
   const arr = [...agg.values()].sort((a, b) => aggVal(b, mk) - aggVal(a, mk) || b.n - a.n).slice(0, 30);
   $('#rankH').textContent = level === 'metro' ? 'Leading headquarters cities' : 'Leading Indian cities';
   $('#rankSub').textContent = `Ranked by ${CITY_METRIC[mk][0].toLowerCase()} in ${Y}. Revenue and market value are the latest figures, each group counted once.`;
-  $('#mapRank').innerHTML = `<div class="tbl-wrap" style="max-height:520px"><table class="dt"><thead><tr><th>City</th><th>Country</th><th class="n">Entities</th><th class="n">Revenue</th><th class="n">Market value</th><th>Largest</th></tr></thead><tbody>${arr.map(a => {
+  $('#mapRank').innerHTML = `<div class="tbl-wrap" style="max-height:520px"><table class="dt"><thead><tr><th>City</th><th>Country</th><th class="n">Organisations</th><th class="n">Revenue</th><th class="n">Market value</th><th>Largest</th></tr></thead><tbody>${arr.map(a => {
     const nm = level === 'metro' ? metroName(a.key) : CITY[a.key].name, cc = CITY[a.key].cc, big = a.list.slice().sort((x, y) => (FIN[y.id] && FIN[y.id].r || 0) - (FIN[x.id] && FIN[x.id].r || 0) || y.tier - x.tier).slice(0, 3);
     return `<tr><td><button class="lnk" data-act="city" data-city="${a.key}">${esc(nm)}</button></td><td>${esc(COUNTRY[cc] ? COUNTRY[cc].name : cc)}</td><td class="n">${a.n}</td><td class="n">${fmtB(a.r) || ''}</td><td class="n">${fmtB(a.mv) || ''}</td><td class="muted">${big.map(n => esc(n.name)).join(', ')}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
@@ -2803,48 +1751,50 @@ function scaleIndia(t) {
   const s = svgScale($('#iSvg')); $$('#iBub circle').forEach(c => c.setAttribute('r', rUser(+c.dataset.r, s, t.k).toFixed(2)));
   if (MAP.iLabels) { cancelAnimationFrame(MAP.iLabRaf); MAP.iLabRaf = requestAnimationFrame(() => placeLabels($('#iLab'), MAP.iLabels, t, indiaGeo().W, indiaGeo().H, Math.round((12 + t.k * 8) * Math.min(1.3, Math.max(.6, s))), s)); }
 }
+// states are shaded lightly, so that the coloured cities stay readable on them
+const stShade = b => mixC('--land', '--ink', [0, .05, .12, .2, .29, .38][b]);
 function renderIndia() {
   ensureIndiaSvg();
   const Y = state.year, G = indiaGeo(), mk = state.cityMetric, agg = cityAgg(Y, 'city', true); MAP.lastAgg = agg;
-  const sts = new Map(); agg.forEach(a => { const st = CITY[a.key].st; let x = sts.get(st); if (!x) { x = {st, n:0, r:0, mv:0, cls:{private:0, state:0, gov:0}, list:[], cities:[]}; sts.set(st, x); }
-    x.n += a.n; x.r += a.r; x.mv += a.mv; CLS.forEach(c => { x.cls[c] += a.cls[c]; }); x.list.push(...a.list); x.cities.push(a); });
+  const sts = new Map(); agg.forEach(a => { const st = CITY[a.key].st; let x = sts.get(st); if (!x) { x = {st, n:0, r:0, mv:0, who:{n:{}, r:{}, mv:{}}, list:[], cities:[]}; sts.set(st, x); }
+    x.n += a.n; x.r += a.r; x.mv += a.mv; for (const m2 of ['n', 'r', 'mv']) for (const k in a.who[m2]) tally(x.who[m2], k, a.who[m2][k]); x.list.push(...a.list); x.cities.push(a); });
   MAP.lastStates = sts;
   const smx = d3.max([...sts.values()], x => aggVal(x, mk)) || 1, sbin = v => !v ? 0 : Math.min(5, 1 + Math.floor(Math.sqrt(v / smx) * 5 - 1e-9));
   const sel = state.indiaSel || '', selSt = sel.startsWith('st:') ? sel.slice(3) : '', selC = sel.startsWith('c:') ? sel.slice(2) : '';
-  $$('#iSvg .st').forEach(p => { const st = p.dataset.st; p.style.fill = state.indiaShade ? `var(--bin${sbin(aggVal(sts.get(st), mk))})` : ''; p.classList.toggle('sel', st === selSt); });
+  $$('#iSvg .st').forEach(p => { const st = p.dataset.st; p.style.fill = state.indiaShade ? stShade(sbin(aggVal(sts.get(st), mk))) : ''; p.classList.toggle('sel', st === selSt); });
   const arr = [...agg.values()].filter(a => aggVal(a, mk) > 0).sort((a, b) => aggVal(b, mk) - aggVal(a, mk)), mx = arr.length ? aggVal(arr[0], mk) : 1, R = bubR(mk === 'n' ? 30 : 34);
   const focus = selC ? cityLinks(Y, 'city', l => (l.s.city.k === selC || l.t.city.k === selC) && l.s.city.cc === 'IN' && l.t.city.cc === 'IN') : null;
   const partners = new Set(); if (focus) focus.forEach(e => { partners.add(e.a); partners.add(e.b); });
   $('#iArcs').innerHTML = focus ? focus.map(e => { const A = G.cityPt[e.a], B = G.cityPt[e.b]; if (!A || !B) return ''; return `<path class="arc" d="${arcD(A, B, .25)}" style="stroke:var(--tie-${e.a === selC ? 'out' : 'in'});stroke-width:${(1.4 + Math.sqrt(e.n) * 1.2).toFixed(1)}px;opacity:.85"/>`; }).join('') : '';
   $('#iBub').innerHTML = arr.map(a => { const p = G.cityPt[a.key], r = R(aggVal(a, mk), mx), dim = selC && a.key !== selC && !partners.has(a.key) || selSt && CITY[a.key].st !== selSt;
-    return `<circle class="bub${a.key === selC ? ' sel' : ''}${dim ? ' dim' : ''}" data-city="${a.key}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" data-r="${r.toFixed(2)}" r="${r.toFixed(2)}" style="fill:var(--own-${domCls(a.cls)})"/>`; }).join('');
+    return `<circle class="bub${a.key === selC ? ' sel' : ''}${dim ? ' dim' : ''}" data-city="${a.key}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" data-r="${r.toFixed(2)}" r="${r.toFixed(2)}" style="${handStyle(topHand(a.who[mk]))}"/>`; }).join('');
   MAP.iLabels = arr.map(a => ({x:G.cityPt[a.key][0], y:G.cityPt[a.key][1], r:R(aggVal(a, mk), mx), text:CITY[a.key].name, small:aggVal(a, mk) < mx * .04})).sort((a, b) => a.small - b.small || b.r - a.r);
   scaleIndia(MAP.iT || d3.zoomIdentity);
   const [ml] = CITY_METRIC[mk];
   $('#mapH').textContent = 'India: where the companies are';
-  $('#mapSub').textContent = `${ml} of Indian-headquartered entities by city in ${Y}${mk === 'n' ? '' : ' (latest figures)'}${state.indiaShade ? ', with states shaded by the same measure' : ''}.${filterActive() ? ' Atlas filters applied.' : ''} India is drawn with its official boundaries. Click a city or state.`;
+  $('#mapSub').textContent = `${ml} based in India by city in ${Y}${mk === 'n' ? '' : ' (latest figures)'}${state.indiaShade ? ', with states shaded by the same measure' : ''}.${filterActive() ? ' Atlas filters applied.' : ''} India is drawn with its official boundaries. Click a city or state.`;
   cityLegend(mk, mx, R, false, !!selC);
-  if (state.indiaShade) $('#mapLeg').innerHTML += `<span style="margin-left:10px">States:</span>` + [1, 2, 3, 4, 5].map(b => `<span class="sw" style="background:var(--bin${b})"></span>`).join('');
+  if (state.indiaShade) $('#mapLeg').innerHTML += `<span style="margin-left:10px">States:</span>` + [1, 2, 3, 4, 5].map(b => `<span class="sw" style="background:${stShade(b)}"></span>`).join('');
   // panel
   if (selC) {
     const a = agg.get(selC), outC = new Map(), inC = new Map(); (focus || []).forEach(e => { if (e.a === selC) outC.set(e.b, e.n); else inC.set(e.a, e.n); });
     const abroad = nodes.filter(n => n.city && n.city.k === selC && alive(n, Y)).flatMap(n => n.inn.filter(l => OWNS(l) && l.flag !== 'X' && activeAt(l, Y) && l.s.cc !== 'IN' && alive(l.s, Y)));
     const lst = (m, lab) => m.size ? `<p class="stats" style="margin:8px 0 0"><b>${lab}</b> ${[...m].sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k, n]) => `<button class="lnk" data-act="city" data-city="${k}">${esc(CITY[k].name)}</button> ${n}`).join(' · ')}</p>` : '';
     const fo = [...new Set(abroad.map(l => l.s))];
-    $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(CITY[selC].name)} <span class="muted" style="font-size:13px;font-weight:500">${esc(G.names[CITY[selC].st] || '')}</span></h4><div class="stats">${a ? `${a.n} entities · ${clsSplit(a.cls)}${a.r ? ' · revenue ' + fmtB(a.r) : ''}${a.mv ? ' · market value ' + fmtB(a.mv) : ''}` : 'No entities match the current filters'}</div>
+    $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(CITY[selC].name)} <span class="muted" style="font-size:13px;font-weight:500">${esc(G.names[CITY[selC].st] || '')}</span></h4><div class="stats">${a ? `${a.n} organisations: ${handSplit(a.who.n)}${a.r ? ' · revenue ' + fmtB(a.r) : ''}${a.mv ? ' · market value ' + fmtB(a.mv) : ''}` : 'Nothing matches the current filters'}</div>
       ${lst(outC, 'Owns stakes in:')}${lst(inC, 'Owned from:')}${fo.length ? `<p class="stats" style="margin:8px 0 0"><b>Foreign owners here:</b> ${fo.slice(0, 8).map(n => `<button class="lnk" data-node="${n.id}" style="font-weight:500">${esc(n.name)}</button>`).join(', ')}${fo.length > 8 ? ` +${fo.length - 8}` : ''}</p>` : ''}
       ${a ? entChips(a.list, Y, 24) : ''}<div class="acts"><button class="btn ghost" data-act="clr">Clear</button></div></div>`;
   } else if (selSt) {
     const x = sts.get(selSt);
-    $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(G.names[selSt] || selSt)}</h4><div class="stats">${x ? `${x.n} entities in ${x.cities.length} cit${x.cities.length === 1 ? 'y' : 'ies'} · ${clsSplit(x.cls)}${x.r ? ' · revenue ' + fmtB(x.r) : ''}` : 'No headquarters in this dataset'}</div>
+    $('#mapSel').innerHTML = `<div class="msel"><h4>${esc(G.names[selSt] || selSt)}</h4><div class="stats">${x ? `${x.n} organisations in ${x.cities.length} cit${x.cities.length === 1 ? 'y' : 'ies'} · ${handSplit(x.who.n)}${x.r ? ' · revenue ' + fmtB(x.r) : ''}` : 'No headquarters in this dataset'}</div>
       ${x ? `<p class="stats" style="margin:8px 0 0">${x.cities.sort((p, q) => q.n - p.n).map(c => `<button class="lnk" data-act="city" data-city="${c.key}">${esc(CITY[c.key].name)}</button> ${c.n}`).join(' · ')}</p>${entChips(x.list, Y, 24)}` : ''}<div class="acts"><button class="btn ghost" data-act="clr">Clear</button></div></div>`;
-  } else $('#mapSel').innerHTML = `<p class="stats muted" style="margin:10px 0 0">${fmtN([...agg.values()].reduce((s, a) => s + a.n, 0))} Indian entities in ${agg.size} cities. Delhi NCR is split into Delhi, Gurugram, Noida and their neighbours; zoom in to separate them.</p>`;
+  } else $('#mapSel').innerHTML = `<p class="stats muted" style="margin:10px 0 0">${fmtN([...agg.values()].reduce((s, a) => s + a.n, 0))} Indian organisations in ${agg.size} cities. Delhi NCR is split into Delhi, Gurugram, Noida and their neighbours; zoom in to separate them.</p>`;
   // tables: cities and states
   const cRows = [...agg.values()].sort((a, b) => aggVal(b, mk) - aggVal(a, mk) || b.n - a.n).slice(0, 25), sRows = [...sts.values()].sort((a, b) => aggVal(b, mk) - aggVal(a, mk) || b.n - a.n);
   $('#rankH').textContent = 'Indian cities and states'; $('#rankSub').textContent = `Ranked by ${ml.toLowerCase()} in ${Y}. Revenue and market value are the latest figures, each group counted once.`;
   const big = l => l.slice().sort((x, y) => (FIN[y.id] && FIN[y.id].r || 0) - (FIN[x.id] && FIN[x.id].r || 0) || y.tier - x.tier).slice(0, 3).map(n => esc(n.name)).join(', ');
-  $('#mapRank').innerHTML = `<div class="ranks"><div class="tbl-wrap" style="max-height:520px"><table class="dt"><thead><tr><th>City</th><th class="n">Entities</th><th class="n">Revenue</th><th>Largest</th></tr></thead><tbody>${cRows.map(a => `<tr><td><button class="lnk" data-act="city" data-city="${a.key}">${esc(CITY[a.key].name)}</button><div class="muted">${esc(G.names[CITY[a.key].st] || '')}</div></td><td class="n">${a.n}</td><td class="n">${fmtB(a.r) || ''}</td><td class="muted">${big(a.list)}</td></tr>`).join('')}</tbody></table></div>
-    <div class="tbl-wrap" style="max-height:520px"><table class="dt"><thead><tr><th>State or territory</th><th class="n">Entities</th><th class="n">Revenue</th><th class="n">Market value</th></tr></thead><tbody>${sRows.map(x => `<tr><td><button class="lnk" data-act="st" data-st="${x.st}">${esc(G.names[x.st] || x.st)}</button></td><td class="n">${x.n}</td><td class="n">${fmtB(x.r) || ''}</td><td class="n">${fmtB(x.mv) || ''}</td></tr>`).join('')}</tbody></table></div></div>`;
+  $('#mapRank').innerHTML = `<div class="ranks"><div class="tbl-wrap" style="max-height:520px"><table class="dt"><thead><tr><th>City</th><th class="n">Organisations</th><th class="n">Revenue</th><th>Largest</th></tr></thead><tbody>${cRows.map(a => `<tr><td><button class="lnk" data-act="city" data-city="${a.key}">${esc(CITY[a.key].name)}</button><div class="muted">${esc(G.names[CITY[a.key].st] || '')}</div></td><td class="n">${a.n}</td><td class="n">${fmtB(a.r) || ''}</td><td class="muted">${big(a.list)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tbl-wrap" style="max-height:520px"><table class="dt"><thead><tr><th>State or territory</th><th class="n">Organisations</th><th class="n">Revenue</th><th class="n">Market value</th></tr></thead><tbody>${sRows.map(x => `<tr><td><button class="lnk" data-act="st" data-st="${x.st}">${esc(G.names[x.st] || x.st)}</button></td><td class="n">${x.n}</td><td class="n">${fmtB(x.r) || ''}</td><td class="n">${fmtB(x.mv) || ''}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 
 // ---------- globe ----------
@@ -2863,7 +1813,7 @@ function globeSetup() {
       if (GL.drag.moved > 3 && !GL.drag.cap) { try { cvs.setPointerCapture(e.pointerId); } catch (err) {} GL.drag.cap = true; }
       GL.rot = [GL.drag.r[0] + dx * s, e.pointerType === 'touch' ? GL.drag.r[1] : Math.max(-75, Math.min(75, GL.drag.r[1] - dy * s)), 0]; GL.pause = performance.now() + 4000; hideC(); globeRequest(); return; }
     const hit = globeHit(e); if (hit !== GL.hover) { GL.hover = hit; globeRequest(); }
-    if (hit) { const a = GL.agg.get(hit); showC(e, `<b>${esc(metroName(hit))}</b><br>${a.n} entit${a.n === 1 ? 'y' : 'ies'} · ${clsSplit(a.cls)}${a.r ? '<br>Revenue ' + fmtB(a.r) : ''}${a.mv ? ' · value ' + fmtB(a.mv) : ''}`); } else hideC(); });
+    if (hit) { const a = GL.agg.get(hit); showC(e, `<b>${esc(metroName(hit))}</b><br>${a.n} organisation${a.n === 1 ? '' : 's'}: ${handSplit(a.who.n)}${a.r ? '<br>Revenue ' + fmtB(a.r) : ''}${a.mv ? ' · value ' + fmtB(a.mv) : ''}`); } else hideC(); });
   const end = e => { if (!GL.drag) return; const click = GL.drag.moved < 5; GL.drag = null; cvs.classList.remove('drag'); if (click) { const hit = globeHit(e); if (hit) pickCity(hit); else if (state.mapCity) { state.mapCity = ''; renderMap(); } } };
   cvs.addEventListener('pointerup', end); cvs.addEventListener('pointercancel', () => { GL.drag = null; cvs.classList.remove('drag'); });
   cvs.addEventListener('pointerleave', () => { if (GL.hover) { GL.hover = null; globeDraw(); } hideC(); });
@@ -2884,7 +1834,7 @@ function renderGlobe() {
   globeSetup(); globeSize();
   const Y = state.year, mk = state.cityMetric; GL.agg = cityAgg(Y, 'metro'); MAP.lastAgg = GL.agg;
   const arr = [...GL.agg.values()].filter(a => aggVal(a, mk) > 0).sort((a, b) => aggVal(b, mk) - aggVal(a, mk)), mx = arr.length ? aggVal(arr[0], mk) : 1, R = bubR(mk === 'n' ? 19 : 22);
-  GL.bubs = arr.map(a => ({key:a.key, ll:[CITY[a.key].lon, CITY[a.key].lat], r:R(aggVal(a, mk), mx), cls:domCls(a.cls), name:metroLabel(a.key)}));
+  GL.bubs = arr.map(a => ({key:a.key, ll:[CITY[a.key].lon, CITY[a.key].lat], r:R(aggVal(a, mk), mx), k:topHand(a.who[mk]), name:metroLabel(a.key)}));
   const selK = state.mapCity;
   GL.links = state.mapLinks || selK ? cityLinks(Y, 'metro', selK ? (l => l.s.city.m === selK || l.t.city.m === selK) : null) : [];
   GL.lmx = d3.max(GL.links, e => e.n) || 1;
@@ -2895,7 +1845,7 @@ function renderGlobe() {
   cityRank(GL.agg, Y, mk, 'metro');
   if (selK && selK !== GL.lastSel) globeTurnTo(CITY[selK]);
   GL.lastSel = selK;
-  GL.col = {sea:cv('--sea'), land:cv('--land'), line:cv('--land-line'), grat:cv('--grat'), ink:cv('--ink'), ink2:cv('--ink-2'), surf:cv('--surface'), out:cv('--tie-out'), inn:cv('--tie-in'), private:cv('--own-private'), state:cv('--own-state'), gov:cv('--own-gov'), font:cv('--font-body')};
+  GL.col = {sea:cv('--sea'), land:cv('--land'), line:cv('--land-line'), grat:cv('--grat'), ink:cv('--ink'), ink2:cv('--ink-2'), surf:cv('--surface'), out:cv('--tie-out'), inn:cv('--tie-in'), font:cv('--font-body'), kl:cv('--k-line'), unk:cv('--surface-2'), joint:cv('--k-fam')}; for (const k of ['wide', 'fam', 'state', 'corp', 'fund']) GL.col[k] = cv('--k-' + k);
   globeDraw(); globeKick();
 }
 // Turn the globe so a picked city faces the reader.
@@ -2928,7 +1878,7 @@ function globeDraw() {
   // ownership links as great circles
   for (const e of GL.links) {
     const A = CITY[e.a], B = CITY[e.b]; c.beginPath(); path({type:'LineString', coordinates:[[A.lon, A.lat], [B.lon, B.lat]]});
-    c.strokeStyle = selK ? (e.a === selK ? C2.out : C2.inn) : C2[domCls(e.cls)]; c.globalAlpha = selK ? .9 : .4; c.lineWidth = (selK ? 1.3 : .6) + Math.sqrt(e.n / GL.lmx) * (selK ? 3.2 : 2.6); c.stroke();
+    c.strokeStyle = selK ? (e.a === selK ? C2.out : C2.inn) : C2[topHand(e.who)]; c.globalAlpha = selK ? .9 : .4; c.lineWidth = (selK ? 1.3 : .6) + Math.sqrt(e.n / GL.lmx) * (selK ? 3.2 : 2.6); c.stroke();
   }
   c.globalAlpha = 1;
   // bubbles on the visible side
@@ -2937,8 +1887,8 @@ function globeDraw() {
   for (const b of GL.bubs) {
     if (d3.geoDistance(b.ll, center) > Math.PI / 2 - .02) continue;
     const [x, y] = P(b.ll), r = b.r * Math.sqrt(GL.k), dim = selK && b.key !== selK && !partners.has(b.key);
-    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.globalAlpha = dim ? .2 : .85; c.fillStyle = C2[b.cls]; c.fill(); c.globalAlpha = 1;
-    c.lineWidth = b.key === selK || b.key === GL.hover ? 2 : 1; c.strokeStyle = b.key === selK || b.key === GL.hover ? C2.ink : C2.surf; c.stroke();
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.globalAlpha = dim ? .2 : .85; c.fillStyle = C2[b.k]; c.fill(); c.globalAlpha = 1;
+    c.lineWidth = b.key === selK || b.key === GL.hover ? 2 : 1; c.strokeStyle = b.key === selK || b.key === GL.hover ? C2.ink : b.k === 'unk' ? C2.kl : C2.surf; c.stroke();
     GL.pts.push({key:b.key, x, y, r, name:b.name, big:b.r, dim});
   }
   // labels, biggest first, no overlaps
@@ -2960,25 +1910,24 @@ function consolidatedInto(n) {
   }
   return null;
 }
-const FIN_PRESETS = [['Everything', {}], ['India', {cc:'IN'}], ['Indian banks', {cc:'IN', ind:'bank'}], ['Public sector only', {own:['state']}], ['Banking', {ind:'bank'}], ['Insurance', {ind:'ins'}], ['Oil & gas', {ind:'oil'}], ['Technology', {ind:'tech'}], ['AI labs', {ind:'ai'}], ['Automotive', {ind:'auto'}]];
+const FIN_PRESETS = [['Everything', {}], ['India', {cc:'IN'}], ['Indian banks', {cc:'IN', ind:'bank'}], ['State companies', {own:['state']}], ['Banking', {ind:'bank'}], ['Insurance', {ind:'ins'}], ['Oil & gas', {ind:'oil'}], ['Technology', {ind:'tech'}], ['AI labs', {ind:'ai'}], ['Automotive', {ind:'auto'}]];
 function applyPreset(p) {
   state.filters = {ind:p.ind || '', region:'', cc:p.cc || '', own:new Set(p.own || ['private', 'state', 'gov'])};
   $$('#ownChips [data-own]').forEach(x => x.setAttribute('aria-pressed', state.filters.own.has(x.dataset.own))); fillSelects(); refresh({fit:true});
 }
 const hasOps = f => f && ['r', 'p', 'n', 'm', 'v', 'e'].some(k => f[k] != null) || (f && f.c);
 function finRows() { return nodes.filter(n => alive(n, YMAX) && hasOps(FIN[n.id]) && (!filterActive() || passes(n, YMAX))); }
-const clsNow = n => CLASS_OF[typeAt(n, YMAX)];
-const ownVar = c => `var(--own-${c === 'state' ? 'state' : c === 'gov' ? 'gov' : 'private'})`;
+const whoNow = n => whoOf(n, YMAX).k;
 function renderFin() {
   const el = $('#tab-fin');
   if (!el.dataset.init) {
     el.dataset.init = 1;
-    const leg = `<div class="legend-l"><span><i style="--c:var(--own-private)"></i>Private sector</span><span><i style="--c:var(--own-state)"></i>Public sector</span><span><i style="--c:var(--own-gov)"></i>Government &amp; sovereign</span>`;
+    const leg = keyHTML();
     el.innerHTML = `<div class="gfilters" id="finPre"><span class="eyebrow" style="margin-right:4px">Quick views</span>${FIN_PRESETS.map((p, i) => `<button class="fchip" data-pre="${i}">${esc(p[0])}</button>`).join('')}</div>
     <p class="sub" id="finIntro" style="margin:-4px 0 12px"></p>
     <dl class="kpis" id="finKpis"></dl>
-    <div class="grid2"><div class="card chart"><h3>Size against profitability</h3><p class="sub">Each dot is a company: revenue across (log scale), profit margin up. Bigger dot = higher market value; hollow = no market value. Click a dot to open it in the atlas.</p>${leg}</div><div id="finSc"></div></div>
-    <div class="card chart"><h3>Revenue by industry and ownership</h3><p class="sub">Combined latest revenue, split by who controls the company. Subsidiaries already counted in a parent are left out.</p>${leg}</div><div id="finInd"></div></div></div>
+    <div class="grid2"><div class="card chart"><h3>Size against profitability</h3><p class="sub">Each dot is a company: revenue across (log scale), profit margin up. A bigger dot means a higher market value. Click a dot to open the company.</p>${leg}<div id="finSc"></div></div>
+    <div class="card chart"><h3>Whose hands each industry is in</h3><p class="sub">Combined latest revenue, split by who controls the company. Subsidiaries already counted in a parent are left out.</p>${leg}<div id="finInd"></div></div></div>
     <div class="lbgrid" id="finLB"></div>
     <div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end"><div><h3>Scorecard</h3><p class="sub" id="finTSub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="lfield" id="finQ" type="search" placeholder="Find a company" aria-label="Filter the scorecard" style="width:min(300px,100%)"><button class="btn ghost sm" data-act="fincsv">CSV</button></div></div>
     <div class="tbl-wrap" style="max-height:640px"><table class="dt" id="finT"></table></div><div id="finMore" style="margin-top:10px"></div></div>`;
@@ -2993,20 +1942,21 @@ function renderFin() {
   }
   const rows = finRows(), base = rows.filter(n => !consolidatedInto(n));
   const S = fn => d3.sum(base, n => { const v = fn(FIN[n.id]); return v == null || isNaN(v) ? 0 : v; });
-  const totR = S(f => f.r), totP = S(profitOf), totM = S(f => f.m), pubR = d3.sum(base.filter(n => clsNow(n) !== 'private'), n => FIN[n.id].r || 0);
+  const totR = S(f => f.r), totP = S(profitOf), totM = S(f => f.m), hR = {}; base.forEach(n => { if (FIN[n.id].r > 0) tally(hR, whoNow(n), FIN[n.id].r); });
+  const pc = k => totR ? Math.round((hR[k] || 0) / totR * 100) : 0;
   const losers = rows.filter(n => profitOf(FIN[n.id]) < 0).length;
   $('#finIntro').textContent = `${fmtN(rows.length)} companies with figures${filterActive() ? ' (atlas filters applied; pick “Everything” to clear)' : ''}. Latest available year in US dollars; the timeline year does not apply here. Figures marked ≈ are approximate.`;
   $('#finKpis').innerHTML = `<div><dt>Combined revenue</dt><dd>${fmtB(totR) || '–'}<small>each group counted once</small></dd></div>
   <div><dt>Combined profit or loss</dt><dd class="${totP < 0 ? 'neg' : ''}">${fmtBs(totP) || '–'}<small>${losers} making a loss</small></dd></div>
   <div><dt>Combined market value</dt><dd>${fmtB(totM) || '–'}<small>${MK.data ? `listed companies; prices as of ${esc(mkWhen())}` : 'listed companies, 20–21 Oct 2026'}</small></dd></div>
-  <div><dt>State-controlled share</dt><dd>${totR ? Math.round(pubR / totR * 100) + '%' : '–'}<small>of revenue, public sector and governments</small></dd></div>`;
+  <div><dt>In state hands</dt><dd>${totR ? pc('state') + '%' : '–'}<small>${totR ? `of revenue; families and founders ${pc('fam')}%` : ''}</small></dd></div>`;
   $$('#finPre [data-pre]').forEach(b => { const p = FIN_PRESETS[+b.dataset.pre][1], f = state.filters, own = p.own || ['private', 'state', 'gov'];
     b.setAttribute('aria-pressed', (p.ind || '') === f.ind && (p.cc || '') === f.cc && !f.region && own.length === f.own.size && own.every(o => f.own.has(o))); });
   drawFinScatter(rows); drawFinInd(base); drawFinLB(rows); drawFinTable();
 }
 function drawFinScatter(rows) {
   const box = $('#finSc'); if (!box) return;
-  const pts = rows.map(n => { const f = FIN[n.id], p = profitOf(f); return f.r > 0 && p != null && !f.rl ? {n, f, r:f.r, p, mg:p / f.r, v:worthOf(f), cls:clsNow(n)} : null; }).filter(Boolean).sort((a, b) => b.r - a.r).slice(0, 1500);
+  const pts = rows.map(n => { const f = FIN[n.id], p = profitOf(f); return f.r > 0 && p != null && !f.rl ? {n, f, r:f.r, p, mg:p / f.r, v:worthOf(f), k:whoNow(n)} : null; }).filter(Boolean).sort((a, b) => b.r - a.r).slice(0, 1500);
   if (pts.length < 2) { box.innerHTML = '<p class="empty">Not enough companies with both revenue and profit in this view.</p>'; return; }
   const W = Math.max(320, Math.round(box.clientWidth) || 600), H = Math.round(Math.min(420, Math.max(300, W * .62))), m = {l:48, r:14, t:12, b:36};
   const x = d3.scaleLog().domain([d3.min(pts, d => d.r) * .8, d3.max(pts, d => d.r) * 1.25]).range([m.l, W - m.r]);
@@ -3024,8 +1974,8 @@ function drawFinScatter(rows) {
   s += `</g><g class="axis">${y.ticks(6).map(t => `<text x="${m.l - 6}" y="${y(t)}" dy=".32em" text-anchor="end">${Math.round(t * 100)}%</text>`).join('')}${xt.map(t => `<text x="${x(t)}" y="${H - m.b + 16}" text-anchor="middle">${xl(t)}</text>`).join('')}
   <text x="${W - m.r}" y="${H - 4}" text-anchor="end">Revenue →</text></g>`;
   s += `<line class="zero" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
-  for (const d of pts) { const c = ownVar(d.cls), r = d.v ? sz(d.v) : 3.2;
-    s += `<circle class="pt" data-node="${d.n.id}" cx="${x(d.r).toFixed(1)}" cy="${y(d.mg).toFixed(1)}" r="${r.toFixed(1)}" style="${d.v ? `fill:${c};fill-opacity:.82;stroke:var(--surface)` : `fill:none;stroke:${c}`};stroke-width:1.5"${d.n === state.selected ? ' class="pt sel"' : ''}></circle>`; }
+  for (const d of pts) { const r = d.v ? sz(d.v) : 3.2;
+    s += `<circle class="pt" data-node="${d.n.id}" cx="${x(d.r).toFixed(1)}" cy="${y(d.mg).toFixed(1)}" r="${r.toFixed(1)}" style="${d.k === 'unk' ? 'fill:var(--bg);stroke:var(--k-line);stroke-width:1.2' : `fill:${handFill(d.k)};fill-opacity:.88;stroke:var(--surface);stroke-width:1.5`}"${d.n === state.selected ? ' class="pt sel"' : ''}></circle>`; }
   // labels: greedy placement, skipping any that would overlap one already placed
   const placed = [], seen = new Set(), fits = (x0, y0, w, h) => !placed.some(b => x0 < b[0] + b[2] && x0 + w > b[0] && y0 < b[1] + b[3] && y0 + h > b[1]);
   for (const d of cands) { if (seen.has(d.n)) continue; seen.add(d.n);
@@ -3036,27 +1986,27 @@ function drawFinScatter(rows) {
   box.innerHTML = s;
   const byN = new Map(pts.map(d => [d.n.id, d]));
   box.querySelector('svg').addEventListener('mousemove', e => { const c = e.target.closest('circle.pt'); if (!c) { hideC(); return; } const d = byN.get(c.dataset.node);
-    showC(e, `<b>${esc(d.n.name)}</b><br>${esc(COUNTRY[d.n.cc].name)} · ${CLASS_LABEL[d.cls]}<br>Revenue ${fmtB(d.r)} · ${d.p < 0 ? 'loss' : 'profit'} ${fmtB(Math.abs(d.p))}<br>Margin ${fmtPct(d.mg)}${d.v ? ` · ${d.f.m != null ? 'value' : 'valued at'} ${fmtB(d.v)}` : ''}`); });
+    showC(e, `<b>${esc(d.n.name)}</b><br>${esc(COUNTRY[d.n.cc].name)} · ${esc(HANDS[d.k])}<br>Revenue ${fmtB(d.r)} · ${d.p < 0 ? 'loss' : 'profit'} ${fmtB(Math.abs(d.p))}<br>Margin ${fmtPct(d.mg)}${d.v ? ` · ${d.f.m != null ? 'value' : 'valued at'} ${fmtB(d.v)}` : ''}`); });
   box.querySelector('svg').addEventListener('mouseleave', hideC);
 }
 function drawFinInd(base) {
   const box = $('#finInd'); if (!box) return;
   const by = new Map();
-  for (const n of base) { const f = FIN[n.id]; if (!(f.r > 0)) continue; const o = by.get(n.ind) || {ind:n.ind, private:0, state:0, gov:0, tot:0}; o[clsNow(n)] += f.r; o.tot += f.r; by.set(n.ind, o); }
+  for (const n of base) { const f = FIN[n.id]; if (!(f.r > 0)) continue; const o = by.get(n.ind) || {ind:n.ind, who:{}, tot:0}; tally(o.who, whoNow(n), f.r); o.tot += f.r; by.set(n.ind, o); }
   const data = [...by.values()].sort((a, b) => b.tot - a.tot);
   if (!data.length) { box.innerHTML = '<p class="empty">No revenue figures in this view.</p>'; return; }
-  const W = Math.max(320, Math.round(box.clientWidth) || 600), rowH = 26, H = data.length * rowH + 8, ml = Math.min(190, Math.round(W * .36)), mr = 62;
+  const W = Math.max(320, Math.round(box.clientWidth) || 600), rowH = 26, H = data.length * rowH + 8, ml = Math.min(190, Math.round(W * .4)), mr = 62, maxCh = Math.floor((ml - 8) / 6.4), short = s => s.length > maxCh ? s.slice(0, maxCh - 1).trimEnd() + '…' : s;
   const x = d3.scaleLinear().domain([0, d3.max(data, d => d.tot)]).range([0, W - ml - mr]);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue by industry, split by ownership">`;
   data.forEach((d, i) => { let x0 = ml; const yy = i * rowH;
-    s += `<text class="ilbl" x="${ml - 8}" y="${yy + rowH / 2}" dy=".35em" text-anchor="end">${esc(IND[d.ind].length > 28 ? IND[d.ind].slice(0, 27) + '…' : IND[d.ind])}</text>`;
-    for (const c of ['private', 'state', 'gov']) { if (!d[c]) continue; const w = Math.max(1, x(d[c]) - 2);
-      s += `<rect class="seg" data-ind="${d.ind}" data-c="${c}" x="${x0.toFixed(1)}" y="${yy + 6}" width="${w.toFixed(1)}" height="${rowH - 12}" rx="2" style="fill:${ownVar(c)}"></rect>`; x0 += x(d[c]); }
+    s += `<text class="ilbl" x="${ml - 8}" y="${yy + rowH / 2}" dy=".35em" text-anchor="end">${esc(short(IND[d.ind]))}</text>`;
+    for (const c of HK) { if (!d.who[c]) continue; const w = Math.max(1, x(d.who[c]) - 2);
+      s += `<rect class="seg" data-ind="${d.ind}" data-c="${c}" x="${x0.toFixed(1)}" y="${yy + 6}" width="${w.toFixed(1)}" height="${rowH - 12}" style="${handStyle(c)}"></rect>`; x0 += x(d.who[c]); }
     s += `<text class="ival" x="${(x0 + 6).toFixed(1)}" y="${yy + rowH / 2}" dy=".35em">${fmtB(d.tot)}</text>`; });
   box.innerHTML = s + '</svg>';
   const byI = new Map(data.map(d => [d.ind, d]));
   box.querySelector('svg').addEventListener('mousemove', e => { const r = e.target.closest('rect.seg'); if (!r) { hideC(); return; } const d = byI.get(r.dataset.ind), c = r.dataset.c;
-    showC(e, `<b>${esc(IND[d.ind])}</b><br>${CLASS_LABEL[c]}: ${fmtB(d[c])} (${Math.round(d[c] / d.tot * 100)}%)<br>Industry total ${fmtB(d.tot)}`); });
+    showC(e, `<b>${esc(IND[d.ind])}</b><br>${esc(HANDS[c])}: ${fmtB(d.who[c])} (${Math.round(d.who[c] / d.tot * 100)}%)<br>Industry total ${fmtB(d.tot)}`); });
   box.querySelector('svg').addEventListener('mouseleave', hideC);
 }
 function drawFinLB(rows) {
@@ -3076,24 +2026,24 @@ function drawFinLB(rows) {
 function dlFin() {
   const q = ($('#finQ').value || '').trim().toLowerCase(), F = n => FIN[n.id];
   const rows = finRows().filter(n => !q || (n.name + ' ' + COUNTRY[n.cc].name + ' ' + IND[n.ind]).toLowerCase().includes(q)).sort((a, b) => (F(b).r || 0) - (F(a).r || 0));
-  saveFile('financial-scorecard.csv', toCSV([['Company', 'Country', 'Industry', 'Ownership', 'Revenue US$bn', 'Pre-tax profit US$bn', 'Net profit US$bn', 'Market value US$bn', 'Private valuation US$bn', 'Employees', 'Customers', 'Period', 'Reported inside'],
-    ...rows.map(n => { const f = F(n), par = consolidatedInto(n); return [n.name, COUNTRY[n.cc].name, IND[n.ind], CLASS_LABEL[clsNow(n)], f.r == null ? '' : f.r, f.p == null ? '' : f.p, f.n == null ? '' : f.n, f.m == null ? '' : f.m, f.v == null ? '' : f.v, f.e == null ? '' : f.e, f.c ? f.c[0] : '', f.per || 'last 12 months', f.w && par ? par.name : '']; })]), 'text/csv');
+  saveFile('financial-scorecard.csv', toCSV([['Company', 'Country', 'Industry', 'Whose hands', 'Controlled by', 'Revenue US$bn', 'Pre-tax profit US$bn', 'Net profit US$bn', 'Market value US$bn', 'Private valuation US$bn', 'Employees', 'Customers', 'Period', 'Reported inside'],
+    ...rows.map(n => { const f = F(n), par = consolidatedInto(n); return [n.name, COUNTRY[n.cc].name, IND[n.ind], HANDS[whoNow(n)], (whoOf(n, YMAX).u || {}).name || '', f.r == null ? '' : f.r, f.p == null ? '' : f.p, f.n == null ? '' : f.n, f.m == null ? '' : f.m, f.v == null ? '' : f.v, f.e == null ? '' : f.e, f.c ? f.c[0] : '', f.per || 'last 12 months', f.w && par ? par.name : '']; })]), 'text/csv');
 }
 function drawFinTable() {
   const q = ($('#finQ').value || '').trim().toLowerCase(), F = n => FIN[n.id];
   let rows = finRows().filter(n => !q || (n.name + ' ' + COUNTRY[n.cc].name + ' ' + IND[n.ind]).toLowerCase().includes(q));
   const mg = n => { const f = F(n), p = profitOf(f); return f.r > 0 && p != null && !f.rl ? p / f.r : null; };
   const ps = n => { const f = F(n), w = f.m != null ? f.m : f.v; return f.r > 0 && w != null ? w / f.r : null; };
-  const key = {name:n => n.name.toLowerCase(), cc:n => COUNTRY[n.cc].name, own:n => CLASS_LABEL[clsNow(n)], r:n => F(n).r, p:n => profitOf(F(n)), mg, m:n => F(n).m != null ? F(n).m : F(n).v, ps, e:n => F(n).e, c:n => F(n).c ? F(n).c[0] : null}[state.finSort.k];
+  const key = {name:n => n.name.toLowerCase(), cc:n => COUNTRY[n.cc].name, own:n => HK.indexOf(whoNow(n)), r:n => F(n).r, p:n => profitOf(F(n)), mg, m:n => F(n).m != null ? F(n).m : F(n).v, ps, e:n => F(n).e, c:n => F(n).c ? F(n).c[0] : null}[state.finSort.k];
   const dir = state.finSort.dir;
   rows.sort((a, b) => { const A = key(a), B = key(b); if (A == null && B == null) return 0; if (A == null) return 1; if (B == null) return -1; return (A > B ? 1 : A < B ? -1 : 0) * dir; });
   const s = state.finSort, th = (k, l, cls) => `<th${cls ? ' class="' + cls + '"' : ''}><button data-fsort="${k}">${l}${s.k === k ? (s.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`;
   const ap = (n, k) => F(n).src && F(n).src[k] === 'est' ? '≈' : '';
   const limit = state.finAll ? rows.length : 150;
   $('#finTSub').textContent = `${fmtN(rows.length)} companies. US dollars, latest year. Click a column to sort, a row to open the company in the atlas.`;
-  $('#finT').innerHTML = `<thead><tr>${th('name', 'Company')}${th('cc', 'Country')}${th('own', 'Ownership')}${th('r', 'Revenue', 'n')}${th('p', 'Profit / loss', 'n')}${th('mg', 'Margin', 'n')}${th('m', 'Value', 'n')}${th('ps', 'Value ÷ revenue', 'n')}${th('e', 'Employees', 'n')}${th('c', 'Customers', 'n')}</tr></thead><tbody>${rows.slice(0, limit).map(n => {
+  $('#finT').innerHTML = `<thead><tr>${th('name', 'Company')}${th('cc', 'Country')}${th('own', 'Whose hands')}${th('r', 'Revenue', 'n')}${th('p', 'Profit / loss', 'n')}${th('mg', 'Margin', 'n')}${th('m', 'Value', 'n')}${th('ps', 'Value ÷ revenue', 'n')}${th('e', 'Employees', 'n')}${th('c', 'Customers', 'n')}</tr></thead><tbody>${rows.slice(0, limit).map(n => {
     const f = F(n), p = profitOf(f), m = mg(n), v = f.m != null ? f.m : f.v, par = consolidatedInto(n);
-    return `<tr class="click" data-node="${n.id}"><td><span class="odot" style="--c:${ownVar(clsNow(n))}"></span><b>${esc(n.name)}</b>${f.w && par ? `<div class="muted">inside ${esc(par.name)}</div>` : ''}</td><td>${esc(COUNTRY[n.cc].name)}</td><td>${CLASS_LABEL[clsNow(n)]}</td>
+    return `<tr class="click" data-node="${n.id}"><td><span class="odot" style="--c:${handVar(n, YMAX)}"></span><b>${esc(n.name)}</b>${f.w && par ? `<div class="muted">inside ${esc(par.name)}</div>` : ''}</td><td>${esc(COUNTRY[n.cc].name)}</td><td>${esc((whoOf(n, YMAX).u && nmShort(whoOf(n, YMAX).u)) || HANDS[whoNow(n)])}</td>
     <td class="n">${f.r != null ? ap(n, 'r') + fmtB(f.r) : ''}</td><td class="n${p < 0 ? ' neg' : ''}">${p != null ? (p < 0 ? '▼ ' : '') + ap(n, f.p != null ? 'p' : 'n') + fmtB(Math.abs(p)) : ''}</td><td class="n${m < 0 ? ' neg' : ''}">${m != null ? fmtPct(m) : ''}</td>
     <td class="n">${v != null ? ap(n, f.m != null ? 'm' : 'v') + fmtB(v) + (f.m == null ? '<span class="muted"> pvt</span>' : '') : ''}</td><td class="n">${ps(n) != null ? ps(n).toFixed(1) + '×' : ''}</td><td class="n">${f.e != null ? fmtN(f.e) : ''}</td><td class="n">${f.c ? fmtCount(f.c[0]) : ''}</td></tr>`; }).join('')}</tbody>`;
   $('#finMore').innerHTML = rows.length > limit ? `<button class="btn ghost" data-act="finmore">Show all ${fmtN(rows.length)}</button>` : '';
@@ -3105,7 +2055,7 @@ function drawFinTable() {
 // live/companies.json. Atlas companies linked to a listing take their market value from the list.
 const APP = window.AtlasApp && typeof window.AtlasApp.liveInfo === 'function' ? window.AtlasApp : null;
 const SITE_URL = 'https://ninjapotato069.github.io/ownership-atlas/';
-const MK = {data:null, info:null, bootBuilt:'', q:'', cc:'', sec:'', atlas:'', min:0, sort:{k:'m', dir:-1}, all:false, open:null, busy:false};
+const MK = {data:null, info:null, bootBuilt:'', q:'', cc:'', sec:'', atlas:'', who:'', min:0, sort:{k:'m', dir:-1}, all:false, open:null, busy:false};
 // "Owners mapped": mapped by hand (widely held companies included), or an owner was found for an added company.
 const mkMapped = r => !!(r.node && (!r.node.auto || r.node.inn.some(l => HOLD.has(l.k) && l.flag !== 'X')));
 function parseMarkets(j) {
@@ -3123,7 +2073,7 @@ function parseMarkets(j) {
     const a = get('a'), rev = num(get('rev')), ni = num(get('ni'));
     rows.push({s:sym, n:name, cc:typeof get('cc') === 'string' ? get('cc') : '', sec:lab(j.sectors, get('sec')), ind:lab(j.industries, get('ind')),
       m:m / 1000, px:num(get('px')), d1:num(get('d1')), w1:num(get('w1')), m1:num(get('m1')), ytd:num(get('ytd')), y1:num(get('y1')),
-      rev:rev == null ? null : rev / 1000, ni:ni == null ? null : ni / 1000, emp:num(get('emp')), node:typeof a === 'string' && a ? byId.get(a) || null : null});
+      rev:rev == null ? null : rev / 1000, ni:ni == null ? null : ni / 1000, emp:num(get('emp')), ff:num(get('ff')), nsh:num(get('nsh')), node:typeof a === 'string' && a ? byId.get(a) || null : null});
   }
   if (rows.length < 100) return null;
   rows.sort((a, b) => b.m - a.m); rows.forEach((r, i) => { r.rank = i + 1; r.k = fold(r.n + ' ' + r.s); });
@@ -3166,94 +2116,26 @@ function applyMarketValues() {
     f.src = src; f.mk = r; FIN[n.id] = f;
   }
   SRC_TEXT.live = `${MK.data && MK.data.source || 'TradingView screener'}, prices as of ${mkWhen()} (refreshed several times a day)`;
-  ENG.reset();
+  ENG.reset(); forgetAnswers(); TOPS = null; CTY = null;
 }
 function mkOwner(n) {
   const S = ENG.solve(YMAX), d = S.dec.get(n); if (!d) return '';
   if (ENG.CONTROL[d.how]) { const u = S.ult.get(n); return u && u !== n ? u.name : ''; }
   return d.how === 'joint' ? 'Joint control' : d.how === 'wide' ? 'Widely held' : '';
 }
-function mkRows() {
+function mkRows(anyHands) {
   const q = fold(MK.q.trim()), qw = q.split(/\s+/).filter(Boolean);
-  return MK.data.rows.filter(r => r.m >= MK.min && (!MK.cc || r.cc === MK.cc) && (!MK.sec || r.sec === MK.sec) && (!MK.atlas || (MK.atlas === 'in') === mkMapped(r)) && (!qw.length || qw.every(w => r.k.includes(w))));
-}
-function renderMarkets() {
-  const el = $('#tab-markets');
-  if (!MK.data) { el.innerHTML = '<p class="empty">The list of listed companies is not included in this copy of the atlas.</p>'; return; }
-  if (!el.dataset.init) {
-    el.dataset.init = 1;
-    const leg = `<div class="legend-l"><span><i style="--c:var(--accent)"></i>Owners mapped</span><span><i style="--c:var(--mk-out)"></i>Owners not mapped yet</span></div>`;
-    el.innerHTML = `<div class="mkhead"><p class="sub" id="mkIntro"></p><span class="mkpill" id="mkPill"></span></div>
-    <div class="card mklive" id="mkLive" hidden></div>
-    <dl class="kpis" id="mkKpis"></dl>
-    <div class="grid2"><div class="card chart"><h3>By country</h3><p class="sub">Combined market value of the companies based in each country (top 15). Click a bar to list them.</p>${leg}<div id="mkCC"></div></div>
-    <div class="card chart"><h3>By sector</h3><p class="sub">Combined market value by the screener's sectors. Click a bar to list them.</p>${leg}<div id="mkSec"></div></div></div>
-    <div class="lbgrid mkmovers" id="mkMovers"></div>
-    <div class="card" style="margin-top:16px" id="mkTable"><div class="mktools"><div><h3>All companies</h3><p class="sub" id="mkTSub"></p></div>
-    <div class="mkfilters"><input class="lfield" id="mkQ" type="search" placeholder="Company or symbol" aria-label="Find a company or symbol"><select class="lfield" id="mkCC2" aria-label="Country"></select><select class="lfield" id="mkSec2" aria-label="Sector"></select><select class="lfield" id="mkMin" aria-label="Minimum market value"><option value="0">Any value</option><option value="10">$10B or more</option><option value="50">$50B or more</option><option value="100">$100B or more</option></select><select class="lfield" id="mkIn" aria-label="Whether its owners are mapped"><option value="">Owners mapped or not</option><option value="in">Owners mapped</option><option value="out">Owners not mapped yet</option></select><button class="btn ghost sm" data-act="mkcsv">CSV</button></div></div>
-    <div class="tbl-wrap" style="max-height:680px"><table class="dt mkt" id="mkT"></table></div><div id="mkMore" style="margin-top:10px"></div></div>`;
-    $('#mkQ').addEventListener('input', e => { MK.q = e.target.value; MK.all = false; drawMkTable(); });
-    $('#mkCC2').addEventListener('change', e => { MK.cc = e.target.value; MK.all = false; drawMkTable(); drawMkBars(); });
-    $('#mkSec2').addEventListener('change', e => { MK.sec = e.target.value; MK.all = false; drawMkTable(); drawMkBars(); });
-    $('#mkIn').addEventListener('change', e => { MK.atlas = e.target.value; MK.all = false; drawMkTable(); });
-    $('#mkMin').addEventListener('change', e => { MK.min = +e.target.value || 0; MK.all = false; drawMkTable(); });
-    el.addEventListener('click', e => {
-      const s = e.target.closest('[data-msort]'); if (s) { const k = s.dataset.msort; MK.sort = {k, dir:MK.sort.k === k ? -MK.sort.dir : (k === 'n' || k === 'cc' || k === 'sec' ? 1 : -1)}; drawMkTable(); return; }
-      if (e.target.closest('[data-act="mkmore"]')) { MK.all = true; drawMkTable(); return; }
-      if (e.target.closest('[data-act="mkcsv"]')) { dlMarkets(); return; }
-      if (e.target.closest('[data-act="mksync"]')) { mkSyncNow(); return; }
-      const b = e.target.closest('[data-mcc],[data-msec]');
-      if (b) { if (b.dataset.mcc != null) MK.cc = MK.cc === b.dataset.mcc ? '' : b.dataset.mcc; else MK.sec = MK.sec === b.dataset.msec ? '' : b.dataset.msec; MK.all = false; drawMkBars(); drawMkTable(); $('#mkTable').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); return; }
-      const t = e.target.closest('[data-msym]'); if (t) { mkOpen(t.dataset.msym); return; }
-    });
-  }
-  const rows = MK.data.rows, tot = d3.sum(rows, r => r.m), linked = rows.filter(mkMapped), lv = d3.sum(linked, r => r.m);
-  const ccs = new Set(rows.map(r => r.cc)), withD = rows.filter(r => r.d1 != null), day = withD.length ? d3.sum(withD, r => r.m * r.d1) / d3.sum(withD, r => r.m) : null;
-  const thr = MK.data.threshold >= 1 ? '$' + (+MK.data.threshold.toFixed(1)) + ' billion' : '$' + Math.round(MK.data.threshold * 1000) + ' million';
-  $('#mkIntro').innerHTML = `Every listed company worth <b>${thr} or more</b>, ${fmtN(rows.length)} in all, valued at prices as of ${esc(mkWhen())}. ${D.fromApp || APP ? 'The app downloads the newest list when it opens.' : /(^|\.)github\.io$/.test(location.hostname) ? 'The list is refreshed several times a day.' : `The <a href="${SITE_URL}" target="_blank" rel="noopener">published atlas</a> is refreshed several times a day.`} Each one is in the atlas: click a row for its profile. For ${fmtN(linked.length)} of them the atlas also records owners.`;
-  mkStatus();
-  $('#mkKpis').innerHTML = `<div><dt>Companies</dt><dd>${fmtN(rows.length)}<small>based in ${ccs.size} countries</small></dd></div>
-  <div><dt>Combined value</dt><dd>${fmtV(tot)}<small>${esc(rows[0].n)} is the largest at ${fmtV(rows[0].m)}</small></dd></div>
-  <div><dt>Owners mapped</dt><dd>${fmtN(linked.length)}<small>${Math.round(lv / tot * 100)}% of the combined value</small></dd></div>
-  <div><dt>On the day</dt><dd class="${chgCls(day)}">${day == null ? '–' : fmtChg(day)}<small>value-weighted; ${fmtN(withD.filter(r => r.d1 > 0).length)} up, ${fmtN(withD.filter(r => r.d1 < 0).length)} down</small></dd></div>`;
-  fillMkSelects(); drawMkBars(); drawMkMovers(); drawMkTable();
+  return MK.data.rows.filter(r => r.m >= MK.min && (!MK.cc || r.cc === MK.cc) && (!MK.sec || r.sec === MK.sec) && (anyHands || !MK.who || (r.node ? whoOf(r.node).k : 'unk') === MK.who) && (!qw.length || qw.every(w => r.k.includes(w))));
 }
 function fillMkSelects() {
   const rows = MK.data.rows, byC = d3.rollups(rows, v => d3.sum(v, r => r.m), r => r.cc).sort((a, b) => b[1] - a[1]);
   $('#mkCC2').innerHTML = `<option value="">All countries</option>` + byC.map(([c, v]) => `<option value="${esc(c)}">${esc(mkCountry(c))} (${rows.filter(r => r.cc === c).length})</option>`).join('');
   const secs = [...new Set(rows.map(r => r.sec).filter(Boolean))].sort();
   $('#mkSec2').innerHTML = `<option value="">All sectors</option>` + secs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-  $('#mkCC2').value = MK.cc; $('#mkSec2').value = MK.sec; $('#mkIn').value = MK.atlas; $('#mkMin').value = String(MK.min); if ($('#mkQ').value !== MK.q) $('#mkQ').value = MK.q;
-}
-function mkBars(box, data, key, label) {
-  if (!box) return;
-  const W = Math.max(300, Math.round(box.clientWidth) || 560), rowH = 24, H = data.length * rowH + 4, ml = W < 480 ? Math.round(W * .42) : Math.min(170, Math.round(W * .36)), mr = 64;
-  const fit = Math.max(8, Math.floor((ml - 12) / 7.4));
-  const x = d3.scaleLinear().domain([0, d3.max(data, d => d.tot) || 1]).range([0, W - ml - mr]);
-  const sel = key === 'cc' ? MK.cc : MK.sec;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">`;
-  data.forEach((d, i) => { const yy = i * rowH, dim = sel && sel !== d.k ? ' dim' : '', nm = d.label.length > fit ? d.label.slice(0, fit - 1).trim() + '…' : d.label;
-    s += `<g class="mkb${dim}" data-m${key}="${esc(d.k)}" tabindex="0" role="button" aria-label="${esc(d.label)}: ${fmtV(d.tot)}"><rect class="hit" x="0" y="${yy}" width="${W}" height="${rowH}"></rect>`;
-    s += `<text class="ilbl" x="${ml - 8}" y="${yy + rowH / 2}" dy=".35em" text-anchor="end">${esc(nm)}</text>`;
-    const wi = x(d.inA), wo = x(d.tot - d.inA);
-    if (wi > 0) s += `<rect x="${ml}" y="${yy + 5}" width="${Math.max(1, wi - (wo > 0 ? 1 : 0)).toFixed(1)}" height="${rowH - 10}" rx="2" style="fill:var(--accent)"></rect>`;
-    if (wo > 0) s += `<rect x="${(ml + wi + (wi > 0 ? 1 : 0)).toFixed(1)}" y="${yy + 5}" width="${Math.max(1, wo - (wi > 0 ? 1 : 0)).toFixed(1)}" height="${rowH - 10}" rx="2" style="fill:var(--mk-out)"></rect>`;
-    s += `<text class="ival" x="${(ml + x(d.tot) + 6).toFixed(1)}" y="${yy + rowH / 2}" dy=".35em">${fmtV(d.tot)}</text></g>`; });
-  box.innerHTML = s + '</svg>';
-  const by = new Map(data.map(d => [d.k, d])), svg = box.querySelector('svg');
-  svg.addEventListener('mousemove', e => { const g = e.target.closest('g.mkb'); if (!g) { hideC(); return; } const d = by.get(g.dataset['m' + key]);
-    showC(e, `<b>${esc(d.label)}</b><br>${fmtN(d.n)} companies · ${fmtV(d.tot)}<br>Owners mapped: ${fmtN(d.nA)} (${fmtV(d.inA)})`); });
-  svg.addEventListener('mouseleave', hideC);
-  svg.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g.mkb')) { e.preventDefault(); e.target.closest('g.mkb').dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
-}
-function drawMkBars() {
-  const rows = MK.data.rows, agg = (k, lab) => d3.rollups(rows, v => ({tot:d3.sum(v, r => r.m), inA:d3.sum(v.filter(mkMapped), r => r.m), n:v.length, nA:v.filter(mkMapped).length}), r => r[k])
-    .filter(([key]) => key).map(([key, o]) => Object.assign(o, {k:key, label:lab(key)})).sort((a, b) => b.tot - a.tot);
-  mkBars($('#mkCC'), agg('cc', mkCountry).slice(0, 15), 'cc', 'Market value by country');
-  mkBars($('#mkSec'), agg('sec', s => s), 'sec', 'Market value by sector');
+  $('#mkCC2').value = MK.cc; $('#mkSec2').value = MK.sec; $('#mkMin').value = String(MK.min); if ($('#mkQ').value !== MK.q) $('#mkQ').value = MK.q;
 }
 // ---------- news: the day's biggest moves in value with headlines, deal news, market news (7 days) ----------
-const NW = {day:'all', kind:'all', q:''};
+const NW = {day:'', kind:'all', q:'', more:new Set()};
 const nwDays = () => (D.news && Array.isArray(D.news.days) ? D.news.days : []).filter(d => d && d.d);
 const nwDate = (d, long) => { const t = new Date(d + 'T12:00:00Z'); return isNaN(t) ? d : t.toLocaleDateString('en-GB', long ? {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'} : {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}); };
 function nwWhen(at) {
@@ -3265,109 +2147,15 @@ function nwWhen(at) {
 }
 const nwLink = it => `<a href="${esc(it.u)}" target="_blank" rel="noopener noreferrer">${esc(it.t)}</a><small>${esc(it.src || '')}${it.src && it.at ? ' · ' : ''}${esc(nwWhen(it.at))}</small>`;
 const nwMatch = (txt, q) => !q || String(txt || '').toLowerCase().includes(q);
-function renderNews() {
-  const el = $('#tab-news'), days = nwDays();
-  if (!days.length) {
-    el.innerHTML = `<p class="empty">News appears here after the next refresh: the biggest moves in market value with headlines about each company, and deal news that names a company in the atlas.</p>`;
-    return;
-  }
-  if (!el.dataset.init) {
-    el.dataset.init = 1;
-    el.innerHTML = `<div class="mkhead"><p class="sub" id="nwIntro"></p><span class="mkpill on" id="nwPill"></span></div>
-    <div class="nwtools"><div class="segl" id="nwDaySeg" aria-label="Day"></div>
-    <div class="segl" id="nwKindSeg" aria-label="Show">${[['all', 'All'], ['move', 'Moves'], ['deal', 'Deals'], ['market', 'Markets']].map(([k, l]) => `<button data-k="${k}" aria-pressed="${NW.kind === k}">${l}</button>`).join('')}</div>
-    <input class="lfield" id="nwQ" type="search" placeholder="Company or word" aria-label="Find in the news"></div>
-    <div id="nwBody"></div>`;
-    $('#nwQ').addEventListener('input', e => { NW.q = e.target.value.trim().toLowerCase(); drawNews(); });
-    el.addEventListener('click', e => {
-      const d = e.target.closest('#nwDaySeg [data-d]'); if (d) { NW.day = d.dataset.d; drawNews(); return; }
-      const k = e.target.closest('#nwKindSeg [data-k]'); if (k) { NW.kind = k.dataset.k; $$('#nwKindSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === NW.kind)); drawNews(); return; }
-      const n = e.target.closest('[data-node]'); if (n) { const node = byId.get(n.dataset.node); if (node) select(node, {center:true, scroll:true}); return; }
-      const m = e.target.closest('[data-msym]'); if (m && MK.data) { openTab('markets'); mkOpen(m.dataset.msym); }
-    });
-  }
-  const latest = days[0];
-  $('#nwIntro').innerHTML = `Collected several times a day, after the Asian, European and US closes (at weekends, headlines only): the biggest moves in market value among the markets that have traded that day, with headlines about each company, deal news that names a company in the atlas, and market headlines. The last 7 days are kept. Headlines link to the original articles.`;
-  const up = Date.parse(D.news.updated || '');
-  $('#nwPill').innerHTML = `<i></i>Updated ${isNaN(up) ? esc(nwDate(latest.d)) : esc(new Date(up).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))}`;
-  if (NW.day !== 'all' && !days.some(d => d.d === NW.day)) NW.day = 'all';
-  $('#nwDaySeg').innerHTML = `<button data-d="all" aria-pressed="${NW.day === 'all'}">All ${days.length} day${days.length === 1 ? '' : 's'}</button>` +
-    days.map(d => `<button data-d="${esc(d.d)}" aria-pressed="${NW.day === d.d}">${esc(nwDate(d.d))}</button>`).join('');
-  drawNews();
-}
-function drawNews() {
-  const days = nwDays(), q = NW.q, show = k => NW.kind === 'all' || NW.kind === k;
-  $$('#nwDaySeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === NW.day));
-  const pick = NW.day === 'all' ? days : days.filter(d => d.d === NW.day);
-  const ents = it => (it.e || []).filter(id => byId.has(id));
-  const entTxt = it => ents(it).map(id => byId.get(id).name).join(' ');
-  let any = false;
-  const html = pick.map(day => {
-    const items = Array.isArray(day.items) ? day.items : [], moves = Array.isArray(day.moves) ? day.moves : [];
-    const hl = s => items.filter(i => i.k === 'move' && i.s === s);
-    const mv = moves.filter(r => nwMatch(r.n, q) || hl(r.s).some(i => nwMatch(i.t, q)));
-    const moveList = (list, title) => {
-      if (!list.length) return '';
-      return `<div class="card"><h3>${title}</h3><ul class="nwmv">${list.map(r => {
-        const dvB = (r.dv || 0) / 1000, h = hl(r.s).slice(0, 2);
-        const name = r.a && byId.has(r.a) ? `<button class="lnk" data-node="${esc(r.a)}">${esc(r.n)}</button>` : MK.data ? `<button class="lnk" data-msym="${esc(r.s)}">${esc(r.n)}</button>` : `<b>${esc(r.n)}</b>`;
-        return `<li><div class="top">${name}<span class="v ${chgCls(dvB)}">${dvB < 0 ? '−' : '+'}${fmtB(Math.abs(dvB))} · ${fmtChg(r.d1)}</span></div>
-        <div class="meta">${esc(mkCountry(r.cc))} · worth ${fmtV((r.m || 0) / 1000)}${r.m1 != null ? ` · ${fmtChg(r.m1)} over a month` : ''}</div>
-        ${h.length ? `<ul class="nwhl">${h.map(i => `<li>${nwLink(i)}</li>`).join('')}</ul>` : ''}</li>`;
-      }).join('')}</ul></div>`;
-    };
-    const gains = mv.filter(r => r.dv > 0), falls = mv.filter(r => r.dv < 0);
-    const deals = items.filter(i => i.k === 'deal' && (nwMatch(i.t, q) || nwMatch(entTxt(i), q)));
-    const market = items.filter(i => i.k === 'market' && (nwMatch(i.t, q) || nwMatch(entTxt(i), q)));
-    const list = (arr, title, sub) => arr.length ? `<div class="card wide"><h3>${title}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}<ul class="nwlist">${arr.map(i => `<li>${nwLink(i)}${ents(i).length ? `<div class="nwents">${ents(i).map(id => `<button data-node="${esc(id)}">${esc(byId.get(id).name)}</button>`).join('')}</div>` : ''}</li>`).join('')}</ul></div>` : '';
-    const parts = [show('move') ? moveList(gains, 'Biggest gains in value') + moveList(falls, 'Biggest falls in value') : '',
-      show('deal') ? list(deals, 'Deals and ownership', 'Acquisitions, mergers, stakes and buyouts in the news that name a company in the atlas.') : '',
-      show('market') ? list(market, 'Markets') : ''].join('');
-    if (!parts) return '';
-    any = true;
-    return `<h2 class="nwday">${esc(nwDate(day.d, true))}<small>${day === days[0] ? 'latest market day' : 'market day'}</small></h2><div class="nwcards">${parts}</div>`;
-  }).join('');
-  $('#nwBody').innerHTML = any ? html : `<p class="empty">Nothing matches${q ? ` “${esc(NW.q)}”` : ''} in these days.</p>`;
-}
-
-function drawMkMovers() {
-  const rows = MK.data.rows, top = (k, dir) => rows.filter(r => r[k] != null).sort((a, b) => (b[k] - a[k]) * dir).slice(0, 8);
-  const lists = [['Biggest gains on the day', 'd1', 1], ['Biggest falls on the day', 'd1', -1], ['Best this year', 'ytd', 1], ['Worst this year', 'ytd', -1]];
-  $('#mkMovers').innerHTML = lists.map(([h, k, dir]) => `<div class="card lb"><h3>${h}</h3><ol>${top(k, dir).map(r => `<li><button class="lnk" data-msym="${esc(r.s)}">${esc(r.n)}</button><span class="v ${chgCls(r[k])}">${fmtChg(r[k])}</span><small>${esc(mkCountry(r.cc))} · ${fmtV(r.m)}</small></li>`).join('')}</ol></div>`).join('');
-}
-function drawMkTable() {
-  const rows = mkRows(), s = MK.sort, key = {n:r => r.n.toLowerCase(), cc:r => mkCountry(r.cc), sec:r => r.sec || '~', m:r => r.m, d1:r => r.d1, m1:r => r.m1, ytd:r => r.ytd, rev:r => r.rev}[s.k] || (r => r.m);
-  rows.sort((a, b) => { const A = key(a), B = key(b); if (A == null && B == null) return 0; if (A == null) return 1; if (B == null) return -1; return (A > B ? 1 : A < B ? -1 : 0) * s.dir; });
-  const limit = MK.all ? rows.length : 100, th = (k, l, cls) => `<th${cls ? ' class="' + cls + '"' : ''}><button data-msort="${k}">${l}${s.k === k ? (s.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`;
-  const tot = d3.sum(rows, r => r.m), filt = MK.q || MK.cc || MK.sec || MK.atlas || MK.min;
-  $('#mkTSub').textContent = `${fmtN(rows.length)} ${rows.length === 1 ? 'company' : 'companies'}${filt ? ' match' : ''}, worth ${fmtV(tot)}. A dot means the atlas records its owners. Click a row to open the company.`;
-  const cols = 10;
-  $('#mkT').innerHTML = `<thead><tr><th class="n">#</th>${th('n', 'Company')}${th('cc', 'Country')}${th('sec', 'Sector')}${th('m', 'Value', 'n')}${th('d1', 'Day', 'n')}${th('m1', '1 month', 'n')}${th('ytd', 'This year', 'n')}${th('rev', 'Revenue', 'n')}<th>Controlled by</th></tr></thead><tbody>${rows.slice(0, limit).map(r => {
-    const open = MK.open === r.s;
-    return `<tr class="click${open ? ' on' : ''}" data-msym="${esc(r.s)}"${r.node ? '' : ` aria-expanded="${open}"`}><td class="n muted">${r.rank}</td><td>${mkMapped(r) ? '<span class="odot" style="--c:var(--accent)" title="Owners mapped"></span>' : ''}<b>${esc(r.node ? r.node.name : r.n)}</b><span class="sym">${esc(r.s)}</span></td><td>${esc(mkCountry(r.cc))}</td><td class="muted">${esc(r.sec)}</td>
-    <td class="n">${fmtV(r.m)}</td><td class="n ${chgCls(r.d1)}">${fmtChg(r.d1)}</td><td class="n ${chgCls(r.m1)}">${fmtChg(r.m1)}</td><td class="n ${chgCls(r.ytd)}">${fmtChg(r.ytd)}</td><td class="n">${r.rev != null ? fmtB(r.rev) : ''}</td><td class="muted">${r.node ? esc(mkOwner(r.node)) : ''}</td></tr>`
-    + (open && !r.node ? `<tr class="mkdet"><td colspan="${cols}">${mkDetail(r)}</td></tr>` : ''); }).join('')}</tbody>`;
-  $('#mkMore').innerHTML = rows.length > limit ? `<button class="btn ghost" data-act="mkmore">Show all ${fmtN(rows.length)}</button>` : '';
-}
-function mkDetail(r) {
-  const c = (l, v) => v ? `<div><dt>${l}</dt><dd>${v}</dd></div>` : '';
-  const pc = x => x == null ? '' : `<span class="${chgCls(x)}">${fmtChg(x)}</span>`;
-  return `<dl>${c('Listing', esc(r.s))}${c('Industry', esc(r.ind))}${c('Share price', r.px != null ? '$' + (r.px >= 100 ? Math.round(r.px).toLocaleString('en-US') : +r.px.toFixed(2)) : '')}${c('1 week', pc(r.w1))}${c('1 year', pc(r.y1))}${c('Revenue, last 12 months', r.rev != null ? fmtB(r.rev) : '')}${c(r.ni < 0 ? 'Net loss' : 'Net profit', r.ni != null ? `<span class="${chgCls(r.ni)}">${fmtBs(r.ni)}</span>` : '')}${c('Employees', r.emp ? fmtN(r.emp) : '')}</dl><p class="muted" style="margin:8px 0 0">Not in the ownership map yet, so its owners are not shown.</p>`;
-}
 function mkOpen(sym) {
   const r = MK.data.rows.find(x => x.s === sym); if (!r) return;
-  if (r.node) { select(r.node, {center:true, scroll:true}); return; }
-  MK.open = MK.open === sym ? null : sym;
-  if (!mkRows().includes(r)) { MK.q = r.n; MK.cc = ''; MK.sec = ''; MK.atlas = ''; MK.min = 0; fillMkSelects(); drawMkBars(); }
-  if (!MK.all && mkRows().sort((a, b) => b.m - a.m).indexOf(r) >= 100) MK.all = true;
-  drawMkTable();
-  const tr = $(`#mkT tr[data-msym="${CSS.escape(sym)}"]`); if (tr) tr.scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'center'});
+  if (r.node) { openCo(r.node); return; }
+  Object.assign(MK, {q:r.n, cc:'', sec:'', who:'', min:0, all:false}); if (state.tab === 'markets') renderMarkets(); else openTab('markets');
 }
-function mkFocus(r) { MK.q = r.n; MK.cc = ''; MK.sec = ''; MK.atlas = ''; MK.min = 0; MK.open = r.s; MK.all = false; openTab('markets', true); fillMkSelects(); drawMkBars(); drawMkTable(); }
 function dlMarkets() {
   const rows = mkRows().sort((a, b) => b.m - a.m), v = x => x == null ? '' : x;
-  saveFile('listed-companies.csv', toCSV([['Rank', 'Company', 'Symbol', 'Country', 'Sector', 'Industry', 'Market value US$bn', 'Price US$', 'Day %', '1 month %', 'This year %', '1 year %', 'Revenue US$bn', 'Net income US$bn', 'Employees', 'Atlas id', 'Controlled by'],
-    ...rows.map(r => [r.rank, r.node ? r.node.name : r.n, r.s, mkCountry(r.cc), r.sec, r.ind, +r.m.toFixed(2), v(r.px), v(r.d1), v(r.m1), v(r.ytd), v(r.y1), r.rev == null ? '' : +r.rev.toFixed(2), r.ni == null ? '' : +r.ni.toFixed(2), v(r.emp), r.node ? r.node.id : '', r.node ? mkOwner(r.node) : ''])]), 'text/csv');
+  saveFile('listed-companies.csv', toCSV([['Rank', 'Company', 'Symbol', 'Country', 'Sector', 'Industry', 'Market value US$bn', 'Price US$', 'Day %', '1 month %', 'This year %', '1 year %', 'Revenue US$bn', 'Net income US$bn', 'Employees', 'Free float %', 'Shareholders', 'Atlas id', 'In whose hands', 'Controlled by'],
+    ...rows.map(r => [r.rank, r.node ? r.node.name : r.n, r.s, mkCountry(r.cc), r.sec, r.ind, +r.m.toFixed(2), v(r.px), v(r.d1), v(r.m1), v(r.ytd), v(r.y1), r.rev == null ? '' : +r.rev.toFixed(2), r.ni == null ? '' : +r.ni.toFixed(2), v(r.emp), v(r.ff), v(r.nsh), r.node ? r.node.id : '', r.node ? HANDS[whoOf(r.node).k] : '', r.node && whoOf(r.node).u ? whoOf(r.node).u.name : ''])]), 'text/csv');
 }
 // App: the daily download (done by the app, outside the page) and app updates.
 function mkReadInfo() { try { const i = APP ? JSON.parse(APP.liveInfo()) : null; return i && typeof i === 'object' ? i : null; } catch (e) { return null; } }
@@ -3424,8 +2212,8 @@ function renderDirectory() {
   const el = $('#tab-directory'), Y = state.year;
   if (!el.dataset.init) {
     el.dataset.init = 1;
-    el.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end"><div><h3>Every entity in the atlas</h3><p class="sub" id="dirSub"></p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="lfield" id="dirQ" type="search" placeholder="Filter by name, country or industry" aria-label="Filter the directory" style="width:min(320px,100%)"><select class="lfield" id="dirSrc" aria-label="Which entities"><option value="">All entities</option><option value="hand">Mapped by hand</option><option value="auto">Added automatically</option><option value="owned">Added, with owners found</option></select><button class="btn ghost sm" data-act="dircsv">CSV</button></div></div>
+    el.innerHTML = `<div class="dirc"><p class="sub" id="dirSub"></p>
+    <div class="filt"><input class="lfield" id="dirQ" type="search" placeholder="Name, country or industry" aria-label="Filter the directory"><select class="lfield" id="dirSrc" aria-label="Which names"><option value="">All names</option><option value="hand">Mapped by hand</option><option value="auto">Added automatically</option><option value="owned">Added, with owners found</option></select><button class="btn ghost" data-act="dircsv">CSV</button></div>
     <div class="tbl-wrap" style="max-height:640px"><table class="dt" id="dirT"></table></div><div id="dirMore" style="margin-top:10px"></div></div>`;
     $('#dirQ').addEventListener('input', () => { state.dirAll = false; renderDirectory(); });
     $('#dirSrc').addEventListener('change', () => { state.dirAll = false; renderDirectory(); });
@@ -3446,20 +2234,20 @@ function renderDirectory() {
   const limit = state.dirAll ? rows.length : 150;
   const th = (k, l, cls) => `<th${cls ? ' class="' + cls + '"' : ''}><button data-dsort="${k}">${l}${s.k === k ? (s.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`;
   $('#dirT').innerHTML = `<thead><tr>${th('name', 'Name')}${th('ind', 'Industry')}${th('cc', 'Country')}${th('own', 'Ownership')}${th('f', 'Founded', 'n')}${th('st', 'Status')}<th>Main owners</th>${th('h', 'Holdings', 'n')}${th('rev', 'Revenue', 'n')}</tr></thead><tbody>${rows.slice(0, limit).map(n => { const o = owners(n).slice(0, 2); const t = typeAt(n, Y);
-    return `<tr class="click" data-node="${n.id}"><td><span class="odot" style="--c:${lCol(CLASS_OF[t])}"></span><b>${esc(n.name)}</b><div class="muted">${esc(n.desc)}</div></td><td>${esc(IND[n.ind])}</td><td>${esc(COUNTRY[n.cc].name)}</td><td>${esc(TYPE_LABEL[t])}</td><td class="n">${n.fu ? '–' : n.f}</td><td>${status(n)}</td><td class="muted">${o.map(l => esc(l.s.name) + (l.p != null ? ' (' + fmtP(l.p) + ')' : '')).join(', ') || '–'}</td><td class="n">${hcount(n) || ''}</td><td class="n">${FIN[n.id] && FIN[n.id].r != null && !FIN[n.id].w ? fmtB(FIN[n.id].r) : ''}</td></tr>`; }).join('')}</tbody>`;
+    return `<tr class="click" data-node="${n.id}"><td><span class="odot" style="--c:${handVar(n, Y)}"></span><b>${esc(n.name)}</b><div class="muted">${esc(n.desc)}</div></td><td>${esc(IND[n.ind])}</td><td>${esc(COUNTRY[n.cc].name)}</td><td>${esc(TYPE_LABEL[t])}</td><td class="n">${n.fu ? '–' : n.f}</td><td>${status(n)}</td><td class="muted">${o.map(l => esc(l.s.name) + (l.p != null ? ' (' + fmtP(l.p) + ')' : '')).join(', ') || '–'}</td><td class="n">${hcount(n) || ''}</td><td class="n">${FIN[n.id] && FIN[n.id].r != null && !FIN[n.id].w ? fmtB(FIN[n.id].r) : ''}</td></tr>`; }).join('')}</tbody>`;
   $('#dirMore').innerHTML = rows.length > limit ? `<button class="btn ghost" data-act="more">Show all ${fmtN(rows.length)}</button>` : '';
 }
 
 function dlDirectory() {
   const Y = state.year, q = ($('#dirQ').value || '').trim().toLowerCase(), S = ENG.solve(Y);
   const rows = nodes.filter(n => (!filterActive() || passes(n, Y)) && (!q || (n.name + ' ' + COUNTRY[n.cc].name + ' ' + IND[n.ind]).toLowerCase().includes(q))).sort((a, b) => a.name.localeCompare(b.name));
-  saveFile(`entities-${Y}.csv`, toCSV([['Name', 'Id', 'Country', 'Region', 'Industry', `Ownership type (${Y})`, 'Founded', 'Ended', `Control (${Y})`, 'Controlled by', 'Ultimate controller', 'Revenue US$bn', 'Market value US$bn', 'Description'],
+  saveFile(`directory-${Y}.csv`, toCSV([['Name', 'Id', 'Country', 'Region', 'Industry', `Ownership type (${Y})`, 'Founded', 'Ended', `Control (${Y})`, 'Controlled by', 'Ultimate controller', 'Revenue US$bn', 'Market value US$bn', 'Description'],
     ...rows.map(n => { const d = S.dec.get(n), c = S.ctrl.get(n), u = ENG.ultimate(n, Y), f = FIN[n.id] || {};
       return [n.name, n.id, COUNTRY[n.cc].name, REGION[COUNTRY[n.cc].region], IND[n.ind], TYPE_LABEL[typeAt(n, Y)], n.fu ? '' : n.f, n.e || '', d ? HOW[d.how] : (alive(n, Y) ? '' : 'Not active'), c ? c.name : '', u && u !== n ? u.name : '', f.r != null && !f.w ? f.r : '', f.m != null ? f.m : '', n.desc]; })]), 'text/csv');
 }
 // The whole dataset as two tables.
 function dlDataset(which) {
-  if (which === 'nodes') saveFile('ownership-atlas-entities.csv', toCSV([['id', 'name', 'country', 'industry', 'ownership history', 'founded', 'ended', 'scale tier', 'headquarters', 'description', 'trivia'], ...nodes.map(n => [n.id, n.name, COUNTRY[n.cc].name, IND[n.ind], n.types.map(([y, t]) => y + ' ' + TYPE_LABEL[t]).join('; '), n.f, n.e || '', n.tier, n.city ? n.city.name : '', n.desc, n.triv || ''])]), 'text/csv');
+  if (which === 'nodes') saveFile('ownership-atlas-names.csv', toCSV([['id', 'name', 'country', 'industry', 'ownership history', 'founded', 'ended', 'scale tier', 'headquarters', 'description', 'trivia'], ...nodes.map(n => [n.id, n.name, COUNTRY[n.cc].name, IND[n.ind], n.types.map(([y, t]) => y + ' ' + TYPE_LABEL[t]).join('; '), n.f, n.e || '', n.tier, n.city ? n.city.name : '', n.desc, n.triv || ''])]), 'text/csv');
   else saveFile('ownership-atlas-links.csv', toCSV([['owner id', 'owner', 'owned id', 'owned', 'kind', 'from', 'until', 'stake %', 'votes %', 'value US$bn', 'status', 'note'], ...links.map(l => [l.s.id, l.s.name, l.t.id, l.t.name, KIND[l.k].label, l.u ? '' : l.y, l.e || '', l.p == null ? '' : l.p, l.vt == null ? '' : l.vt === 'C' ? 'controls' : l.vt, l.v == null ? '' : l.v, l.flag === 'P' ? 'pending' : l.flag === 'X' ? 'failed' : 'completed', l.note || ''])]), 'text/csv');
 }
 
@@ -3469,36 +2257,40 @@ function renderFallen() {
   rendered.fallen = true;
   const el = $('#tab-fallen');
   const fates = ['All', ...Object.keys(FATE)].filter(f => f === 'All' || D.graveyard.some(g => g[6] === f));
-  el.innerHTML = `<p style="color:var(--ink-2);margin:0 0 12px;max-width:76ch">Banks, airlines, conglomerates and start-ups that were giants in their day and then collapsed, were broken up, rescued by the state or sold in a hurry: what went wrong, what the buyer or rescuer wanted, and what happened next.</p>
-  <div class="gfilters" id="gF">${fates.map(f => `<button class="fchip" data-f="${esc(f)}" aria-pressed="${f === state.graveFate}">${esc(f)}<span class="c">${f === 'All' ? D.graveyard.length : D.graveyard.filter(g => g[6] === f).length}</span></button>`).join('')}
+  el.innerHTML = `<div class="gfilters" id="gF">${fates.map(f => `<button class="fchip" data-f="${esc(f)}" aria-pressed="${f === state.graveFate}">${esc(f)}<span class="c">${f === 'All' ? D.graveyard.length : D.graveyard.filter(g => g[6] === f).length}</span></button>`).join('')}
   <span class="spacer" style="flex:1"></span><select class="lfield" id="gSort" aria-label="Sort"><option value="new">Most recent first</option><option value="old">Oldest first</option><option value="in">India first</option></select></div><div class="graves" id="gList"></div>`;
   $('#gF').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; state.graveFate = b.dataset.f; $$('#gF [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawGraves(); });
   $('#gSort').addEventListener('change', e => { state.graveSort = e.target.value; drawGraves(); });
-  $('#gList').addEventListener('click', e => { const b = e.target.closest('[data-grave]'); if (!b) return; const n = byId.get(b.dataset.grave); const yr = +b.dataset.y; stopPlay(); exitStory(); state.selected = n; setYear(Math.max(n.f, Math.min(yr, YMAX)), {silent:true}); refresh(); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); setTimeout(() => centerOn(n, 1.8), 300); });
+  $('#gList').addEventListener('click', e => { if (e.target.closest('[data-act="grall"]')) { state.graveAll = true; drawGraves(); return; } const b = e.target.closest('[data-grave]'); if (!b) return; const n = byId.get(b.dataset.grave); const yr = +b.dataset.y; stopPlay(); exitStory(); state.selected = n; setYear(Math.max(n.f, Math.min(yr, YMAX)), {silent:true}); refresh(); showNet(); setTimeout(() => centerOn(n, 1.8), 300); });
   drawGraves();
 }
 function drawGraves() {
   let g = D.graveyard.filter(x => state.graveFate === 'All' || x[6] === state.graveFate);
   g = g.slice().sort((a, b) => state.graveSort === 'old' ? a[5] - b[5] : state.graveSort === 'in' ? ((b[2] === 'IN') - (a[2] === 'IN')) || b[5] - a[5] : b[5] - a[5]);
+  const gAll = g.length; if (!state.graveAll) g = g.slice(0, 12);
   $('#gList').innerHTML = g.map(x => { const [id, name, cc, ind, born, fell, fate, peak, why, intent, triv] = x; const F = FATE[fate] || FATE['Broken up'];
     return `<article class="card grave"><div class="top"><div><h3>${esc(name)}</h3><div class="yrs">${born}–${fell} · ${esc(COUNTRY[cc].name)} · ${esc(IND[ind])}</div></div><span class="fate" style="--fc:${F.c}"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true">${FATE_ICON[F.i]}</svg>${esc(fate)}</span></div>
     <dl><div><dt>At its peak</dt><dd>${esc(peak)}</dd></div><div><dt>Why it fell</dt><dd>${esc(why)}</dd></div><div><dt>What happened next</dt><dd>${esc(intent)}</dd></div></dl>
-    ${triv ? `<p class="tv">${esc(triv)}</p>` : ''}${id ? `<div><button class="btn ghost" data-grave="${id}" data-y="${fell}">See it in the atlas, ${fell}</button></div>` : ''}</article>`; }).join('');
+    ${triv ? `<p class="tv">${esc(triv)}</p>` : ''}${id ? `<div><button class="btn ghost" data-grave="${id}" data-y="${fell}">See it in the atlas, ${fell}</button></div>` : ''}</article>`; }).join('') + (gAll > g.length ? `<button class="morebtn" data-act="grall" style="grid-column:1/-1">Show all ${gAll}</button>` : '');
 }
 
 // ---------- method ----------
 function renderMethod() {
   rendered.method = true;
   $('#tab-method').innerHTML = `<div class="notes">
-  <section><h3>What this is</h3><p>A curated atlas of ${fmtN(nodes.length)} organisations in ${new Set(nodes.map(n => n.cc)).size} countries across ${Object.keys(IND).length} industries (governments, central banks, sovereign and pension funds, international bodies, state companies, private groups, co-operatives, foundations, sports bodies, investors and start-ups) joined by ${fmtN(links.length)} dated ownership links. It is built to show how control of the world's big companies moves over time. It is deliberately broad, with extra depth on India: every public, private, small finance, payments and development bank (the regional rural banks as one group), the main life and general insurers, the PSUs and the major business groups.</p></section>
+  <section><h3>What this is</h3><p>An atlas of who owns and controls the world’s companies: ${fmtN(nodes.length)} organisations in ${new Set(nodes.map(n => n.cc)).size} countries, joined by ${fmtN(links.length)} ownership links from 1900 to today. It holds every listed company worth $3 billion or more, the large unlisted and state-owned ones, and the families, founders, states and funds behind them. India is covered in more depth: its banks, insurers, public sector companies and business groups are nearly all here.</p></section>
+  <section><h3>How far to trust an answer</h3><p>Owners come from four places, in this order:</p><ul><li>Links mapped by hand with their dates and sources, mostly for the largest companies and for India.</li><li>Owners of ${fmtN(new Set(links.filter(l => l.note === 'Company filings, approximate').map(l => l.t)).size)} more companies, compiled between October and December 2026 from what companies and exchanges have published. These stakes are rounded and were not checked one by one against a filing.</li><li>Holders and parent companies recorded on Wikidata.</li><li>The reported free float, in 15 countries where it is a fair guide, among them the United States, Japan, the United Kingdom and Canada. Above 80%, less than a fifth of a company is held closely, too little for control by the rules below, so the atlas says that nobody seems to control it. Checked against companies with a known answer, that was right for 85 to 100% of them in these countries. In mainland China it was right for 28%, so it is not used there.</li></ul><p>Stakes change every day. Use the atlas to find the owner, and a filing before you rely on the number. ${MK.data ? `${fmtN(MK.data.rows.filter(r => !r.node || whoOf(r.node).k === 'unk').length)} of the ${fmtN(MK.data.rows.length)} listed companies have no recorded owner yet; most are smaller.` : ''}</p></section>
+  <section><h3>One hundred shares</h3><p>Every company is drawn as a hundred squares, one for each percent of its shares. On the home page the hundred stand for the value of all listed companies together. A stake takes the colour of whoever controls the holder in the end, so a stake held by a company that a family controls is a family’s. Fund managers keep the funds’ colour, because they hold shares for the investors in their funds.</p></section>
+  <section><h3>The colours</h3><ul><li><b>Red</b>: a state, through a government, a state company or a sovereign fund.</li><li><b>Blue</b>: a family, a founder or a foundation.</li><li><b>Green</b>: another company that nobody controls in turn.</li><li><b>Ochre</b>: an investment fund.</li><li><b>Grey</b>: no controlling owner. <b>An empty square</b>: not recorded.</li></ul><p>Every chart, map and list uses the same colours. They were checked for colour-blind readers.</p></section>
+  <section><h3>Fund managers</h3><p>The holdings of Vanguard, BlackRock, State Street and Fidelity in ${fmtN(Object.keys(HOLDS.h).length)} of the largest companies come from their quarterly reports to the US regulator (Form 13F) for 30 September 2026, and those of Norway’s sovereign fund from its list for 30 June 2026.</p></section>
+  <section><h3>Brands</h3><p>${fmtN(BRANDS.length)} brands are listed under the company that owns them, from general knowledge up to October 2026. Some are licensed or split by region: KitKat is Nestlé’s except in the United States, where Hershey makes it.</p></section>
   <section><h3>How to read a link</h3><ul><li>A link always points from owner to owned, and dots flow in that direction.</li><li><b>Acquisition</b>: control (usually 50% or more). <b>Merger</b>: the target stopped existing separately. <b>Stake</b>: a strategic or minority holding. <b>Funding</b>: a venture or growth round. <b>State takeover / bailout</b>: nationalisation, rescue capital or conservatorship. <b>Joint venture</b>, <b>Founder / parent</b> and <b>Bought a business</b> (an asset or division purchase, shown only in its year).</li><li>Line thickness follows the stake percentage where known.</li></ul></section>
-  <section><h3>Ownership colours</h3><ul><li><b>Private sector</b>: listed or unlisted private companies, start-ups, investment firms, families, foundations and co-operatives.</li><li><b>Public sector</b>: companies controlled by a state (PSUs and SOEs), including listed ones.</li><li><b>Government &amp; sovereign</b>: governments, central banks and sovereign wealth funds.</li><li>Colours change over time: privatisations and nationalisations switch an entity's colour in the year it happened.</li></ul></section>
-  <section><h3>Assumptions</h3><ul><li>Years are completion years. Announced-but-pending deals (for example Nvidia–Hugging Face, Union Pacific–Norfolk Southern, the IDBI Bank sale) appear as dashed links from their announcement year.</li><li>Stakes are as at the deal or the latest public figure noted in the deal text; holdings change constantly, so treat them as approximate.</li><li>Values are headline values in nominal US dollars at the time; INR figures are kept in the notes. Many deals have no disclosed value, so dollar totals understate the real flows.</li><li>"Scale" (node size) is a rough 1–5 tier based on market value or assets, used only for legibility.</li><li>Merged companies stay on the map as hollow outlines after they disappear, so you can still see who absorbed whom. Switch this off with "Absorbed &amp; defunct".</li><li>Passive index holdings by asset managers are mostly left out; only a few examples are shown.</li></ul></section>
+  <section><h3>Assumptions</h3><ul><li>Years are completion years. Announced-but-pending deals (for example Nvidia–Hugging Face, Union Pacific–Norfolk Southern, the IDBI Bank sale) appear as dashed links from their announcement year.</li><li>Stakes are as at the deal or the latest public figure noted in the deal text; holdings change constantly, so treat them as approximate.</li><li>Values are headline values in nominal US dollars at the time; INR figures are kept in the notes. Many deals have no disclosed value, so dollar totals understate the real flows.</li><li>"Scale" (node size) is a rough 1–5 tier based on market value or assets, used only for legibility.</li><li>Merged companies can stay in the network as hollow outlines after they disappear, so you can see who absorbed whom: switch on "Absorbed &amp; defunct". "Smaller companies" adds those worth less than $40 billion.</li></ul></section>
   <section><h3>Financial figures</h3><ul><li><b>Revenue</b> is turnover for the latest available year. For listed companies it is the last 12 months, and <b>profit or loss</b> is pre-tax, both from companiesmarketcap.com on 20–21 October 2026. Pre-tax profit compares fairly across tax regimes; one-off gains and write-downs are included, and the biggest are noted (Vodafone Idea's AGR relief, Nissan's losses).</li><li>Unlisted and state-owned companies use their latest annual report or news coverage of it (mostly FY2025-26 for India); the period is shown with each figure. Figures marked ≈ are approximate, compiled from public reporting.</li><li><b>Market value</b> is on 20–21 October 2026; start-ups show their last private valuation. Banks' revenue is total income; insurers' is premium income where marked.</li><li>Loss-making listed companies come from the bottom of the same ranking (the biggest losses); smaller losses can be missing, which flatters the totals slightly.</li><li><b>Customers</b> are as each company counts them (customers, subscribers, users or accounts), so they are not strictly comparable.</li><li><b>Listed stakes</b> value an owner's holdings recorded in this atlas at today's market prices. Totals count each group once: subsidiaries consolidated by a parent in the dataset are left out.</li><li>Rupee figures: annual flows at ₹88.5 per dollar (FY2025-26 average); today's values at about ₹95 per dollar.</li></ul></section>
   <section><h3>Automatic updates</h3><p>The atlas rebuilds itself several times a day from its public repository, <a href="https://github.com/ninjapotato069/ownership-atlas" target="_blank" rel="noopener">github.com/ninjapotato069/ownership-atlas</a>. After the Asian, European and US closes, GitHub Actions reads TradingView's stock screener market by market (prices delayed, values in US dollars). It keeps one line per company, dropping second listings, preference shares and depositary receipts, and adds every listed company worth $3 billion or more that the hand-built map lacks. It then looks each one up on Wikidata for its founding year, description and owners, and publishes the new atlas at <a href="https://ninjapotato069.github.io/ownership-atlas/" target="_blank" rel="noopener">ninjapotato069.github.io/ownership-atlas</a>. The Android app checks for it whenever it is opened.</p>
-  <p>${fmtN(nodes.filter(n => n.auto).length)} entities came in this way: ${fmtN(nodes.filter(n => n.auto && EXT[n.id].s).length)} listed companies and ${fmtN(nodes.filter(n => n.auto && !EXT[n.id].s).length)} of their owners, with ${fmtN(links.filter(l => l.note === 'Wikidata').length)} ownership links. Owners come from Wikidata's parent-organisation statements and from holders with a stated stake of 10% or more, or a state. A link with a start date counts as a deal of that year; one without is shown in the current year only, marked "year unknown". Volunteers keep Wikidata up and it can lag behind, so these links are labelled "Wikidata". The ${fmtN(nodes.filter(n => !n.auto).length)} entities mapped by hand, and their links, always take precedence.</p>
-  <p>A company joins at $3 billion and leaves after 30 days below $1.5 billion. Where Wikidata has no founding year, the field is left blank and the company appears on the timeline only in the current year. Companies with no owners or holdings found stay out of the network picture; they are in the directory, search and Markets. For companies in the list, market value, and missing revenue, profit and staff numbers, come from the screener.</p></section>
-  <section><h3>Coverage limits</h3><p>No dataset can hold every company in the world. Every listed company worth $3 billion or more is now included automatically (see Automatic updates), but its owners appear only where Wikidata records them. Checked on 21 October 2026, the hand-built part includes every company in the global top 200 by market value and the top 100 by revenue on companiesmarketcap.com (leaving out StoneX and Bullish, whose revenue is gross trading turnover, and Christian Dior SE, a holding company for LVMH), all of India's 100 most valuable listed companies, the largest unlisted private and state-owned giants, and the leaders of every industry listed in the filters (from chemicals, airlines and hospitals to sports, education and crypto), along with central banks, pension funds, development banks and foundations. Below that it is selective: expect gaps among mid-sized companies, co-operative banks beyond the two largest, and financial figures for many unlisted state companies and smaller Indian banks and insurers.</p></section>
+  <p>${fmtN(nodes.filter(n => n.auto).length)} companies came in this way: ${fmtN(nodes.filter(n => n.auto && EXT[n.id].s).length)} listed companies and ${fmtN(nodes.filter(n => n.auto && !EXT[n.id].s).length)} of their owners, with ${fmtN(links.filter(l => l.note === 'Wikidata').length)} ownership links. Owners come from Wikidata's parent-organisation statements and from holders with a stated stake of 10% or more, or a state. A link with a start date counts as a deal of that year; one without is shown in the current year only, marked "year unknown". Volunteers keep Wikidata up and it can lag behind, so these links are labelled "Wikidata". The ${fmtN(nodes.filter(n => !n.auto).length)} names mapped by hand, and their links, always take precedence.</p>
+  <p>A company joins at $3 billion and leaves after 30 days below $1.5 billion. Where Wikidata has no founding year, the field is left blank and the company appears on the timeline only in the current year. Companies with no owners or holdings found stay out of the network picture; they are in search, the company list and the directory. For companies in the list, market value, and missing revenue, profit and staff numbers, come from the screener.</p></section>
+  <section><h3>Coverage limits</h3><p>No dataset can hold every company in the world. Every listed company worth $3 billion or more is now included automatically (see Automatic updates), but the owners of ${MK.data ? fmtN(MK.data.rows.filter(r => !r.node || whoOf(r.node).k === 'unk').length) : 'many'} mostly smaller ones are not recorded. Checked on 21 October 2026, the hand-built part includes every company in the global top 200 by market value and the top 100 by revenue on companiesmarketcap.com (leaving out StoneX and Bullish, whose revenue is gross trading turnover, and Christian Dior SE, a holding company for LVMH), all of India's 100 most valuable listed companies, the largest unlisted private and state-owned giants, and the leaders of every industry listed in the filters (from chemicals, airlines and hospitals to sports, education and crypto), along with central banks, pension funds, development banks and foundations. Below that it is selective: expect gaps among mid-sized companies, co-operative banks beyond the two largest, and financial figures for many unlisted state companies and smaller Indian banks and insurers.</p></section>
   <section><h3>Recent events checked for this edition</h3><ul>
   <li><a href="https://www.chronicleindia.in/current-affairs/18314-ccea-approves-sale-of-6072-stake-in-idbi-bank" target="_blank" rel="noopener">IDBI Bank sale to Fairfax approved (Oct 2026)</a></li>
   <li><a href="https://www.wdbo.com/news/trending/paramount-warner-bros-deal-closes-two-companies-become-skydance/AKSMLY5JSZCT3ENELQBLRZMG5Q/" target="_blank" rel="noopener">Paramount–Warner Bros. Discovery closes as Skydance</a></li>
@@ -3519,13 +2311,10 @@ function renderMethod() {
   <li>Control edition, 22 Oct 2026: <a href="https://investor.maersk.com/stock/major-shareholders" target="_blank" rel="noopener">Maersk major shareholders</a>; <a href="https://www.vodafone.com/news/newsroom/corporate-and-financial/vodafone-completes-safaricom-transaction" target="_blank" rel="noopener">Vodacom takes 55% of Safaricom</a>; <a href="https://www.itiger.com/news/2658096609" target="_blank" rel="noopener">Kioxia's shareholders</a>; <a href="https://www.businesstoday.in/amp/markets/stocks/story/adani-exits-awl-agri-for-rs-10874-crore-wilmar-becomes-majority-owner-with-64-stake-485161-2025-07-17" target="_blank" rel="noopener">Wilmar takes 64% of AWL</a>; <a href="https://motherson.com/storage/shareholding-structure/2024-25/Shareholding_pattern_31Dec2024.pdf" target="_blank" rel="noopener">Motherson shareholding</a>; <a href="https://filingreader.com/news-wire/mumbai/2025-09-01/gangwal-family-trust-rakesh-gangwal-reduce-interglobe-aviation-stake" target="_blank" rel="noopener">Gangwal's IndiGo sell-down</a>; <a href="https://ianslive.in/rekha-jhunjhunwala-transfers-Star-Health-shares-to-promoter-LLP-in-succession-linked-move-shares-slip--20260724151557" target="_blank" rel="noopener">Jhunjhunwala family and Star Health</a>; <a href="https://www.indiainfoline.com/company/niva-bupa-health-insurance-company-ltd/share-holding" target="_blank" rel="noopener">Niva Bupa shareholding</a>; <a href="https://news.ventureintelligence.com/private-equity/low-cost-airline-akasa-raises-$135-m-from-premji-invest,-ranjan-pai,-jhunjhunwala-family" target="_blank" rel="noopener">Akasa Air's 2025 round</a>; <a href="https://www.storyboard18.com/how-it-works/edtech-unicorn-physicswallah-ipo-propels-founders-to-billionaire-status-83775.htm" target="_blank" rel="noopener">PhysicsWallah founders</a>; <a href="https://www.modaes.com/global/companies/hampm-persson-family-continues-to-buy-back-shares-and-now-holds-657-of-the-groups-share-capital" target="_blank" rel="noopener">Persson family at 65.7% of H&amp;M</a>; <a href="https://www.revenuememo.com/p/who-owns-dell" target="_blank" rel="noopener">Dell's owners</a>; <a href="https://www.naspers.com/about/control-structure" target="_blank" rel="noopener">Naspers control structure</a>; <a href="https://en.wikipedia.org/wiki/Wallenberg_Foundations" target="_blank" rel="noopener">Wallenberg Foundations</a>; <a href="https://www.crnasia.com/news-network/2026/palo-alto-networks-completes-25b-acquisition-of-cyberark-for-identity-security-push" target="_blank" rel="noopener">Palo Alto completes CyberArk</a>; <a href="https://www.powermag.com/constellation-completes-acquisition-of-calpine-groups-have-55-gw-of-generation-capacity" target="_blank" rel="noopener">Constellation completes Calpine</a>; <a href="https://campaignlive.com/article/omnicom-completes-acquisition-ipg-creating-worlds-largest-ad-holding-company/1941216" target="_blank" rel="noopener">Omnicom completes IPG</a>; <a href="https://skillings.net/anglo-teck-emerges-finalizing-the-53b-anglo-american-teck-merger/" target="_blank" rel="noopener">Anglo American–Teck timetable</a></li>
   <li><a href="https://filingreader.com/news-wire/mumbai/2026-05-21/adani-power-completes-acquisition-of-jaiprakash-associates-power-assets" target="_blank" rel="noopener">Adani completes Jaiprakash Associates</a>; <a href="https://www.angelone.in/news/ipos/key-details-on-expected-price-and-listing-date-for-jio-platforms-ipo" target="_blank" rel="noopener">Jio Platforms IPO dates</a></li>
   </ul></section>
-  <section><h3>Maps</h3><ul><li><b>Countries</b> shades each country by entities, revenue, market value, state-owned share or deals. Click a country to see where its companies own stakes abroad and which countries own stakes in it.</li><li><b>Cities</b>, <b>India</b> and the <b>Globe</b> place every entity at its headquarters city: the operational head office where it differs from the registered office (Axis Bank in Mumbai rather than Ahmedabad, Hyundai Motor India in Gurugram rather than Kancheepuram). Governments sit in their capital, families where their business is run and sports teams in their home city. Three entries have no single head office and are left off the city maps: Coinbase (remote-first), Stargate and the regional rural banks.</li><li>On the world maps, nearby suburbs are grouped into metro areas (Gurugram and Noida into Delhi NCR, Menlo Park and Palo Alto into the San Francisco Bay Area). The India map keeps them separate.</li><li>Boundaries are Natural Earth 1:10m data (public domain) in its India view, so Jammu &amp; Kashmir and Ladakh follow India's official boundary.</li><li>Maps follow the timeline year and the atlas filters. Revenue and market value are always the latest figures.</li></ul></section>
-  <section><h3>Themes</h3><p>Day, Night, Paper, Vintage, Terminal, Blueprint and High contrast change every colour; Paper, Vintage and Terminal also change the type. Auto follows the device's light or dark setting. In every theme the ownership colours were checked so private, public-sector and government entities stay distinguishable for colour-blind readers, and governments keep their square shape.</p></section>
-  <section><h3>Who controls whom</h3><p>Every entity is traced up its chain of controlling owners for the year on the timeline. The rules, applied to completed deals only:</p><ul><li>Owners are grouped into blocks by who controls them, so Samsung Life and Samsung C&amp;T count as one Lee-family block.</li><li>A block with more than 50% of the votes has <b>majority control</b>. A takeover or state rescue with an undisclosed stake counts as <b>control</b>.</li><li>Otherwise the largest block has <b>effective control</b> at 30% of the votes, or 20% for a founder, promoter or joint-venture partner or a block of affiliated holders, unless a second block that also qualifies is within five points, or both are founders, promoters or partners (<b>joint control</b>, as at Titan, co-promoted by Tata and the Tamil Nadu state company TIDCO). Venture funding alone never counts.</li><li>Everything else has <b>no controlling owner</b>; the largest holder is still shown.</li><li>Where dual-class shares or holding structures give an owner more votes than shares, both are recorded (the Ford family: about 2% of the equity, 40% of the votes). "Controls the votes" marks owners known to control without a published figure.</li></ul><p>A <b>group</b> is an ultimate controller and everything below it. Group revenue counts each company once; <b>listed value</b> adds up the market values of the listed companies it controls, in full, the usual way group market value is reported; <b>stakes worth</b> multiplies each stake by market value, looking through unlisted holding companies and stopping at listed ones, whose prices already include their own holdings. <b>Effective stakes</b> multiply stakes along every ownership path, up to eight levels. Thresholds are a convention: real control also comes from board seats, shareholder agreements, golden shares and loans, which the atlas does not model, and passive index funds are mostly left out.</p></section>
-  <section><h3>Power and flows</h3><ul><li><b>Network power</b>: an entity's own size (the square root of revenue plus a quarter of market value, or a small amount by scale tier when there are no figures) plus 85% of the power of what it owns, in proportion to its stakes. Undisclosed controlling stakes count as half, other undisclosed stakes as 2%.</li><li><b>Brokers</b>: betweenness centrality (Brandes' algorithm) on the network of links active in the year, ignoring direction.</li><li><b>Cross-border ownership</b>: active holdings whose owner and owned company sit in different regions; stake value is stake × today's market value.</li><li><b>Who controls each economy</b>: each country's companies by the type and home of their ultimate controller, weighted by revenue (each group counted once) or by number.</li><li><b>Industry flows</b>: active holdings, or disclosed deal value to date, from the owner's industry to the owned company's.</li></ul></section>
-  <section><h3>Search, links and downloads</h3><ul><li>Ctrl + K (⌘ K on a Mac) or / opens search: any entity, country, industry, story or command; type a year to jump to it.</li><li>Every view has a name you can bookmark: the tab, then e- for an entity, y- for a year, g- for a group and c- for a comparison, as in <span class="mono">#empires.g-tata_trusts.y-2008</span>. "Copy link" builds the full address.</li><li>Tables download as CSV and charts and the network as PNG images. On claude.ai you confirm each download; in the Android app the share sheet opens.</li></ul><div class="dlrow"><button class="btn sm" data-dlset="nodes">Download all ${fmtN(nodes.length)} entities (CSV)</button><button class="btn ghost sm" data-dlset="links">Download all ${fmtN(links.length)} links (CSV)</button></div></section>
-  <section><h3>On a phone</h3><ul><li>The bar at the bottom jumps to the network, News, Markets and search. More opens the side tab.</li><li>The side tab on the right edge holds the profile of the selected company, today's status, moves and deals, every section and the themes. Swipe it to the right to close it.</li><li>Swiping up or down over the network scrolls the page. Pinch to zoom; once it is zoomed in, one finger moves it. The corner button opens it full screen.</li><li>In the Android app, new data and new versions of the atlas arrive by themselves. A new app is fetched by the app and installed with one tap.</li></ul></section>
-  <section><h3>Keyboard</h3><p>Ctrl + K or / opens search. Alt + ← / → steps the year. Esc closes a profile, the search box or a story. The Directory tab is a full text version of the network.</p></section>
+  <section><h3>Maps</h3><ul><li><b>Countries</b> shows whose hands most of each country's listed value is in, or shades it by organisations, revenue, market value, state-owned share or deals. Click a country to see where its companies own stakes abroad and which countries own stakes in it.</li><li><b>Cities</b>, <b>India</b> and the <b>Globe</b> place everyone at their headquarters city: the operational head office where it differs from the registered office (Axis Bank in Mumbai rather than Ahmedabad, Hyundai Motor India in Gurugram rather than Kancheepuram). Governments sit in their capital, families where their business is run and sports teams in their home city. Three entries have no single head office and are left off the city maps: Coinbase (remote-first), Stargate and the regional rural banks.</li><li>On the world maps, nearby suburbs are grouped into metro areas (Gurugram and Noida into Delhi NCR, Menlo Park and Palo Alto into the San Francisco Bay Area). The India map keeps them separate.</li><li>Boundaries are Natural Earth 1:10m data (public domain) in its India view, so Jammu &amp; Kashmir and Ladakh follow India's official boundary.</li><li>Maps follow the timeline year and the atlas filters. Revenue and market value are always the latest figures.</li></ul></section>
+  <section><h3>Who controls whom</h3><p>Every company is traced up its chain of controlling owners for the year on the timeline. The rules, applied to completed deals only:</p><ul><li>Owners are grouped into blocks by who controls them, so Samsung Life and Samsung C&amp;T count as one Lee-family block.</li><li>A block with more than 50% of the votes has <b>majority control</b>. A takeover or state rescue with an undisclosed stake counts as <b>control</b>.</li><li>Otherwise the largest block has <b>effective control</b> at 30% of the votes, or 20% for a founder, promoter or joint-venture partner or a block of affiliated holders, unless a second block that also qualifies is within five points, or both are founders, promoters or partners (<b>joint control</b>, as at Titan, co-promoted by Tata and the Tamil Nadu state company TIDCO). Venture funding alone never counts.</li><li>Everything else has <b>no controlling owner</b>; the largest holder is still shown.</li><li>Where dual-class shares or holding structures give an owner more votes than shares, both are recorded (the Ford family: about 2% of the equity, 40% of the votes). "Controls the votes" marks owners known to control without a published figure.</li></ul><p>A <b>group</b> is an ultimate controller and everything below it. Group revenue counts each company once; <b>listed value</b> adds up the market values of the listed companies it controls, in full, the usual way group market value is reported; <b>stakes worth</b> multiplies each stake by market value, looking through unlisted holding companies and stopping at listed ones, whose prices already include their own holdings. <b>Effective stakes</b> multiply stakes along every ownership path, up to eight levels. Thresholds are a convention: real control also comes from board seats, shareholder agreements, golden shares and loans, which the atlas does not model.</p></section>
+  <section><h3>Power and flows</h3><ul><li><b>Network power</b>: an owner's own size (the square root of revenue plus a quarter of market value, or a small amount by scale tier when there are no figures) plus 85% of the power of what it owns, in proportion to its stakes. Undisclosed controlling stakes count as half, other undisclosed stakes as 2%.</li><li><b>Brokers</b>: betweenness centrality (Brandes' algorithm) on the network of links active in the year, ignoring direction.</li><li><b>Cross-border ownership</b>: active holdings whose owner and owned company sit in different regions; stake value is stake × today's market value.</li><li><b>Who controls each economy</b>: each country's companies by the type and home of their ultimate controller, weighted by revenue (each group counted once) or by number.</li><li><b>Industry flows</b>: active holdings, or disclosed deal value to date, from the owner's industry to the owned company's.</li></ul></section>
+  <section><h3>Search, links and downloads</h3><ul><li>Ctrl + K (⌘ K on a Mac) or / opens search: a company, brand, owner, country, story or command. A year opens the network in that year.</li><li>Every view has an address you can bookmark, such as #co-tata-motors, #country-IN or #groups--y-2008. "Copy link" builds it.</li><li>Alt + ← or → steps the year. Esc closes what is open.</li><li>Tables download as CSV and charts and the network as PNG images. On claude.ai you confirm each download; in the Android app the share sheet opens.</li></ul><div class="dlrow"><button class="btn sm" data-dlset="nodes">Download all ${fmtN(nodes.length)} names (CSV)</button><button class="btn ghost sm" data-dlset="links">Download all ${fmtN(links.length)} links (CSV)</button></div></section>
   </div>`;
   $('#tab-method').addEventListener('click', e => { const b = e.target.closest('[data-dlset]'); if (b) dlDataset(b.dataset.dlset); });
 }
@@ -3548,13 +2337,6 @@ const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : 
 function savedTheme() { try { const t = localStorage.getItem('atlas-theme'); return THEME_BY[t] ? t : 'auto'; } catch (e) { return 'auto'; } }
 function effectiveTheme() { const t = savedTheme(); return t !== 'auto' ? t : sysTheme || (darkMQ && darkMQ.matches ? 'dark' : 'light'); }
 const swStyle = sw => `--a:${sw[0]};--b:${sw[1]};--c:${sw[2]};--p:${sw[3]};--s:${sw[4]};--g:${sw[5]}`;
-function renderThemeUI() {
-  const cur = savedTheme(), eff = THEME_BY[effectiveTheme()];
-  $('#themeBtn .tsw').setAttribute('style', swStyle(eff.sw));
-  $('#themeName').textContent = cur === 'auto' ? 'Auto · ' + eff.name : eff.name;
-  $('#themeBtn').setAttribute('aria-label', 'Colour theme: ' + $('#themeName').textContent);
-  $('#themeMenu').innerHTML = `<div class="hd">Colour theme</div>` + THEMES.map(t => `<button role="menuitemradio" aria-checked="${t.id === cur}" data-theme-id="${t.id}"><span class="tsw" style="${swStyle(t.sw)}" aria-hidden="true"></span><span><b>${esc(t.name)}</b><small>${esc(t.note)}</small></span></button>`).join('');
-}
 function setTheme(choice, save) {
   const r = document.documentElement;
   if (choice === 'auto') { if (sysTheme) r.setAttribute('data-theme', sysTheme); else r.removeAttribute('data-theme'); }
@@ -3563,7 +2345,7 @@ function setTheme(choice, save) {
   themeChanged();
 }
 function themeChanged() {
-  readTheme(); renderThemeUI(); renderHisto();
+  readTheme(); renderHisto();
   if (state.tab === 'map' && rendered.map) renderMap();
   tellApp();
 }
@@ -3579,15 +2361,6 @@ function tellApp() {
 }
 window.__atlasTheme = function (t) { if (t !== 'dark' && t !== 'light') return; sysTheme = t; if (savedTheme() === 'auto') setTheme('auto'); };
 if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => { if (savedTheme() === 'auto' && !sysTheme) themeChanged(); });
-function openThemeMenu(open) { $('#themeMenu').hidden = !open; $('#themeBtn').setAttribute('aria-expanded', open); if (open) { const b = $('#themeMenu [aria-checked="true"]'); if (b) b.focus(); } }
-$('#themeBtn').addEventListener('click', e => { e.stopPropagation(); openThemeMenu($('#themeMenu').hidden); });
-$('#themeMenu').addEventListener('click', e => { const b = e.target.closest('[data-theme-id]'); if (!b) return; setTheme(b.dataset.themeId, true); openThemeMenu(false); $('#themeBtn').focus(); });
-$('#themeMenu').addEventListener('keydown', e => { const items = $$('#themeMenu [data-theme-id]'), i = items.indexOf(document.activeElement);
-  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-  if (e.key === 'Escape') { openThemeMenu(false); $('#themeBtn').focus(); } });
-document.addEventListener('click', e => { if (!$('#themeMenu').hidden && !e.target.closest('.themepick')) openThemeMenu(false); });
-
 // ---------- links, files and the command palette ----------
 // ---------- notices ----------
 // One stack above the bottom bar. A plain message leaves after a few seconds; one with something to do stays
@@ -3623,31 +2396,6 @@ notesEl.addEventListener('pointerdown', e => {
     if (Math.abs(dx) > 84) closeNote(n.dataset.key, false, true); else { n.style.transform = ''; n.style.opacity = ''; } };
   n.addEventListener('pointermove', mv); n.addEventListener('pointerup', up); n.addEventListener('pointercancel', up);
 });
-// Views have bookmarkable names: tab, then optional parts e-<entity>, y-<year>, g-<group head>, c-<a~b~c> (compare).
-function viewToken() {
-  const p = [state.tab];
-  if (state.selected) p.push('e-' + state.selected.id);
-  if (state.year !== YMAX) p.push('y-' + state.year);
-  if (state.tab === 'empires' && EMP.root) p.push('g-' + EMP.root.id);
-  if (state.tab === 'compare' && CMP.ids.length) p.push('c-' + CMP.ids.join('~'));
-  return p.join('.');
-}
-let hashT = 0;
-function writeHashSoon() { clearTimeout(hashT); hashT = setTimeout(() => { if (state.playing || state.story) return; try { history.replaceState(null, '', '#' + viewToken()); } catch (e) {} }, 350); }
-function readHash() {
-  const h = decodeURIComponent((location.hash || '').slice(1)); if (!h) return null;
-  const out = {tab:null, sel:null, year:null, root:null, cmp:null};
-  h.split('.').forEach(part => {
-    if (TABS.includes(part)) out.tab = part;
-    else if (/^y-\d{4}$/.test(part)) out.year = +part.slice(2);
-    else if (/^\d{4}$/.test(part)) out.year = +part;
-    else if (part.startsWith('e-') && byId.has(part.slice(2))) out.sel = byId.get(part.slice(2));
-    else if (part.startsWith('g-') && byId.has(part.slice(2))) out.root = byId.get(part.slice(2));
-    else if (part.startsWith('c-')) out.cmp = part.slice(2).split('~').filter(i => byId.has(i)).slice(0, 4);
-    else if (byId.has(part)) out.sel = byId.get(part);
-  });
-  return out;
-}
 function viewURL() {
   let base = location.href.split('#')[0];
   try { if (window.top !== window && document.referrer && /^https:\/\//.test(document.referrer)) base = document.referrer.split('#')[0]; } catch (e) {}
@@ -3721,54 +2469,6 @@ function searchNodes(qRaw, limit) {
   hits.sort((a, b) => b.s - a.s || b.e.n.tier - a.e.n.tier || (a.e.n.auto ? 1 : 0) - (b.e.n.auto ? 1 : 0) || b.e.n.deg - a.e.n.deg);
   return hits.slice(0, limit || 8).map(x => x.e.n);
 }
-function cmdCommands() {
-  const c = TABS.map(t => ({g:'Go to', t:TAB_LABEL[t], kw:'tab ' + TAB_LABEL[t], ico:'→', run:() => openTab(t, true)}));
-  c.push({g:'Go to', t:'Side tab: today, details and menu', kw:'side tab drawer today status update version menu details', ico:'→', run:() => openDock()});
-  c.push({g:'View', t:'Network full screen', kw:'full screen fullscreen expand network', ico:'⛶', run:() => { $('.instrument').scrollIntoView({block:'start'}); setFull(true); }});
-  c.push({g:'Timeline', t:state.playing ? 'Pause the timeline' : 'Play the timeline', kw:'play pause animate', ico:'▶', run:() => { state.playing ? stopPlay() : startPlay(); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); }});
-  [['ind', 'Industries'], ['region', 'Regions'], ['free', 'Connections'], ['group', 'Groups']].forEach(([v, l]) => c.push({g:'Layout', t:'Arrange by ' + l.toLowerCase(), kw:'layout arrange cluster ' + l, ico:'◎', run:() => setLayout(v)}));
-  c.push({g:'View', t:(state.failed ? 'Hide' : 'Show') + ' failed deals', kw:'failed blocked deals toggle', ico:'×', run:() => $('#tFailed').click()});
-  c.push({g:'View', t:(state.ghosts ? 'Hide' : 'Show') + ' absorbed and defunct companies', kw:'ghost defunct merged toggle', ico:'○', run:() => $('#tGhost').click()});
-  c.push({g:'View', t:'Reset filters and view', kw:'reset clear', ico:'↺', run:() => $('#resetAll').click()});
-  c.push({g:'Share', t:'Copy a link to this view', kw:'share link url copy bookmark', ico:'⧉', run:copyLink});
-  c.push({g:'Share', t:'Save the network as an image', kw:'png image export screenshot download', ico:'⇩', run:saveNetworkPng});
-  c.push({g:'Share', t:'Download the full dataset (CSV)', kw:'csv data download export entities links', ico:'⇩', run:() => { openTab('method', true); setTimeout(() => dlDataset('nodes'), 50); }});
-  THEMES.forEach(t => c.push({g:'Theme', t:'Theme: ' + t.name, kw:'theme colour color dark light ' + t.name + ' ' + t.note, ico:'◐', run:() => setTheme(t.id, true)}));
-  D.stories.forEach((s, i) => c.push({g:'Stories', t:s.title, kw:'story tour ' + s.title + ' ' + s.blurb, ico:'❯', run:() => startStory(i)}));
-  Object.values(COUNTRY).forEach(cn => c.push({g:'Filter', t:'Show only ' + cn.name, kw:'country filter ' + cn.name + ' ' + cn.cc, ico:cn.cc, run:() => { state.filters.cc = cn.cc; state.filters.region = ''; fillSelects(); refresh({fit:true}); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); }}));
-  Object.keys(IND).forEach(k => c.push({g:'Filter', t:'Show only ' + IND[k].toLowerCase(), kw:'industry filter ' + IND[k], ico:'#', run:() => { state.filters.ind = k; fillSelects(); refresh({fit:true}); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); }}));
-  return c;
-}
-function cmdSearch(qRaw) {
-  const q = fold(qRaw.trim()), qw = q.split(/\s+/).filter(Boolean), out = [];
-  if (/^\d{4}$/.test(q) && +q >= YMIN && +q <= YMAX) out.push({g:'Timeline', t:`Jump to ${q}`, ico:'⏱', run:() => { stopPlay(); setYear(+q); $('.instrument').scrollIntoView({behavior:REDUCED ? 'auto' : 'smooth', block:'start'}); }});
-  if (!q) {
-    const recent = (state.selected ? [state.selected] : []).concat(['tata_sons', 'reliance', 'bajaj_life', 'gov_cn', 'openai'].map(i => byId.get(i)).filter(Boolean)).slice(0, 5);
-    recent.forEach(n => out.push(entItem(n)));
-    cmdCommands().filter(c => c.g === 'Go to').forEach(c => out.push(c));
-    return out;
-  }
-  let ents = SEARCH.map(e => ({e, s:scoreName(e, q, qw)})).filter(x => x.s >= 0).sort((a, b) => b.s - a.s || b.e.n.tier - a.e.n.tier).slice(0, 9);
-  // Listed companies worth $10B+ that are not in the map yet; scored like names so real matches beat loose ones.
-  const mks = MK.data && q.length > 1 ? MK.data.rows.filter(r => !r.node).map(r => { const w = r.k.split(/[^a-z0-9]+/);
-    return {r, s:r.k.startsWith(q) ? 800 : qw.every(t => w.some(x => x.startsWith(t))) ? 600 : r.k.includes(q) ? 400 : -1}; }).filter(x => x.s > 0).sort((a, b) => b.s - a.s || b.r.m - a.r.m).slice(0, 5) : [];
-  if (!ents.length && !mks.length && q.length >= 4) ents = SEARCH.map(e => ({e, s:looseScore(e, q)})).filter(x => x.s >= 0).sort((a, b) => b.s - a.s || b.e.n.tier - a.e.n.tier).slice(0, 6);
-  const entOut = () => ents.forEach(x => out.push(entItem(x.e.n))), mkOut = () => mks.forEach(({r}) => out.push({g:'Listed companies, not mapped yet', t:r.n, ico:'$', meta:`${mkCountry(r.cc)} · ${fmtV(r.m)}`, run:() => mkFocus(r)}));
-  if (mks.length && (!ents.length || mks[0].s > ents[0].s)) { mkOut(); entOut(); } else { entOut(); mkOut(); }
-  cmdCommands().map(c => ({c, s:(() => { const k = fold(c.t + ' ' + c.kw); return qw.every(t => k.includes(t)) ? (fold(c.t).startsWith(q) ? 2 : 1) : 0; })()})).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 12).forEach(x => out.push(x.c));
-  return out;
-}
-function entItem(n) { const Y = state.year; return {g:'Entities', t:n.name, ent:n, meta:`${COUNTRY[n.cc].name} · ${IND[n.ind]}`, run:() => { select(n, {center:true, scroll:true}); }}; }
-function cmdRender() {
-  const list = $('#cmdList'), items = CMDK.items;
-  if (!items.length) { list.innerHTML = '<div class="none">Nothing matches. Try a company, a country, a story or a year.</div>'; $('#cmdQ').removeAttribute('aria-activedescendant'); return; }
-  let h = '', g = '';
-  items.forEach((it, i) => { if (it.g !== g) { g = it.g; h += `<div class="grp" role="presentation">${esc(g)}</div>`; }
-    const ico = it.ent ? `<span class="ico"><span class="odot" style="--c:${lCol(classAt(it.ent, state.year))}"></span></span>` : `<span class="ico">${esc(it.ico || '•')}</span>`;
-    h += `<div role="option" id="cmd-o${i}" data-i="${i}" aria-selected="${i === CMDK.sel}">${ico}<span class="t">${it.ent ? '<b>' + esc(it.t) + '</b>' : esc(it.t)}</span>${it.meta ? `<span class="meta">${esc(it.meta)}</span>` : ''}</div>`; });
-  list.innerHTML = h; $('#cmdQ').setAttribute('aria-activedescendant', 'cmd-o' + CMDK.sel);
-  const cur = $('#cmd-o' + CMDK.sel); if (cur) cur.scrollIntoView({block:'nearest'});
-}
 function openCmd() { if (!$('#cmdk').hidden) return; CMDK.prevFocus = document.activeElement; $('#cmdk').hidden = false; $('#cmdQ').value = ''; CMDK.items = cmdSearch(''); CMDK.sel = 0; cmdRender(); $('#cmdQ').focus(); }
 function closeCmd(restore) { if ($('#cmdk').hidden) return; $('#cmdk').hidden = true; if (restore !== false && CMDK.prevFocus && CMDK.prevFocus.focus) try { CMDK.prevFocus.focus(); } catch (e) {} }
 function cmdRun(i) { const it = CMDK.items[i]; if (!it) return; closeCmd(false); setTimeout(() => it.run(), 0); }
@@ -3793,29 +2493,22 @@ document.addEventListener('keydown', e => {
 // ====================================================================================================
 // Ergonomics: the side tab, the bottom bar, pickers and suggestions drawn by the page, touch, updates
 // ====================================================================================================
-const UI_VERSION = '2.1';
+const UI_VERSION = '3.0';
 const WHATS_NEW = [
-  'Fresher data: the atlas is rebuilt after the Asian, European and US closes, the app checks whenever you open it, and today’s moves count only markets that have traded today.',
-  'A side tab on the right edge: the selected company, today’s moves and deals, every section, and the settings.',
-  'On phones, a bar at the bottom for Atlas, News, Markets, Search and More, and the sections stay within reach as you scroll.',
-  'Pickers and search suggestions are drawn by the atlas, so they work the same on every phone.',
-  'Notices stack above the bar and wait when they need an answer. Chart notes no longer stick to the screen.',
-  'Swiping up or down over the network scrolls the page. Pinch to zoom, then drag, or open it full screen.',
-  'New versions arrive by themselves: the atlas and its data when you open the app, the app itself with one tap.'
+  'The answer first: every company and owner has a page that opens with one sentence, who controls it, and its shares drawn as a hundred squares.',
+  'An answer for 96% of the world’s listed value: the families, founders, states, companies and funds in control, and the companies that nobody controls.',
+  'Search knows 1,900 brands. Type Maggi, Jaguar or WhatsApp to see who is behind them.',
+  'Colour means one thing everywhere, maps and charts included: whose hands a company is in.',
+  'Rankings of the biggest owners, and a page for every country: who controls its companies, and what its owners control abroad.',
+  'Follow a company with the star and it stays on the home page with its owner, its price and its news.',
+  'Five places at the bottom of the screen: Home, Owners, Companies, Explore and News. The network, maps, stories and every earlier view are inside them.',
+  'The back button now goes back.'
 ];
 const mq = q => (window.matchMedia ? matchMedia(q) : {matches:false});
 const onMQ = (m, fn) => { if (m.addEventListener) m.addEventListener('change', fn); else if (m.addListener) m.addListener(fn); };
 const narrowMQ = mq('(max-width:1000px)'), phoneMQ = mq('(max-width:760px)');
 const isNarrow = () => !!narrowMQ.matches, isPhone = () => !!phoneMQ.matches;
 const smooth = () => (REDUCED ? 'auto' : 'smooth');
-const TAB_LABEL = {stories:'Stories', news:'News', empires:'Empires', power:'Power & flows', paths:'Connection finder', deals:'Deals', fin:'Financials', markets:'Markets', map:'Maps', compare:'Compare', directory:'Directory', fallen:'Fallen giants', method:'Method & sources'};
-function goTo(k) {
-  if (k === 'net') $('.instrument').scrollIntoView({behavior:smooth(), block:'start'});
-  else if (k === 'search') openCmd();
-  else if (k === 'more') openDock('menu');
-  else if (TAB_LABEL[k]) openTab(k, true);
-}
-
 // ---------- the side tab ----------
 // A drawer from the right edge. On narrow screens it holds the profile of the selected company (wide screens show
 // that beside the network), plus "Today" (status, updates, the day's moves and deals) and "Menu" (every section,
@@ -3860,7 +2553,7 @@ function dockSync() {
   const d2 = $('#dockBtnDot'); if (d2) d2.hidden = !upd;
   if (DOCK.open) { if (DOCK.pane === 'today') renderDockToday(); else if (DOCK.pane === 'menu') renderDockMenu(); }
 }
-const APP_NAMES = {8:'1.7', 9:'1.8', 10:'1.9'};
+const APP_NAMES = {8:'1.7', 9:'1.8', 10:'1.9', 11:'2.0'};
 const appName = i => (i ? String(i.appName || APP_NAMES[i.appCode] || '') : '');
 function renderDockToday() {
   const el = $('#dockToday'), info = MK.info, mk = MK.data, up = appUpdate(info);
@@ -3891,10 +2584,10 @@ function renderDockToday() {
 }
 function renderDockMenu() {
   const el = $('#dockMenu'), cur = savedTheme(), was = el.querySelector('details') && el.querySelector('details').open;
-  const places = [['net', 'The network']].concat(TABS.map(t => [t, TAB_LABEL[t]]));
-  el.innerHTML = `<h3 style="margin-top:0">Go to</h3><div class="dgrid">${places.map(([k, l]) => `<button class="ibtn" data-go="${k}"${k === state.tab ? ' aria-current="true"' : ''}>${esc(l)}</button>`).join('')}</div>
+  const grp = [['Owners', PLACES.owners], ['Companies', PLACES.companies], ['Explore', PLACES.explore], ['More', ['home', 'news', 'method']]];
+  el.innerHTML = `${grp.map(([g, ks], i) => `<h3${i ? '' : ' style="margin-top:0"'}>${g}</h3><div class="dgrid">${ks.map(k => `<button class="ibtn" data-go="${k}"${k === state.tab ? ' aria-current="true"' : ''}>${esc(TAB_LABEL[k])}</button>`).join('')}</div>`).join('')}
   <h3>Tools</h3><div class="dgrid"><button class="ibtn" data-tool="search">Search</button><button class="ibtn" data-tool="link">Copy a link to this view</button><button class="ibtn" data-tool="full">Network full screen</button><button class="ibtn" data-tool="png">Save the network image</button><button class="ibtn" data-tool="data">Download the data</button><button class="ibtn" data-tool="reset">Reset filters and view</button></div>
-  <h3>Colour theme</h3><div class="dthemes" role="radiogroup" aria-label="Colour theme">${THEMES.map(t => `<button role="radio" aria-checked="${t.id === cur}" data-theme-id="${t.id}"><span class="tsw" style="${swStyle(t.sw)}" aria-hidden="true"></span><span>${esc(t.name)}</span></button>`).join('')}</div>
+  <h3 id="dockThemes">Colours</h3><div class="dthemes" role="radiogroup" aria-label="Colour theme">${THEMES.map(t => `<button role="radio" aria-checked="${t.id === cur}" data-theme-id="${t.id}"><span class="tsw" style="${swStyle(t.sw)}" aria-hidden="true"></span><span>${esc(t.name)}</span></button>`).join('')}</div>
   <h3>About</h3><p>Version ${UI_VERSION}${APP && appName(MK.info) ? ' · app ' + esc(appName(MK.info)) : ''} · data of ${esc(dataDay())}.</p>
   <details id="dockNew"${was ? ' open' : ''}><summary>New in version ${UI_VERSION}</summary><ul>${WHATS_NEW.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
 }
@@ -3902,13 +2595,13 @@ function dockTool(k) {
   if (k === 'link') { copyLink(); return; }
   closeDock();
   if (k === 'search') openCmd();
-  else if (k === 'png') saveNetworkPng();
-  else if (k === 'full') setFull(true);
-  else if (k === 'data') openTab('method', true);
-  else if (k === 'reset') { $('#resetAll').click(); goTo('net'); }
+  else if (k === 'png') { showNet(); setTimeout(saveNetworkPng, 300); }
+  else if (k === 'full') { showNet(); setTimeout(() => setFull(true), 60); }
+  else if (k === 'data') dlDataset('nodes');
+  else if (k === 'reset') { showNet(); $('#resetAll').click(); }
 }
 dockTab.addEventListener('click', () => openDock());
-{ const b = $('#dockBtn'); if (b) b.addEventListener('click', () => openDock('today')); }
+{ const b = $('#dockBtn'); if (b) b.addEventListener('click', () => openDock('menu')); }
 $('#dockScrim').addEventListener('click', closeDock);
 dock.addEventListener('click', e => {
   const t = e.target;
@@ -3916,7 +2609,7 @@ dock.addEventListener('click', e => {
   if (t.closest('#dockX')) { closeDock(); return; }
   if (t.closest('#side')) {   // the profile handles its own buttons; here only what the drawer adds
     const a = t.closest('[data-act]');
-    if (a && (a.dataset.act === 'center' || a.dataset.act === 'ego')) { closeDock(); $('.instrument').scrollIntoView({behavior:smooth(), block:'start'}); }
+    if (a && (a.dataset.act === 'center' || a.dataset.act === 'ego')) { closeDock(); showNet(); }
     else if (t.closest('[data-node]')) dockBody.scrollTop = 0;
     return;
   }
@@ -3937,13 +2630,6 @@ dock.addEventListener('click', e => {
   dock.addEventListener('touchend', end); dock.addEventListener('touchcancel', end); }
 
 // ---------- the bottom bar (phones) ----------
-$('#bnav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; const k = b.dataset.go; if (k !== 'more') closeDock(); setFull(false); goTo(k); });
-let navRaf = 0;
-function navSync() {
-  const cur = $('#tabs').getBoundingClientRect().top < innerHeight * .5 ? (state.tab === 'news' || state.tab === 'markets' ? state.tab : '') : 'net';
-  $$('#bnav [data-go]').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === cur)));
-}
-addEventListener('scroll', () => { if (!navRaf) navRaf = requestAnimationFrame(() => { navRaf = 0; navSync(); }); }, {passive:true});
 // the bar steps aside while the keyboard is up
 const TEXTY = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([readonly]),textarea';
 document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches(TEXTY)) document.body.classList.add('kb'); });
@@ -3974,7 +2660,7 @@ function setFull(on) {
   const b = $('#zfull'); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Leave full screen' : 'Network full screen'); b.title = on ? 'Leave full screen' : 'Full screen';
   if (on) { hideC(); showTip(null); }
   netEngage();
-  setTimeout(() => { resize(); fitTo(vis.arr.filter(n => vis.core.has(n)), 30, 0); if (!on) $('.instrument').scrollIntoView({block:'start'}); }, 80);
+  setTimeout(() => { resize(); fitTo(vis.arr.filter(n => vis.core.has(n)), 30, 0);  }, 80);
 }
 $('#zfull').addEventListener('click', () => setFull(!wrap.classList.contains('full')));
 
@@ -4063,7 +2749,7 @@ function acPlace() {
 function acRender() {
   const inp = AC.inp; if (!inp) return;
   if (!AC.items.length) { acClose(); return; }
-  acList.innerHTML = AC.items.map((n, i) => `<div role="option" id="ac-o${i}" data-i="${i}" class="${i === AC.act ? 'act' : ''}" aria-selected="${i === AC.act}"><span class="odot" style="--c:${lCol(classAt(n, state.year))}"></span><span class="t"><b>${esc(n.name)}</b><small>${esc(COUNTRY[n.cc].name)} · ${esc(IND[n.ind])}</small></span></div>`).join('');
+  acList.innerHTML = AC.items.map((n, i) => `<div role="option" id="ac-o${i}" data-i="${i}" class="${i === AC.act ? 'act' : ''}" aria-selected="${i === AC.act}"><span class="odot" style="--c:${handVar(n, state.year)}"></span><span class="t"><b>${esc(n.name)}</b><small>${esc(COUNTRY[n.cc].name)} · ${esc(IND[n.ind])}</small></span></div>`).join('');
   acList.hidden = false; inp.setAttribute('aria-expanded', 'true'); inp.setAttribute('aria-activedescendant', 'ac-o' + AC.act); acPlace();
   const cur = $('#ac-o' + AC.act); if (cur) cur.scrollIntoView({block:'nearest'});
 }
@@ -4144,73 +2830,6 @@ document.addEventListener('keydown', e => {
   else if (wrap.classList.contains('full')) { e.preventDefault(); e.stopPropagation(); setFull(false); }
 }, true);
 $('#cmdX').addEventListener('click', () => closeCmd());
-onMQ(narrowMQ, placeSide);
-onMQ(phoneMQ, () => { if (PICK.sel) pickPlace(); navSync(); });
+onMQ(narrowMQ, () => { placeSide(); if (state.tab === 'markets') drawMkTable(); });
+onMQ(phoneMQ, () => { if (PICK.sel) pickPlace(); });
 
-function applyView(hv, first) {
-  if (hv) {
-    if (hv.cmp && hv.cmp.length) CMP.ids = hv.cmp;
-    if (hv.root) EMP.root = hv.root;
-    if (hv.year) { stopPlay(); setYear(hv.year, {silent:true}); }
-    if (hv.sel) select(hv.sel, {center:true}); else if (hv.year || !first) refresh();
-  }
-  if (first || (hv && hv.tab)) openTab(hv && hv.tab ? hv.tab : 'stories', !!(hv && hv.tab && !hv.sel));
-}
-// ---------- init ----------
-function init() {
-  { const t = savedTheme(); if (t === 'auto' && sysTheme) document.documentElement.setAttribute('data-theme', sysTheme); }
-  readTheme(); renderThemeUI(); tellApp();
-  { const d = new Date(D.builtAt || D.asOf); if (!isNaN(d)) $('#topline').textContent = 'Who owns whom · 1900 → ' + d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}); }
-  $('#cmdQ').placeholder = `Search ${fmtN(Math.floor(nodes.length / 100) * 100)}+ entities, countries, stories, or type a year`;
-  MK.data = parseMarkets(D.markets); applyMarketValues();
-  if (APP) { MK.info = mkReadInfo(); MK.bootBuilt = (MK.info && MK.info.dataBuiltAt) || ''; setTimeout(() => appUpdateNote(MK.info), 2200); setTimeout(quietSync, 6000); setInterval(quietSync, 5 * 60e3); }
-  if (!window.d3) { wrap.insertAdjacentHTML('beforeend', '<div class="nolib">The chart library could not load, so the live network is unavailable. The directory, stories and fallen-giants sections below still work.</div>'); }
-  computeSizes(); fillSelects(); computeCenters(); computeVisible();
-  resize();
-  if (window.d3) {
-    zoom = d3.zoom().scaleExtent([0.15, 9]).filter(zoomFilter).on('zoom', zoomed);
-    d3.select(canvas).call(zoom).on('dblclick.zoom', null);
-    // warm-up before the first frame: fewer steps for a larger network (the layout keeps settling on screen)
-    const warm = Math.max(130, Math.min(260, Math.round(260 * 1300 / Math.max(1, vis.arr.length))));
-    initSim(); syncSim(1); sim.stop(); for (let i = 0; i < warm; i++) sim.tick(); sim.alpha(warm < 260 ? .12 : .05).restart();
-    fitTo(vis.arr, 24, 0);
-    new ResizeObserver(() => { resize(); }).observe(wrap);
-    let rzT = 0, lastW = innerWidth; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (innerWidth !== lastW && state.tab === 'deals') renderDeals(); if (innerWidth !== lastW && state.tab === 'fin') renderFin(); if (innerWidth !== lastW && state.tab === 'markets') renderMarkets(); lastW = innerWidth; }, 200); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(wrap);
-    requestAnimationFrame(loop);
-  }
-  computeHL(); renderSide(); renderTicker(); renderStats(); renderHisto();
-  placeSide();
-  // a bookmarked view: #tab.e-entity.y-year.g-group.c-a~b
-  applyView(readHash(), true);
-  navSync(); afterUpdate();
-  addEventListener('hashchange', () => { const hv = readHash(); if (hv && viewToken() !== decodeURIComponent(location.hash.slice(1))) applyView(hv, false); });
-}
-init();
-}
-// In the Android app, a newer copy of the data that the app downloaded replaces the one built into the page.
-(function boot() {
-  const app = window.AtlasApp && typeof window.AtlasApp.liveInfo === 'function' ? window.AtlasApp : null;
-  let info = null; try { info = app ? JSON.parse(app.liveInfo()) : null; } catch (e) { info = null; }
-  // The app (1.8 and later) checks that a page it downloaded starts; one that fails is set aside.
-  const failed = e => { try { if (app && typeof app.pageFailed === 'function') app.pageFailed(String((e && e.message) || e).slice(0, 300)); } catch (x) { /* ignore */ } };
-  const go = d => {
-    try { startAtlas(d); } catch (e) { failed(e); throw e; }
-    try { if (app && typeof app.pageReady === 'function') app.pageReady(String(d.builtAt || '')); } catch (e) { /* older app */ }
-  };
-  if (DATA === null) {   // the app's page: its data sits next to it (the newer of the built-in and the downloaded copy)
-    fetch('data.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject(new Error('data.json ' + r.status))).then(d => {
-      if (!d || !Array.isArray(d.nodes)) throw new Error('data.json is not an atlas');
-      d.fromApp = !!(info && info.hasData && info.dataBuiltAt === d.builtAt);
-      go(d);
-    }).catch(e => { failed(e); document.body.insertAdjacentHTML('afterbegin', '<p style="padding:24px;font:15px system-ui">The atlas could not load its data. Close and reopen the app.</p>'); });
-    return;
-  }
-  if (!info || !info.hasData) { go(DATA); return; }
-  fetch('live/data.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
-    const ok = !!d && d.schema === DATA.schema && typeof d.builtAt === 'string' && d.builtAt > DATA.builtAt && Array.isArray(d.nodes) && d.nodes.length > 1000;
-    if (ok) d.fromApp = true;
-    go(ok ? d : DATA);
-  });
-})();
-</script>

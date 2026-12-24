@@ -21,7 +21,7 @@ const LATIN_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U
 const FACES = [
   ['Archivo', 'archivo-latin-ext-wdth-normal.woff2', '100 900', 'font-stretch:62% 125%;', LATIN_EXT, 'archivo'],
   ['Archivo', 'archivo-latin-wdth-normal.woff2', '100 900', 'font-stretch:62% 125%;', LATIN, 'archivo'],
-  // Newsreader: headlines in the Paper and Vintage themes
+  // Newsreader: the answers (sentences about control) and page titles
   ['Newsreader', 'newsreader-latin-ext-wght-normal.woff2', '200 800', '', LATIN_EXT, 'newsreader'],
   ['Newsreader', 'newsreader-latin-wght-normal.woff2', '200 800', '', LATIN, 'newsreader'],
   ...[400, 500, 600].flatMap(w => [
@@ -53,10 +53,9 @@ function appPage(src) {
 <style>${faces.join('\n')}
 [hidden]{display:none!important}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-@media (max-width:760px){.in-app .mast .lede{display:none}.in-app .mast{padding-bottom:14px}}
 </style>
 `;
-  const cut = src.indexOf('<div class="page">');
+  const cut = src.indexOf('<header class="top"');
   must(cut > 0, 'page start not found');
   return head + src.slice(0, cut) + '</head>\n<body>\n' + src.slice(cut) + '\n</body>\n</html>\n';
 }

@@ -62,7 +62,7 @@ module.exports = [
 ["hyundai","kia",1998,0,34,"acq",null,"Rescue after the Asian financial crisis",""],
 ["renault","nissan",1999,0,15,"stk",5.4,"43.4% in the 1999 rescue; cut to 15% in 2023",""],
 ["nissan","renault",2002,0,15,"stk",null,"Cross-shareholding",""],
-["nissan","mitsubishi_motors",2016,0,34,"stk",2.3,"",""],
+["nissan","mitsubishi_motors",2016,0,26.7,"stk",2.3,"34% bought in 2016; part sold back in 2024.",""],
 ["honda","nissan",2025,2025,null,"mrg",null,"Merger talks (Dec 2024–Feb 2025) collapsed over control","X"],
 ["honda","hero",1984,2011,26,"jv",null,"Sold its 26% to the Munjal family in 2011",""],
 ["suzuki","maruti",1982,0,58,"acq",null,"26% in 1982, 50% in 1992, majority in 2002; about 58% now",""],
@@ -113,7 +113,7 @@ module.exports = [
 ["roche","genentech",1990,2009,60,"stk",2.1,"60% for $2.1B in 1990",""],
 ["roche","genentech",2009,0,100,"acq",46.8,"Bought the remaining 44%",""],
 ["novartis","roche",2001,2021,33,"stk",null,"Sold back to Roche for $20.7B in 2021",""],
-["novo_found","novo",1989,0,28,"stk",null,"28% of capital and 77% of votes, through Novo Holdings",""],
+["novo_found","novo",1989,0,28,"stk",null,"28% of capital and 77% of votes, through Novo Holdings","",77],
 ["novo_found","catalent",2024,0,100,"acq",16.5,"",""],
 ["takeda","shire",2019,0,null,"mrg",62,"",""],
 // ---------- Consumer ----------

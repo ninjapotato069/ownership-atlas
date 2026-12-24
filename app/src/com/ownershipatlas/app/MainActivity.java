@@ -83,8 +83,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/index.html";
-    private static final int BG_LIGHT = 0xFFEDF1EF;
-    private static final int BG_DARK = 0xFF0A1011;
+    private static final int BG_LIGHT = 0xFFFFFFFF;
+    private static final int BG_DARK = 0xFF141416;
     private static final int BLACK = 0xFF000000;
     // View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23) and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (API 26).
     private static final int LIGHT_STATUS = 0x00002000;

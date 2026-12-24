@@ -1,0 +1,438 @@
+# December 2026, second pass: the largest companies that were still without a recorded owner. Same format as the other
+# files; stakes as last published by October 2026, rounded.
+
+# ---- states, provinces and cities ----
+KSE:KFH: %KW 40
+OMXSTO:TELIA: %SE 41
+OMXHEX:NESTE: %FI 44
+TWSE:2886: %TW 20C
+TWSE:2880: %TW 25C
+TWSE:2892: %TW 19C
+TWSE:5880: %TW 29C
+TWSE:2801: %TW 17C
+TWSE:2002: %TW 20C
+GPW:PEO: =GPW:PZU 20, %PL 13C
+SSE:600926: cn_local 28C
+SSE:600015: gov_cn 35C, cn_local 33
+SSE:601825: cn_local 35, gov_cn 16
+SSE:601838: cn_local 30, =MYX:HLBANK 18
+SSE:601077: cn_local 30
+SZSE:000958: gov_cn C
+SZSE:000657: gov_cn C
+SSE:688146: gov_cn C
+SZSE:002080: gov_cn C
+SZSE:301269: gov_cn 34
+SSE:688009: gov_cn 62
+SSE:601808: gov_cn 50.5
+SSE:601766: gov_cn 51
+TSE:9501: %JP 50C
+SSE:688729: cn_local 40
+SZSE:000988: cn_local 20C
+SZSE:301526: cn_local 48
+SSE:601168: cn_local 30
+SSE:688172: cn_local 36
+SSE:600549: cn_local 29C
+SSE:688629: cn_local C
+SSE:601607: cn_local 37
+SSE:600426: cn_local 32
+SSE:600350: cn_local 70
+SSE:600096: cn_local 38
+SZSE:000596: cn_local 51
+SSE:600642: cn_local 54
+ADX:MODON: gov_ae C
+ADX:PUREHEALTH: gov_ae C
+HOSE:BID: gov_vn 80
+RUS:VTBR: gov_ru 50C
+NSE:BANKINDIA: %IN 73
+KRX:047810: %KR 26C
+CSEMA:IAM: eand 53, %MA 22
+MIL:A2A: comuni_a2a{Cities of Milan and Brescia; IT; gov} 50C
+SIX:FHZN: zurich_canton{Canton and City of Zurich; CH; gov} 38
+MYX:PCHEM: petronas 64
+DFM:CBD: icd 20
+
+BMFBOVESPA:CPFE3: stategrid 83.7
+
+# ---- companies owned by other companies ----
+SSE:688082: =NASDAQ:ACMR 75
+AMEX:SUN: energytransfer 21C
+NYSE:JAN: =NYSE:DOC C
+SZSE:301165: xingwang{Fujian Star-net; CN; pvu} 45
+SZSE:000938: unigroup_new{New Unigroup (Wise Road and JAC Capital); CN; pvu} 28C
+TASE:OPCE: =NYSE:KEN 47
+SSE:688037: =SZSE:002371 18C
+NSE:MAHACOAL: coalindia 90
+SSE:688187: =SSE:601766 43
+SZSE:301200: =SZSE:002008 83
+TSE:2702: =NYSE:MCD 35
+BVC:ISA: ecopetrol 51.4
+PSE:BPI: =PSE:AC 45
+LSE:AMC: =LSE:AAF C
+KRX:247540: =KRX:086520 45
+XETR:HLE: forvia{Forvia (Faurecia); FR; pvu} 81.6
+KRX:323410: =KRX:035720 27C, =KRX:071050 27
+KRX:277810: =KRX:005930 35
+KRX:0126Z0: =KRX:028260 43, =KRX:005930 31, lee_fam C
+BMV:FIBRAPL/14: =NYSE:PLD 35C
+DFM:TALABAT: deliveryhero 80
+SSE:600801: =SIX:HOLN 42
+HKEX:2588: =SSE:601988 70
+TSE:1942: =TSE:9501 C
+HKEX:2688: =SSE:600803 34
+PSE:SMPH: =PSE:SM 50
+PSE:MER: firstpacific 47C
+TSE:3064: =NYSE:GWW 50
+TSE:9602: =TSE:9042 21
+
+# ---- funds ----
+OMXSTO:VSURE: hellman_friedman{Hellman & Friedman; US; fund} C
+NASDAQ:ARXS: arcline{Arcline Investment Management; US; fund} C
+NYSE:FPS: neos{Neos Partners; US; fund} C
+NSE:ASTERDM: blackstone 31, moopen{Azad Moopen family; IN} 24f
+
+# ---- families and founders: Asia ----
+TWSE:2382: lam_barry{Barry Lam family; TW} 24f
+TWSE:2395: liu_advantech{KC Liu family (Advantech); TW} 28f, =TWSE:2357 13
+SZSE:002463: wu_wus{Wu Li-gan family (WUS); TW} 32f
+TWSE:2059: lin_kingslide{Lin family (King Slide); TW} 45f
+HKEX:2513: zhipu_founders{Liu Debing, Tang Jie and partners (Zhipu); CN} 29f
+HKEX:2015: li_xiang{Li Xiang; CN} 22/65f
+HKEX:9660: yu_kai{Yu Kai; CN} 14/50f
+HKEX:100: yan_junjie{Yan Junjie; CN} fC
+HKEX:6862: zhang_yong{Zhang Yong and Shu Ping; CN} 58f
+HKEX:1768: busyming{Yan Zhou and Zhao Ding; CN} 56f
+SZSE:001399: wang_zhiyong{Wang Zhiyong; CN} fC
+SSE:688361: chen_lu{Chen Lu and Ha Chengshu; CN} 22f
+SSE:688498: zhang_xingang{Zhang Xingang; CN} 27f
+SSE:603296: qiu_wensheng{Qiu Wensheng; CN} 35f
+SZSE:300759: lou_pharmaron{Boliang Lou family; CN} 22f
+SSE:601012: li_zhenguo{Li Zhenguo and Li Xiyan; CN} 19fC
+SZSE:002028: dong_zengping{Dong Zengping; CN} 17fC
+SZSE:300454: sangfor_founders{He Chaoxi, Xiong Wu and Feng Yi; CN} 36f
+SSE:688525: sun_chengsi{Sun Chengsi; CN} 17fC
+SSE:603256: wang_winston{Winston Wang family (Grace); TW} 74f
+SZSE:300628: yealink_founders{Chen Zhisong and co-founders (Yealink); CN} 45f
+SSE:688002: ma_hong{Ma Hong; CN} 15fC
+SSE:688017: zuo_bros{Zuo Yuyu and Zuo Jing; CN} 31f
+SSE:603228: kinwong{Huang Xiaofen, Liu Shaobai and Zhuo Jun; CN} 62f
+SSE:600438: liu_hanyuan{Liu Hanyuan; CN} 45f
+SSE:600885: guo_manjin{Guo Manjin (Hongfa); CN} 27f
+SZSE:002466: jiang_weiping{Jiang Weiping family; CN} 30f
+SSE:600221: fang_wei 25f
+SSE:603129: lai_cfmoto{Lai Guogui family; CN} 35f
+SZSE:002821: hao_hong{Hao Hong family; US} 36f
+SZSE:300450: wang_yanqing{Wang Yanqing; CN} 31f
+SSE:600256: sun_guangxin{Sun Guangxin (Guanghui); CN} 20f
+SSE:601877: nan_cunhui{Nan Cunhui (Chint); CN} 53f
+SZSE:300661: zhang_shilong{Zhang Shilong and Wen Li; CN} 22f
+SZSE:300832: rao_wei{Rao Wei family; CN} fC
+SZSE:002185: xiao_shengli{Xiao Shengli and partners (Huatian); CN} 22f
+SZSE:002532: zeng_tianshan{Zeng family (Tianshan Aluminum); CN} 40f
+KRX:298040: cho_hyosung{Cho family (Hyosung); KR} 44f
+KRX:278470: kim_apr{Kim Byung-hoon; KR} 32f
+KRX:086520: lee_ecopro{Lee Dong-chae family; KR} 26f
+TSE:4684: noda_obic{Noda family (Obic); JP} 28f
+TSE:9697: tsujimoto{Tsujimoto family (Capcom); JP} 22f
+TSE:9843: nitori_fam{Nitori family; JP} 27f
+TSE:9684: fukushima{Yasuhiro Fukushima; JP} 26f
+TSE:8421: shinkin{Shinkin banks (member co-operatives); JP} C
+NSE:GROWW: groww_founders{Lalit Keshre and co-founders (Groww); IN} 27f
+NSE:INDOMIM: chivukula{Krishna Chivukula; IN} fC
+NSE:KALYANKJIL: kalyanaraman{T.S. Kalyanaraman family; IN} 63f
+SET:BDMS: prasarttong{Prasarttong-Osoth family; TH} 22f
+SGX:Y92: sirivadhanabhakdi{Sirivadhanabhakdi family; TH} 66f
+HOSE:TCB: ho_hung_anh{Ho Hung Anh family; VN} 30f, =HOSE:MSN 15
+HOSE:VPB: ngo_chi_dung{Ngo Chi Dung family; VN} 30f, smfg 15
+TASE:MMHD: gurevitch{Gurevitch and Griffel family; IL} 61f
+
+# ---- families and founders: Europe and the Americas ----
+NASDAQ:ACMR: wang_acmr{David Wang (ACM Research); US} 8/57f
+NASDAQ:BSP: bending_founders{Luca Ferrari and co-founders (Bending Spoons); IT} fC
+NYSE:GFL: dovigi{Patrick Dovigi; CA} 3/25f
+NYSE:MAIR: gies{Larry Gies (Madison Industries); US} fC
+NASDAQ:CHYM: chime_founders{Chris Britt and Ryan King; US} 8/58f
+NYSE:PACS: pacs_founders{Jason Murray and Mark Hancock; US} 68f
+NYSE:TBBB: hatoum{Anthony Hatoum; MX} fC
+TSX:CTC: billes{Billes family; CA} C
+RUS:OZON: yevtushenkov 32
+RUS:PHOR: guryev{Guryev family; RU} 45f
+OMXCOP:ALK_B: lundbeck_found 40/67
+MIL:BZU: buzzi_fam{Buzzi family; IT} 56f
+MIL:DLG: delonghi_fam{De' Longhi family; IT} 53f
+MIL:CE: maramotti{Maramotti family (Credemholding); IT} 78C
+XETR:EVD: schulenberg{Klaus-Peter Schulenberg; DE} 39fC
+XETR:RAA: meister{Meister family (Rational); DE} 55f
+BCS:COPEC: angelini_cl{Angelini family (AntarChile); CL} 61
+BCS:QUINENCO: luksic 82
+OSL:SALM: witzoe{Witzøe family (Kverva); NO} 44f
+OSL:WAWI: kleberg{Kleberg family (Wallenius Lines); SE} 38, wilhelmsen{Wilhelmsen family; NO} 38
+SIX:SUN: vekselberg{Viktor Vekselberg (Tiwel); RU} 49
+SIX:YPSN: michel_fam{Michel family (Ypsomed); CH} 71f
+SIX:AVOL: benetton{Benetton family (Edizione); IT} 22
+VIE:UQA: uniqa_verein{UNIQA mutual foundation; AT} 49, rlb 11
+BMV:ASUR/B: chicopardo 22f
+
+# ---- large holders, but nobody in control (see wide.txt) ----
+SSE:600183: cn_local 24
+SZSE:000063: zhongxingxin{Zhongxingxin Telecom; CN; pvu} 20
+BMFBOVESPA:SBSP3: =BMFBOVESPA:EQTL3 15, sp_state{State of São Paulo; BR; gov} 18
+SZSE:002230: =SSE:600941 10
+NSE:MEESHO: aatrey{Vidit Aatrey and Sanjeev Barnwal; IN} 17f
+NSE:LENSKART: bansal_lenskart{Peyush Bansal and co-founders (Lenskart); IN} 18f
+NSE:PAYTM: vss_paytm{Vijay Shekhar Sharma; IN} 19f
+NYSE:JEF: smfg 15
+EURONEXT:BVI: =EURONEXT:MF 21
+"Lagardère Group": "Louis Hachette Group" 66.5, qia 11.5
+
+# ---- subsidiaries and sister companies that carry a bigger company's name ----
+KRX:000720: hyundai 21C
+SSE:600292: gov_cn C
+SSE:600968: gov_cn 82
+SZSE:300765: =HKEX:1093 75
+SZSE:001391: gov_cn C
+SSE:600061: gov_cn 42
+SSE:600428: gov_cn C
+SSE:600206: gov_cn 35
+SSE:600726: gov_cn C
+SSE:600871: gov_cn 70
+SSE:600737: cofco 51
+SSE:600685: gov_cn C
+SSE:600862: gov_cn C
+SSE:688297: gov_cn C
+SSE:600517: stategrid C
+SZSE:002268: gov_cn C
+SZSE:000738: gov_cn C
+SSE:600970: gov_cn C
+SZSE:002046: gov_cn C
+SZSE:000962: gov_cn 40
+SSE:600961: gov_cn C
+SZSE:000877: gov_cn C
+SSE:601696: gov_cn 33
+SSE:601136: cn_local 57
+SSE:601990: cn_local C
+SSE:600369: cn_local C
+SZSE:000598: cn_local 42
+SSE:688336: =HKEX:1530 81
+SSE:688349: liang_wengen 56f
+HKEX:631: liang_wengen C
+SSE:688519: bao_nanya{Bao family (Nanya New Material); CN} fC
+SSE:603816: he_jianfeng{He Jianfeng (Infore); CN} 29f
+SSE:603337: ruan_jack{Ruan brothers (Jack Technology); CN} fC
+SZSE:002271: li_weiguo{Li Weiguo; CN} 22f
+SZSE:000034: guo_wei{Guo Wei; CN} 22f
+SZSE:002773: ke_zunhong{Ke Zunhong family; CN} 48f
+HKEX:1070: tcl_ind{TCL Industries (Li Dongsheng); CN} 55f
+HKEX:241: alibaba 64
+HKEX:1797: =HKEX:9901 56
+HKEX:1788: =SSE:601211 73
+HKEX:2282: =NYSE:MGM 56
+HKEX:101: chan_hl{Chan family (Hang Lung); HK} C
+HKEX:683: kuok{Kuok family (Kerry Group); HK} 60f
+HKEX:6887: zhang_hec{Zhang Yushuai and Guo Meilan (HEC); CN} fC
+TWSE:2609: %TW 32
+TWSE:3532: =TSE:3436 46, =TWSE:1301 29
+TPEX:6510: =TWSE:2412 34
+TPEX:5347: tsmc 27
+KRX:047050: posco 70.7
+KRX:022100: posco 65
+KRX:016360: =KRX:032830 29.5C
+KRX:128940: =KRX:008930 41
+KRX:008930: hanmi_alliance{Shin Dong-guk, Song Young-sook and allies; KR} fC
+KRX:009830: =KRX:000880 36
+KRX:271560: orion_fam{Lee Hwa-kyung and Tam Cheol-kon family; KR} 43f
+KRX:241560: =KRX:034020 46
+KRX:454910: =KRX:000150 68
+KRX:377300: =KRX:035720 46
+TSE:3231: nomura 37
+TSE:3288: arai{Masaaki Arai; JP} 35f
+TSE:4733: =TSE:4684 37, wada_obc{Wada family (OBC); JP} 22f
+TSE:3038: numata{Numata family (Kobe Bussan); JP} 35f
+TSE:4812: =TSE:4324 62
+TSE:3349: uno_cosmos{Uno family (Cosmos Pharmaceutical); JP} 40f
+SGX:M44U: temasek 31
+SGX:N2IU: temasek 56
+SGX:ME8U: temasek 26
+SGX:C09: kwek{Kwek family (Hong Leong Singapore); SG} 49f
+SGX:J69U: sirivadhanabhakdi C
+SGX:U06: =SGX:U14 50.4
+SGX:K71U: =SGX:BN4 37
+MYX:SUNWAY: cheah{Jeffrey Cheah family; MY} 59f
+MYX:SUNMED: =MYX:SUNWAY C
+MYX:PETDAG: petronas 64
+MYX:YTL: yeoh{Yeoh family (YTL); MY} 49f
+MYX:YTLPOWR: =MYX:YTL 49, yeoh C
+MYX:IOICORP: lee_ioi{Lee family (IOI); MY} 51f
+MYX:IOIPG: lee_ioi 65f
+MYX:NESTLE: nestle 72.6
+UPCOM:ACV: gov_vn 95
+HOSE:VNM: gov_vn 36
+HOSE:BSR: gov_vn 92
+PSX:OGDC: %PK 85
+SET:OR: ptt 75
+SET:TLI: chaiyawan{Chaiyawan family; TH} fC
+SET:BEM: karnchang{CH. Karnchang (Trivisvavet family); TH} 37f
+PSE:ALI: ayala 51
+PSE:AEV: aboitiz{Aboitiz family; PH} 49f
+PSE:AP: =PSE:AEV 53
+PSE:GLO: ayala 31C, =SGX:Z74 47
+IDX:UNVR: unilever 85
+IDX:ADRO: adaro_families{Soeryadjaya, Thohir and partner families (Adaro); ID} fC
+IDX:ADMR: =IDX:ADRO C
+ADX:NMDC: =ADX:ALPHADHABI 77
+ADX:NMDCENR: =ADX:NMDC 77
+QSE:VFQS: qatar_foundation{Qatar Foundation; QA; gov} 50C
+EGX:ETEL: %EG 70
+NSENG:BUACEMENT: rabiu 96f
+CSEMA:TQM: taqa 86
+CSEMA:BCP: bpr{Regional popular banks (their members); MA} C
+TASE:MGOR: nahmias{Tzahi Nahmias; IL} 36f
+BIST:VAKBN: %TR C
+BIST:FROTO: ford 41, koc 41
+GPW:BNP: bnp C
+OSL:KMAR: %NO 50
+RUS:IRAO: gov_ru C
+EURONEXT:ODET: bollore_fam 92f
+EURONEXT:COVH: =EURONEXT:COV 53
+EURONEXT:TITC: canellopoulos{Canellopoulos and Papalexopoulos families; GR} 39f
+EURONEXT:ITP: =NASDAQ:IPAR 72
+EURONEXT:KBCA: cera{Cera co-operative; BE} 50
+EURONEXT:BAIN: %MC 64
+MIL:IRE: comuni_iren{Cities of Turin, Genoa and Reggio Emilia; IT; gov} 50C
+MIL:HER: comuni_hera{Cities of Bologna, Modena and others (Hera); IT; gov} 45C
+SIX:BCGE: geneva{Canton and communes of Geneva; CH; gov} 75
+NASDAQ:IPAR: madar_benacin{Jean Madar and Philippe Benacin; FR} 43f
+NYSE:CHH: bainum{Bainum family; US} 42f
+NASDAQ:RRR: fertitta_rr{Frank and Lorenzo Fertitta; US} 45/90f
+NYSE:SNDR: schneider_fam{Schneider family (voting trust); US} fC
+NYSE:MCY: joseph_mcy{George Joseph family; US} 51f
+NASDAQ:COLM: boyle{Tim Boyle family; US} 47f
+NASDAQ:TTAN: servicetitan_founders{Ara Mahdessian and Vahe Kuzoyan; US} 13/48f
+NASDAQ:INTR: menin{Rubens Menin family; BR} 30/78f
+NASDAQ:ARLP: craft{Joe Craft; US} 17fC
+NYSE:MSGE: dolan 17/63
+NYSE:MSGR: dolan C
+NYSE:DKL: =NYSE:DK 63
+TSX:BBUC: brookfield C
+ASX:ALX: ifm 35
+SGX:U14: wee 37f
+EURONEXT:COV: delfin 27f
+BCS:SCOTIABKCL: scotiabank 99
+BVL:SCOTIAC1: scotiabank 99
+BCS:CENCOSUD: paulmann{Paulmann family; CL} 53f
+BCS:CENCOMALLS: =BCS:CENCOSUD 72
+BVL:SPCCPI1: =NYSE:SCCO C
+BMFBOVESPA:CSAN3: ometto{Rubens Ometto; BR} 22fC
+BMFBOVESPA:PASS3: =BMFBOVESPA:CSAN3 C
+
+# ---- third pass: the next ones down the list ----
+IDX:SMMA: widjaja{Widjaja family (Sinar Mas); ID} C
+IDX:DSSA: widjaja C
+HKEX:2099: gov_cn 40
+HKEX:270: cn_local 57
+MYX:RHBBANK: gov_my 40
+MYX:TM: khazanah 20C
+MYX:CDB: =MYX:AXIATA 33, telenor 33
+MYX:AXIATA: khazanah 37
+MYX:MAXIS: krishnan{Ananda Krishnan estate; MY} 62f
+MYX:99SMART: lee_thiam_wah{Lee Thiam Wah; MY} 82f
+MYX:WPRTS: gnanalingam{Gnanalingam family; MY} 42f, =HKEX:1 23.5
+MYX:KLK: lee_klk{Lee family (Batu Kawan); MY} 48f
+SGX:G07: ocbc 94
+HOSE:GAS: gov_vn 96
+HOSE:MBB: gov_vn 43
+HOSE:VPL: vingroup 85
+HOSE:HPG: tran_dinh_long{Tran Dinh Long family; VN} 35f
+HOSE:MCH: =HOSE:MSN 67
+IDX:SRAJ: tahir{Tahir family (Mayapada); ID} fC
+KSE:ZAIN: omantel{Omantel; OM; psu} 21.9, %KW 16
+HKEX:2638: =HKEX:6 33, stategrid 21, qia 20
+HKEX:1828: richard_li 66f
+HKEX:247: ng_sino 73f
+HKEX:3998: gao_dekang{Gao Dekang family; CN} 62f
+KRX:005940: nonghyup{NongHyup (farm co-operatives); KR} 62
+KRX:003230: kim_jungsoo{Kim Jung-soo family (Samyang); KR} 45f
+KRX:071050: kim_namgoo{Kim Nam-goo; KR} 21f
+KRX:011070: =KRX:066570 41
+KRX:161390: cho_hankook{Cho Hyun-bum family (Hankook); KR} 43f
+KRX:352820: bang_sihyuk{Bang Si-hyuk; KR} 31f
+KRX:005830: kim_db{Kim family (DB Group); KR} 23f
+TSE:2413: =TSE:6758 34
+TSE:3391: =TSE:8267 51
+TSE:1944: =TSE:9503 36
+NSE:HAVELLS: rai_gupta{Rai Gupta family; IN} 59f
+QSE:ERES: thani_ezdan{Sheikh Thani bin Abdullah Al Thani family; QA} fC
+QSE:QGTS: =QSE:QNNS 36
+ADX:RAKBANK: rak{Government of Ras Al Khaimah; AE; gov} 53
+ADX:AMR: adeptio{Adeptio (Mohamed Alabbar and PIF); AE; pvu} 66
+ADX:PRESIGHT: g42 C
+DFM:PARKIN: gov_dubai 75
+TADAWUL:7202: stc 79
+TADAWUL:8210: bupa{Bupa; GB; pvu} 43
+TASE:MGDL: eliahu{Shlomo Eliahu; IL} 58f
+TASE:NWMD: =TASE:DLEKG 55
+BIST:AKBNK: =BIST:SAHOL 41
+BIST:SAHOL: sabanci_fam{Sabancı family; TR} fC
+ASX:REH: wilson_reece{Wilson family (Reece); AU} fC
+ASX:YAL: =SSE:600188 62
+NZX:MCY: %NZ 51
+SIX:LUKN: lucerne{Canton of Lucerne; CH; gov} 61.5
+SIX:BKW: bern{Canton of Bern; CH; gov} 52.5
+SIX:EMMN: zmp{Central Switzerland milk producers (ZMP); CH} 53
+SIX:SFSN: sfs_fam{Huber, Stadler and Tschan families (SFS); CH} 52f
+SIX:SQN: buerki_buzzi{Marc Bürki and Paolo Buzzi; CH} 22f
+SIX:BANB: grogg{Grogg family; CH} 54f
+SIX:EFGN: latsis{Latsis family; GR} 44f
+SIX:VONN: vontobel_fam{Vontobel families and foundation; CH} 51f
+EURONEXT:VPK: vandervorm 49f
+EURONEXT:CTPNV: remon_vos{Remon Vos; NL} 72f
+EURONEXT:DEC: decaux{Decaux family; FR} 65f
+EURONEXT:CBDG: bollore_fam C
+EURONEXT:CMBT: saverys{Saverys family (CMB); BE} fC
+EURONEXT:SBMO: vandervorm 24
+XETR:NEM: nemetschek_fam{Nemetschek family; DE} 51f
+XETR:TKMS: thyssenkrupp 51
+XETR:FPE: fuchs_fam{Fuchs family; DE} 30/59f
+XETR:NDA: salzgitter 30
+XETR:1U1: =XETR:UTDI 81
+XETR:UTDI: dommermuth{Ralph Dommermuth; DE} 52f
+MIL:SOL: fumagalli{Fumagalli Romario and Annoni families (SOL); IT} 60f
+MIL:FCT: %IT 65
+MIL:REY: rizzante{Rizzante family; IT} 40/53f
+BME:ANE: =BME:ANA 89
+BME:GRF: grifols_fam{Grifols family; ES} 30f
+BME:FCC: slim 80f
+OMXSTO:SAGA_A: mindus{David Mindus; SE} 17/26f
+OMXSTO:BALD_B: selin{Erik Selin; SE} 34/48f
+OMXSTO:AXFO: axson_johnson{Axson Johnson family; SE} 50.1f
+OMXCOP:KBHL: %DK 99
+GPW:MIL: =EURONEXT:BCP 50.1
+ATHEX:MOH: vardinoyannis{Vardinoyannis family; GR} 41f
+ATHEX:ELPE: latsis 40f, %GR 31
+LSE:MTLN: mytilineos{Evangelos Mytilineos; GR} 22f
+LSE:SCT: kelly_softcat{Peter Kelly; GB} 32f
+LSE:HBR: =XETR:BAS 40
+RUS:CHMF: mordashov{Alexei Mordashov; RU} 77f
+BVC:GEB: bogota{City of Bogotá; CO; gov} 65.7
+BVC:PFDAVIGRP: cortes_bolivar C
+BVL:BBVAC1: bbva 46C
+NYSE:IFS: rodriguez_pastor{Carlos Rodríguez-Pastor; PE} 71f
+BCS:MALLPLAZA: falabella 59
+BMFBOVESPA:CMIG3: mg_state{State of Minas Gerais; BR; gov} 17C
+BMFBOVESPA:UGPA3: ultra_sa{Igel and Cunha families (Ultra S.A.); BR} 36f
+NASDAQ:AUGO: brito_aura{Paulo de Brito family (Aura Minerals); BR} 46f
+BMV:LIVEPOL/1: livepol_fam{David, Michel, Suberville and Guichard families; MX} C
+BMV:FUNO/11: elmann{El-Mann family; MX} 25f
+BMV:IDEAL/B-1: slim C
+BMV:GRUMA/B: gonzalez_gruma{González Moreno family (Gruma); MX} 52f
+BMV:PINFRA: penaloza{Peñaloza family (Pinfra); MX} fC
+AMEX:DDS: dillard_fam{Dillard family; US} C
+NYSE:BLCO: =TSX:BHC 88
+NASDAQ:VICR: vinciarelli{Patrizio Vinciarelli; US} 45/79f
+NASDAQ:CPB: dorrance{Dorrance family (Campbell's); US} 34f
+NASDAQ:URBN: hayne{Richard Hayne family; US} 34f
+NASDAQ:ACT: =NYSE:GNW 81
+NASDAQ:POWL: powell_fam{Thomas Powell family; US} 21f
+NASDAQ:FIGR: cagney{Mike Cagney; US} fC
+NASDAQ:LFTO: blackstone C
+NASDAQ:MWH: american_securities{American Securities; US; fund} C
+TSX:APTX: sk_capital{SK Capital Partners; US; fund} C

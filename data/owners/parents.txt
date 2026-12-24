@@ -47,7 +47,7 @@
 "JAB Holding Company": reimann{Reimann family (JAB); DE} 90f
 "Bertelsmann": mohn{Mohn family and Bertelsmann foundations; DE} fC
 "Schott AG": "Carl-Zeiss-Stiftung" 100
-"Solidium": %FI 100
+"Solidium (Finnish State)": %FI 100
 "Employees Provident Fund": gov_my C
 "Korea Development Bank": gov_kr 100
 "Kirkbi Invest": kirkbi 100

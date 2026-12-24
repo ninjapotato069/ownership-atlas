@@ -48,6 +48,7 @@
   "Q1141162": "swire_fam"
  },
  "symbols": {
+  "OMXSTO:EQT": "eqt",
   "NYSE:OGN": "organon",
   "NYSE:AES": "aes",
   "NASDAQ:TECH": "biotechne",
@@ -130,6 +131,7 @@
   "HKEX:288": "whgroup",
   "HKEX:3690": "meituan",
   "HKEX:388": "hkex",
+  "NSE:BANKINDIA": "boi",
   "HKEX:625": "shein",
   "HKEX:700": "tencent",
   "HKEX:762": "chinaunicom",

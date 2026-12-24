@@ -1,0 +1,168 @@
+# December 2026 review of the largest companies: owners that Wikidata records without a stake or wrongly, and
+# families, founders and states that control through votes, loops or partners. Same format as the other files.
+# ---- families and founders ----
+KRX:034730: chey_fam{Chey family (SK); KR} 25f
+"LG Group": koo_fam{Koo family (LG); KR} 41f
+KRX:000880: kim_hanwha{Kim family (Hanwha); KR} 43f
+KRX:000150: park_doosan{Park family (Doosan); KR} 39f
+KRX:012450: =KRX:000880 32
+KRX:042660: =KRX:012450 30, =KRX:000880 12
+KRX:006400: =KRX:005930 19.6, lee_fam C
+KRX:009150: =KRX:005930 23.7, lee_fam C
+KRX:010140: =KRX:005930 15.2, lee_fam C
+"Roche": roche_fam{Hoffmann and Oeri families; CH} 9/65f
+BMFBOVESPA:ITSA3: itausa_fam{Setubal, Villela and Aranha families; BR} 34/63f
+BMV:GMEXICO/B: larrea{Germán Larrea family; MX} 60f
+EURONEXT:DSY: dassault_fam{Dassault family; FR} 40/54f
+MIL:TEN: techint 62f
+SZSE:002594: wang_chuanfu{Wang Chuanfu; CN} 17C, lu_xiangyang{Lu Xiangyang; CN} 8f
+SZSE:300059: qi_shi{Qi Shi family; CN} 21f
+RUS:NVTK: mikhelson{Leonid Mikhelson; RU} 24.8f, timchenko{Gennady Timchenko; RU} 23.5f, total 16
+NASDAQ:ECHO: ergen{Charlie Ergen; US} 50/88f
+NYSE:IOT: samsara_founders{Sanjit Biswas and John Bicket; US} fC
+NYSE:CPNG: bom_kim{Bom Kim; KR} 9/74f
+NYSE:NU: velez{David Vélez; CO} 20/75f
+NASDAQ:PDD: colin_huang{Colin Huang; CN} 25f
+NYSE:SE: forrest_li{Forrest Li; SG} 17/57f
+NYSE:RBLX: baszucki{David Baszucki; US} 9/66f
+NASDAQ:BNTX: struengmann{Strüngmann family (AT Impf); DE} 42f, sahin{Uğur Şahin; DE} 16f
+NASDAQ:WMG: access_ind 72/98
+TSE:3659: kim_nexon{Kim family (NXC); KR} 47f
+MIL:BMED: doris{Doris family; IT} 40f, fininvest{Fininvest (Berlusconi family); IT; pvu} 30
+EURONEXT:BIM: merieux{Mérieux family; FR} 59/73f
+NYSE:CNA: =NYSE:L 92
+TSX:L: =TSX:WN 53
+TSX:CHP.UN: =TSX:WN 62
+TSX:IGM: =TSX:POW 62
+TSX:CU: =TSX:ACO.X 53
+SET:CPALL: cp_group 35
+SET:CPF: cp_group 46
+SET:TRUE: cp_group 55
+NSENG:DANGCEM: dangote 87
+MIL:UNI: unipol_coops{Italian cooperatives (Unipol pact); IT} 30f
+EURONEXT:KBC: kbc_core{Cera, KBC Ancora and partner families; BE} 41f
+TWSE:2603: chang_evergreen fC
+OMXCOP:TRYG: tryg_found{TryghedsGruppen; DK} 48f
+XETR:TLX: hdi{HDI (mutual insurer); DE} 77f
+NASDAQ:CCEP: daurella{Daurella family; ES} 36f, coke 19
+TWSE:2618: chang_evergreen fC
+NYSE:ARES: ares_partners{Ares founders and partners; US} C
+NYSE:AB: =NYSE:EQH 68
+# ---- states ----
+SSE:601728: gov_cn 64
+SSE:601919: gov_cn 46
+SSE:601818: gov_cn 46
+SSE:601898: gov_cn 58
+SSE:601872: gov_cn 54
+SSE:601111: gov_cn 53
+SSE:601006: gov_cn 53
+HKEX:688: gov_cn 56
+HKEX:836: gov_cn 63
+HKEX:1099: gov_cn 50
+HKEX:552: gov_cn 49
+HKEX:2328: picc 69
+SSE:601211: cn_local 20C
+SSE:600585: cn_local 37
+BME:AENA: gov_es 51
+MIL:SRG: gov_it 31.4
+KRX:024110: %KR 60
+IDX:TLKM: %ID 52
+SGX:BN4: temasek 21
+# ---- companies ----
+HKEX:2388: boc 66
+TSX:IMO: exxon 69.6
+XETR:SHL: siemens 67
+EURONEXT:ACA: rue_la_boetie{Crédit Agricole regional banks; FR} 63f
+BMFBOVESPA:ABEV3: abinbev 62
+SZSE:000001: pingan 58
+XETR:HOT: acs 76
+RUS:SIBN: gazprom 95.7
+LSE:FRES: =BMV:PE_OLES 75
+SZSE:300999: wilmar 90
+BMFBOVESPA:SANB3: santander 90
+BCS:BSANTANDER: santander 67
+NYSE:AS: =HKEX:2020 42
+HOSE:VHM: vingroup 74
+SET:PTTEP: ptt 65
+TSE:4091: =TSE:4188 50.6
+GPW:MBK: commerzbank 69
+GPW:ING: ing 75
+LSE:AAF: airtel 62
+BIST:TUPRS: koc 53
+HKEX:6823: =HKEX:8 52
+KRX:017670: sk_inc 30.6
+BIST:GARAN: bbva 86
+XETR:FME: fresenius 29
+NSENG:MTNN: =JSE:MTN 73
+HKEX:1928: =NYSE:LVS 73
+NASDAQ:DRS: leonardo 71
+TSE:7282: toyota 43
+NYSE:BIP: brookfield 27C
+# ---- no controlling owner: the largest holder only ----
+TSE:4661: keisei{Keisei Electric Railway; JP; pvu} 19
+TSE:4307: nomura 23
+TSE:7259: toyota 24
+TSE:8729: sony 20
+XETR:CBK: unicredit 47.6
+NYSE:QSR: g3 27
+BCS:LTM: delta 10
+
+# ---------- where the first answer was wrong, outdated or without a stake (24 December 2026) ----------
+NYSE:MCO: berkshire 13.9
+NYSE:GD: crown_fam{Crown family (Longview Asset Management); US} 10
+NSE:LT: lt_trust{L&T Employees Trust; IN; fund} 14
+NSE:HINDPETRO: =NSE:ONGC 54.9
+NSE:GMRAIRPORT: gmr_fam{G. M. Rao family (GMR Group); IN} 34C            # runs the airports; ADP is the other large holder
+LSE:GLEN: glasenberg{Ivan Glasenberg; CH} 10
+XETR:MBG: baic{BAIC Group; CN; psu} 10
+XETR:FRA: hesse{State of Hesse; DE; gov} 31.3, frankfurt{City of Frankfurt; DE; gov} 20.9, =XETR:LHA 8.4
+XETR:KGX: =SZSE:000338 46.5
+XETR:ZAL: povlsen{Anders Holch Povlsen; DK} 10
+OMXHEX:NOKIA: solidium_fi 6
+OMXHEX:FORTUM: %FI 51.3
+OSL:KOG: %NO 50.01
+OSL:VAR: =MIL:ENI 63
+EURONEXT:RAND: goldschmeding{Goldschmeding family (Randstad Beheer); NL} 33f
+EURONEXT:MT: mittal_fam{Lakshmi Mittal family; IN} 44f
+SIX:SGSN: =EURONEXT:GBLB 14.6
+XETR:DWNI: =XETR:VNA 87
+SIX:BARN: jacobs_fam{Jacobs family (Jacobs Holding); CH} 35f
+SIX:SRAIL: spuhler{Peter Spuhler; CH} 41.7f
+VIE:FLU: vienna_pub{City of Vienna and Lower Austria; AT; gov} 40C, ifm 43.4
+MIL:PST: %IT 64.3
+MIL:ENAV: %IT 53.3
+MIL:ACE: rome_city{City of Rome; IT; gov} 51
+MIL:BMPS: delfin 17.5, caltagirone{Francesco Gaetano Caltagirone; IT} 10.3
+MIL:G: =MIL:MB 13.1, delfin 10, caltagirone 6.9
+MIL:PIRC: sinochem 34.1f, tronchetti{Marco Tronchetti Provera (Camfin); IT} 27.4f
+RUS:GMKN: interros_fam 37f, =RUS:RUAL 26.4
+BMFBOVESPA:AXIA3: %BR 29                                                 # votes are capped at 10% per holder
+HKEX:66: hk_gov{Government of Hong Kong; HK; gov} 75
+HKEX:388: hk_gov 6
+HKEX:9973: cn_local 21f                                                  # the city of Wuhu founded Chery
+SSE:688825: %CN 37                                                       # Hefei and Anhui investment companies, the national chip fund
+SSE:601166: cn_local 21f
+SSE:600000: cn_local 29f, chinamobile 18
+SSE:601601: cn_local 21f, %CN 19
+SZSE:002236: fu_liquan{Fu Liquan family (Dahua); CN} 33f, chinamobile 9
+KRX:035720: kim_beomsu{Kim Beom-su; KR} 24f
+KRX:018260: samsung 22.6, samsung_ct 17.1, lee_fam 9.2
+KRX:180640: cho_hanjin 20f, hoban{Hoban Group; KR; pvu} 18, =NYSE:DAL 14.9
+TSE:4755: mikitani{Hiroshi Mikitani family; JP} 27f
+ADX:ETISALAT: eia_uae 60
+IDX:BNLI: =SET:BBL 89
+ASX:TPG: =HKEX:1 25f, =LSE:VOD 25f
+TASE:DLEKG: tshuva{Yitzhak Tshuva; IL} 45f
+TASE:FIBIH: fibi_group{Bino and Liberman families; IL} 52f
+"Bharti Enterprises": mittal_bharti{Sunil Bharti Mittal family; IN} 100f
+"Vedanta": "Vedanta Resources" 56.4
+"CIMB": "Employees Provident Fund" 15
+"GOSI": %SA 100
+"HRADF": %GR 100
+"Universal Music Group": bollore 28, tencent 20
+"Infrastrutture Wireless Italiane": "Vantage Towers" 37.5, ardian{Ardian; FR; fund} 34
+"Publi-T": be_communes{Belgian municipalities; BE; gov} 100
+"Fujian Star-net": cn_local 27C
+"Efes Beverage Group": anadolu_grp{Yazıcı and Özilhan families (Anadolu Group); TR} 43, abinbev 24
+"China Aviation Development Foundation": %TW C
+"Yandex": yandex_fund{Consortium.First (Yandex managers and investors); RU; fund} C

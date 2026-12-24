@@ -17,13 +17,11 @@ SZSE:000858: cn_local 55
 SSE:600276: sun_hengrui{Sun Piaoyang family (Hengrui, Hansoh); CN} 24f
 HKEX:3692: sun_hengrui 65f
 SSE:601225: cn_local 65
-SZSE:300059: qi_shi{Qi Shi; CN} 19f
 SSE:688836: wang_xingxing{Wang Xingxing; CN} fC
 SSE:600150: gov_cn 45
 HKEX:16: kwok{Kwok family (Sun Hung Kai); HK} 45f
 HKEX:2259: =SSE:601899 85
 SSE:603993: yu_yong{Yu Yong (Cathay Fortune); CN} 24.9f, =SZSE:300750 24.7
-SSE:601211: cn_local 20
 SZSE:002142: =SGX:O39 20, cn_local 19
 SZSE:300760: mindray_founders{Li Xiting and Xu Hang (Mindray); CN} 50f
 SZSE:002714: qin_yinglin{Qin Yinglin and Qian Ying (Muyuan); CN} 54f
@@ -239,14 +237,13 @@ TSE:7532: yasuda{Takao Yasuda family; JP} 27f
 TSE:4768: otsuka_corp{Otsuka family (Otsuka Corporation); JP} 31f
 TSE:4716: =NYSE:ORCL 74
 KRX:373220: =KRX:051910 79
-KRX:009150: =KRX:005930 23.7
 KRX:068270: seo_jungjin{Seo Jung-jin; KR} 26f
 KRX:329180: =KRX:009540 70
 KRX:009540: =KRX:267250 35
 KRX:267250: chung_mj{Chung Mong-joon family (HD Hyundai); KR} 33f
 KRX:267260: =KRX:267250 37
 KRX:010120: =KRX:006260 48
-KRX:000810: =KRX:032830 15.4
+KRX:000810: =KRX:032830 15.4C
 KRX:011200: gov_kr 71
 KRX:138040: cho_meritz{Cho Jung-ho; KR} 51f
 KRX:003670: =KRX:005490 59.7
@@ -289,7 +286,7 @@ SGX:H78: =SGX:J36 53
 SGX:BS6: ren_yuanlin{Ren Yuanlin family; SG} 22f
 SGX:U96: temasek 49.5C
 PSE:ICT: razon{Enrique Razon; PH} 49f
-PSE:BDO: sy_fam 54f
+PSE:BDO: sy_fam 13f
 IDX:BREN: =IDX:BRPT 64.7
 IDX:BRPT: pangestu{Prajogo Pangestu; ID} 71f
 IDX:DCII: toto_sugiri{Otto Toto Sugiri; ID} 29.9f, salim 11
@@ -417,7 +414,7 @@ OSL:ORK: hagen_se{Stein Erik Hagen family; NO} 25f
 TSX:LUG: lundin 26f
 TSX:LUN: lundin 16f
 XETR:HNR1: =XETR:TLX 50.2
-XETR:HEN: henkel_fam{Henkel family; DE} -/62f
+XETR:HEN: henkel_fam{Henkel family; DE} 37/62f
 XETR:EBK: bw_state{State of Baden-Württemberg; DE; gov} 46.75, oew{OEW (Upper Swabian districts); DE; gov} 46.75
 XETR:SRT: sartorius_heirs{Heirs of Horst Sartorius; DE} -/52f, =NYSE:BIO -/38
 XETR:BEI: herz{Herz family (maxingvest); DE} 51f

@@ -25,7 +25,7 @@ on:
         default: auto
   push:
     branches: [main]
-    paths: ['template.html', 'build/**', 'data/**', 'fin/**', 'geo/**', 'pipeline/**', 'config/**', 'app/make-page.js', 'app/releases/**', '.github/workflows/refresh.yml']
+    paths: ['page/**', 'build/**', 'data/**', 'fin/**', 'geo/**', 'pipeline/**', 'config/**', 'app/make-page.js', 'app/releases/**', '.github/workflows/refresh.yml']
 
 permissions:
   contents: write

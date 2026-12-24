@@ -1,0 +1,156 @@
+<header class="top"><div class="top-in">
+  <button class="tback" id="tBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+  <button class="brand" data-place="home" aria-label="Ownership Atlas, home"><span class="mk" aria-hidden="true"><i class="k-fam"></i><i class="k-state"></i><i></i><i></i><i class="k-corp"></i><i></i><i></i><i></i><i class="k-fund"></i></span>Ownership Atlas</button>
+  <nav class="nav" id="nav" aria-label="Main places"><button data-place="home">Home</button><button data-place="owners">Owners</button><button data-place="companies">Companies</button><button data-place="explore">Explore</button><button data-place="news">News</button></nav>
+  <span class="tsp"></span>
+  <button class="tsearch" id="cmdBtn" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l4.6 4.6"/></svg><span>Company, brand or owner</span><kbd id="cmdKbd">Ctrl K</kbd></button>
+  <button class="tbtn only-ph" id="cmdBtn2" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6l5 5"/></svg></button>
+  <button class="tbtn" id="dockBtn" aria-controls="dock" aria-label="Today, settings and updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg><span class="dt-dot" id="dockBtnDot" hidden></span></button>
+</div></header>
+<div class="page" id="page">
+  <nav class="subnav" id="subnav" role="tablist" aria-label="Views" hidden></nav>
+  <div class="vhead" id="vhead" hidden></div>
+  <div class="yearbar" id="yearbar" hidden><span>Year</span><b id="yb">2026</b><input id="yearR" type="range" min="1900" max="2026" step="1" value="2026" aria-label="Year"><span class="stepb"><button data-yr="-1" aria-label="One year back">‹</button><button data-yr="1" aria-label="One year on">›</button></span><span class="fl" id="ybF" hidden></span></div>
+  <section class="panel" id="tab-home" hidden></section>
+  <section class="panel" id="tab-co" hidden></section>
+  <section class="panel" id="tab-rank" hidden></section>
+  <section class="panel" id="tab-countries" hidden></section>
+  <section class="panel" id="tab-empires" hidden></section>
+  <section class="panel" id="tab-power" hidden></section>
+  <section class="panel" id="tab-markets" hidden></section>
+  <section class="panel" id="tab-brands" hidden></section>
+  <section class="panel" id="tab-fin" hidden></section>
+  <section class="panel" id="tab-compare" hidden></section>
+  <section class="panel" id="tab-directory" hidden></section>
+  <section class="panel" id="tab-explore" hidden></section>
+  <section class="panel" id="tab-net" hidden>
+  <section class="instrument" id="instrument" aria-label="Ownership network">
+    <div class="toolbar" id="toolbar" role="toolbar" aria-label="Network filters">
+      <div class="grp tb-search">
+        <input id="search" class="ifield" type="search" data-ac="node" placeholder="Search any company or fund" aria-label="Find a company">
+        <button class="ibtn tb-toggle" id="tbToggle" aria-expanded="false" aria-controls="tbMore">Filters</button>
+      </div>
+      <div class="tb-more" id="tbMore">
+      <div class="grp">
+        <select id="fInd" class="ifield" aria-label="Industry"></select>
+        <select id="fRegion" class="ifield" aria-label="Region"></select>
+        <select id="fCc" class="ifield" aria-label="Country"></select>
+      </div>
+      <div class="grp" id="ownChips" aria-label="Ownership"></div>
+      <span class="spacer"></span>
+      <div class="grp">
+        <span class="lbl">Layout</span>
+        <div class="seg" id="layoutSeg">
+          <button data-v="group" aria-pressed="true" title="Cluster companies around the families, states and companies that ultimately control them">Owners</button>
+          <button data-v="ind" aria-pressed="false">Industries</button>
+          <button data-v="region" aria-pressed="false">Regions</button>
+          <button data-v="free" aria-pressed="false">Links</button>
+        </div>
+      </div>
+      <div class="grp">
+        <span class="lbl">Dot size</span>
+        <select id="fSize" class="ifield" aria-label="Dot size">
+          <option value="tier">Rough scale</option><option value="r">Revenue</option><option value="p">Profit or loss</option><option value="m">Market value</option><option value="c">Customers</option>
+        </select>
+      </div>
+      <div class="grp">
+        <button class="chip" id="tSmall" aria-pressed="false" title="Show every company with a recorded owner, not only the larger ones">Smaller companies</button>
+        <button class="chip" id="tGhost" aria-pressed="false" title="Keep merged, bankrupt and absorbed companies on the map as hollow outlines">Absorbed &amp; defunct</button>
+        <button class="chip" id="tFailed" aria-pressed="false" title="Show deals that were announced but blocked or abandoned">Failed deals</button>
+        <button class="chip" id="tFlow" aria-pressed="true" title="Animate money flowing from owner to owned">Money flow</button>
+        <button class="ibtn" id="resetAll">Reset</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <button class="playbtn" id="play" aria-label="Play the timeline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></button>
+      <div class="yearbox"><span class="yearbig num" id="yearBig">2026</span><span class="yearsub" id="yearSub">year shown</span></div>
+      <div class="track">
+        <svg id="histo" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <input id="year" type="range" min="1900" max="2026" step="1" value="2026" aria-label="Year">
+        <div class="ticks"><span>1900</span><span>1925</span><span>1950</span><span>1975</span><span>2000</span><span>2026</span></div>
+      </div>
+      <div class="tl-right">
+        <div class="seg" id="speedSeg" aria-label="Playback speed">
+          <button data-v="1" aria-pressed="true">1×</button><button data-v="2" aria-pressed="false">2×</button><button data-v="4" aria-pressed="false">4×</button>
+        </div>
+        <div class="stats-line" id="statsLine"></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="cwrap" id="cwrap">
+        <canvas id="net" role="img" aria-label="Animated network of ownership links between companies, banks, governments and funds. Use the directory below for a text version."></canvas>
+        <details class="ovl legend" id="legend">
+          <summary>How to read</summary>
+          <div class="row"><span class="g" style="background:var(--k-state)"></span>A state controls it</div>
+          <div class="row"><span class="g" style="background:var(--k-fam)"></span>A family or founder</div>
+          <div class="row"><span class="g" style="background:var(--k-corp)"></span>Another company</div>
+          <div class="row"><span class="g" style="background:var(--k-fund)"></span>An investment fund</div>
+          <div class="row"><span class="g" style="background:var(--i-line-3)"></span>No controlling owner</div>
+          <hr>
+          <div class="row"><span class="g" style="border:1.5px solid var(--i-ink-2)"></span>Square: a government</div>
+          <div class="row"><span class="g" style="border:1.5px solid var(--i-ink-2);transform:rotate(45deg) scale(.8)"></span>Diamond: an investor or family</div>
+          <div class="row"><span class="g" style="border:1.5px solid var(--i-ink-2);border-radius:50%"></span>Hollow: gone, or owner not recorded</div>
+          <hr>
+          <div class="row"><span class="ln"></span>Ownership link; thicker = bigger stake</div>
+          <div class="row"><span class="ln d"></span>Announced, not yet closed</div>
+          <div class="row"><span class="ln x"></span>Failed or blocked deal</div>
+          <div class="row" style="color:var(--i-muted)" id="sizeLegend">Dots flow from owner to owned. Size = rough scale.</div>
+        </details>
+        <div class="ovl caption" id="caption" hidden></div>
+        <div class="ovl peek" id="peek" hidden></div>
+        <div class="ovl nethint" id="netHint" role="status" hidden></div>
+        <div class="ovl ticker" id="ticker"></div>
+        <div class="ovl zoombar">
+          <button id="zin" aria-label="Zoom in">+</button>
+          <button id="zout" aria-label="Zoom out">−</button>
+          <button id="zfit" aria-label="Fit to view" title="Fit to view">⤢</button>
+          <button id="zfull" aria-label="Network full screen" aria-pressed="false" title="Full screen"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button id="zpng" aria-label="Save this view as an image" title="Save this view as an image"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="ovl tooltip" id="tip" hidden></div>
+      </div>
+      <aside class="side" id="side" aria-live="polite"></aside>
+    </div>
+  </section>
+  </section>
+  <section class="panel" id="tab-map" hidden></section>
+  <section class="panel" id="tab-paths" hidden></section>
+  <section class="panel" id="tab-deals" hidden></section>
+  <section class="panel" id="tab-stories" hidden></section>
+  <section class="panel" id="tab-fallen" hidden></section>
+  <section class="panel" id="tab-news" hidden></section>
+  <section class="panel" id="tab-method" hidden></section>
+</div>
+<footer id="foot"></footer>
+<div class="ctip" id="ctip" hidden></div>
+<div class="cmdk" id="cmdk" hidden><div class="cmdbox" role="dialog" aria-modal="true" aria-label="Search and commands">
+  <div class="cmdin"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <input id="cmdQ" type="text" autocomplete="off" spellcheck="false" placeholder="Company, brand, owner or country" aria-label="Search companies, brands, owners and commands" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list"><button class="cmdx" id="cmdX" type="button" aria-label="Close search">✕</button></div>
+  <div class="cmdlist" id="cmdList" role="listbox" aria-label="Results"></div>
+  <div class="cmdfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span>Type a year such as 2008 to jump the timeline</span></div>
+</div></div>
+<button class="docktab" id="dockTab" aria-controls="dock" aria-expanded="false" aria-label="Open the side tab: details, today and menu"><span class="dt-dot" id="dockDot" hidden></span><span class="dt-l">Details</span><span class="dt-c" aria-hidden="true">‹</span></button>
+<div class="dockscrim" id="dockScrim"></div>
+<aside class="dock" id="dock" aria-label="Side tab" tabindex="-1">
+  <div class="dockhead">
+    <div class="seg" id="dockSeg" role="tablist" aria-label="Side tab sections"><button role="tab" data-p="details" aria-selected="false">Details</button><button role="tab" data-p="today" aria-selected="true">Today</button><button role="tab" data-p="menu" aria-selected="false">Menu</button></div>
+    <button class="closex" id="dockX" aria-label="Close the side tab">›</button>
+  </div>
+  <div class="dockbody" id="dockBody">
+    <section class="dockpane" id="dockDetails" hidden></section>
+    <section class="dockpane side" id="dockToday"></section>
+    <section class="dockpane side" id="dockMenu" hidden></section>
+  </div>
+</aside>
+<nav class="bnav" id="bnav" aria-label="Main places"><button data-place="home"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button><button data-place="owners"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.6"/><rect x="3.6" y="15.6" width="4.8" height="4.8"/><rect x="9.6" y="15.6" width="4.8" height="4.8"/><rect x="15.6" y="15.6" width="4.8" height="4.8"/><path d="M12 8.2v7.4M6 15.6v-3.4h12v3.4"/></svg></span><span>Owners</span></button><button data-place="companies"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8.2l7-3.7V20M11 9.4l9 2.8V20M2.8 20h18.4M7.4 10.6v.1M7.4 14v.1M15.4 14.4v.1"/></svg></span><span>Companies</span></button><button data-place="explore"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="8" r="2.4"/><circle cx="11" cy="17.6" r="2.4"/><path d="M8.4 7.2l7.2.6M7 9.2l3 6.2M16.8 10.1l-4.4 5.5"/></svg></span><span>Explore</span></button><button data-place="news"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h12.5V19a1 1 0 0 0 1 1H6a2 2 0 0 1-2-2zM16.5 9.5H20V18a2 2 0 0 1-2 2M7.2 9h6M7.2 12.4h6M7.2 15.8h3.6"/></svg></span><span>News</span></button></nav>
+<div class="pick" id="pick" hidden><div class="pickbox" role="dialog" aria-modal="true" aria-labelledby="pickT" tabindex="-1">
+  <div class="pickhead"><h2 id="pickT"></h2><button data-act="pick-x" aria-label="Close">✕</button></div>
+  <input class="pickq" id="pickQ" type="search" placeholder="Type to narrow the list" aria-label="Narrow the list" autocomplete="off" spellcheck="false" hidden>
+  <div class="picklist" id="pickList" role="listbox" aria-labelledby="pickT"></div>
+</div></div>
+<div class="aclist" id="acList" role="listbox" aria-label="Suggestions" hidden></div>
+<div class="ntcs" id="notes" role="region" aria-label="Notices"></div>
+

@@ -1,0 +1,224 @@
+# Companies whose reported free float hides a controlling holder. Exchanges and data services count only one class of
+# shares (American founders with super-voting stock), or report 100% where nothing was filed (mainland China), so the
+# free-float rule in build/build.js would call them ownerless. Compiled December 2026 from what companies had published
+# by October 2026: controlling shareholders and "actual controllers" in China, proxy statements in the United States.
+# Same format as the other files.
+
+# ---- mainland China: the state and the provinces ----
+SSE:601179: gov_cn 52
+SSE:600372: gov_cn C
+SZSE:000066: gov_cn 39
+HKEX:1508: gov_cn 83
+SZSE:000021: gov_cn 34
+SSE:600378: gov_cn C
+SSE:600312: gov_cn 41
+SSE:601611: gov_cn 57
+SZSE:002222: gov_cn 22C
+HKEX:2386: gov_cn 67
+HKEX:696: gov_cn C
+SSE:688568: gov_cn C
+SSE:688563: gov_cn C
+SZSE:300024: gov_cn 22C
+SSE:600316: gov_cn C
+HKEX:1133: gov_cn 69
+SSE:600038: gov_cn C
+SZSE:000547: gov_cn C
+SZSE:000423: gov_cn C
+SZSE:002423: cofco 63
+SSE:688248: csg 61
+SSE:600511: =HKEX:1099 55
+SZSE:300620: cn_local 23C
+SZSE:000933: cn_local 30
+SZSE:300413: cn_local 56
+SZSE:000960: cn_local 43
+HKEX:576: cn_local 66
+SZSE:001257: cn_local C
+SSE:600348: cn_local 56
+SZSE:000158: cn_local C
+SSE:600301: cn_local C
+SZSE:000661: cn_local 19C
+SSE:600515: cn_local 25C
+SZSE:002152: cn_local 52
+SZSE:000628: cn_local 46
+SSE:600816: cn_local 50
+SZSE:301699: cn_local C
+SSE:600008: cn_local 46
+# ---- mainland China: companies owned by other companies ----
+SSE:688585: agibot{AgiBot; CN; pvu} 63
+SZSE:301217: =SZSE:000630 72
+SSE:603175: dynamic_tw{Dynamic Holding; TW; pvu} C
+SSE:600060: hisense_grp{Hisense Group Holdings; CN; pvu} 47
+SZSE:000921: hisense_grp 37
+SZSE:002129: =SZSE:000100 30
+SSE:600777: =SSE:900948 50.1
+SSE:600007: cwtc{China World Trade Center Ltd (Kerry and the Chinese state); CN; pvu} 81
+SSE:688778: =SSE:600549 50
+SSE:603929: =TWSE:6139 54
+# ---- mainland China: founders and families ----
+SZSE:300502: gao_guangrong{Gao Guangrong; CN} 7f
+SSE:603986: zhu_yiming{Zhu Yiming; CN} 7f
+SZSE:300604: zhao_yi{Zhao Yi and Xu Xin; CN} 28f
+SSE:688802: chen_weiliang{Chen Weiliang; CN} 11/21f
+SZSE:001232: jlc_founders{Yuan Jiangtao, Ding Hui and Ding Huixiang; CN} fC
+NYSE:YMM: zhang_hui{Peter Hui Zhang; CN} 12/77f
+SSE:688783: wang_dongsheng{Wang Dongsheng and partners (ESWIN); CN} 23f
+SZSE:300054: zhu_dinglong{Zhu Shuangquan and Zhu Shunquan; CN} 29f
+SZSE:002595: zhang_gongyun{Zhang Gongyun; CN} 30f
+SZSE:002709: xu_jinfu{Xu Jinfu; CN} 36f
+HKEX:2076: zhao_peng{Zhao Peng; CN} 15/71f
+SZSE:002064: you_xiaoping{You Xiaoping (Huafon Group); CN} 45f
+SZSE:002850: li_jianli{Li Jianli family; CN} 35f
+SZSE:300316: cao_qiu{Cao Jianwei and Qiu Minxiu; CN} 48f
+SSE:601216: du_jiangtao{Du Jiangtao; CN} 32f
+SSE:688188: bochu_founders{Tang Ye and co-founders (BOCHU); CN} 62f
+SSE:688781: gu_tie{Gu Tie; CN} fC
+SSE:688809: zhou_ming{Zhou Ming; CN} 37f
+SZSE:300037: qin_jiusan{Qin Jiusan and co-founders (Capchem); CN} 35f
+SSE:603459: ye_senran{Ye Senran; CN} fC
+SZSE:002409: shen_yoke{Shen family (Yoke Technology); CN} 44f
+NYSE:VIPS: eric_shen{Eric Shen; CN} 16/65f
+NYSE:TAL: zhang_bangxin{Zhang Bangxin; CN} 28/75f
+SSE:600460: silan_founders{Chen Xiangdong and co-founders (Silan); CN} 31f
+SZSE:002851: tong_yongsheng{Tong Yongsheng and Wang Ping; CN} 24f
+SSE:688099: amlogic_founders{John Zhong and Yeeping Chen; US} 22f
+SZSE:300285: zhang_xi{Zhang Xi; CN} 21f
+NASDAQ:ATAT: wang_haijun{Wang Haijun; CN} 19/69f
+HKEX:9626: chen_rui{Chen Rui; CN} 11/42f
+SSE:603298: qiu_jianping{Qiu Jianping; CN} 41f
+SZSE:002444: qiu_jianping 43f
+SZSE:300567: peng_qian{Peng Qian; CN} 25f
+SSE:603338: xu_shugen{Xu Shugen; CN} 46f
+SZSE:002831: wang_huajun{Wang Huajun and Wu Lanlan; CN} 60f
+SZSE:301511: ma_ke{Ma Ke; CN} 30f
+SZSE:301606: zhang_qingsen{Zhang Qingsen; CN} 46f
+SZSE:300122: jiang_rensheng{Jiang Rensheng family; CN} 54f
+SZSE:300347: ye_xiaoping{Ye Xiaoping and Cao Xiaochun; CN} 26f
+SSE:603979: wang_jchx{Wang Xiancheng family; CN} 38f
+SSE:603606: xia_chongyao{Xia Chongyao and Yuan Liyi; CN} 39f
+SZSE:300677: liu_fangyi{Liu Fangyi; CN} 37f
+SZSE:002223: wu_guangming{Wu Guangming family; CN} 42f
+SZSE:002244: qi_jinxing{Qi Jinxing; CN} 57f
+SZSE:002157: bao_hongxing{Bao Hongxing (Shuangbaotai); CN} 26f
+SSE:601155: wang_zhenhua{Wang Zhenhua; CN} 67f
+SZSE:002603: wu_yiling{Wu Yiling family; CN} 51f
+SZSE:300496: zhao_hongfei{Zhao Hongfei; CN} 27f
+SZSE:001246: cai_jianyong{Cai Jianyong; CN} 57f
+SSE:688300: li_xiaodong{Li Xiaodong; CN} 38f
+SSE:603355: ni_zugen{Ni Zugen; CN} 80f
+SSE:603301: lu_jianguo{Lu Jianguo and Shen Zhenfang; CN} 45f
+SZSE:300684: ye_lu{Ye Lu and Wu Xiaoning; CN} 43f
+SZSE:300438: xia_xinde{Xia Xinde; CN} 27f
+SZSE:002007: an_kang{An Kang family; CN} 40f
+SSE:688785: le_weiping{Le Weiping; CN} fC
+SZSE:300456: yang_yunchun{Yang Yunchun; CN} 24f
+SZSE:300503: tang_xiuqing{Tang Xiuqing; CN} 22f
+SZSE:300835: xiong_yonghong{Xiong Yonghong; CN} 28f
+SSE:688195: yu_hongrui{Yu Hongrui and Wang Qiping; CN} fC
+SZSE:300199: zeng_hybio{Zeng family (Hybio); CN} 22f
+SZSE:301171: zou_xiaowu{Zou Xiaowu; CN} 32f
+SZSE:300699: chen_guangwei{Chen Liang family (Guangwei); CN} 37f
+SSE:688449: fang_xiaoling{Fang Xiaoling; CN} fC
+SSE:600516: fang_wei{Fang Wei (Liaoning Fangda); CN} 40f
+
+# ---- United States: founders and families with more votes than shares, parents and funds ----
+NASDAQ:AFRM: levchin{Max Levchin; US} 8/30f
+NYSE:PINS: silbermann{Ben Silbermann; US} 4/34f
+NYSE:QXO: jacobs_brad{Brad Jacobs; US} 25f
+NYSE:ZETA: steinberg_zeta{David Steinberg; US} 14/57f
+NASDAQ:IESC: gendell{Jeffrey Gendell (Tontine); US} 53f
+NYSE:HESM: chevron 38C
+NYSE:LB: fivepoint{Five Point Infrastructure; US; fund} C
+NASDAQ:Z: zillow_founders{Rich Barton and Lloyd Frink; US} 5/43f
+NYSE:RNG: shmunis{Vlad Shmunis; US} 6/43f
+NYSE:PSN: parsons_esop{Parsons employees (ESOP); US} 52
+NYSE:JMKE: blackstone C
+NASDAQ:VSNT: roberts_b 1/33f
+NYSE:BROS: boersma{Travis Boersma; US} 27fC
+NYSE:BEPC: brookfield C
+NYSE:KVYO: bialecki{Andrew Bialecki; US} 35/50f
+NYSE:DOCS: tangney{Jeff Tangney; US} 28/74f
+NYSE:HGTY: hagerty_fam{Hagerty family; US} 51/67f
+NASDAQ:BLTE: lin_bioscience 45
+NASDAQ:RUSHA: rush_rusty{Rusty Rush; US} 10/42f
+NASDAQ:BGC: lutnick{Lutnick family (Cantor Fitzgerald); US} C
+NASDAQ:CAR: srs{SRS Investment Management; US; fund} 49
+NYSE:SPHR: dolan 23/72
+NYSE:DLB: dolby_fam{Dolby family; US} 36/84f
+NYSE:PL: planet_founders{Will Marshall and Robbie Schingler; US} 8/52f
+NYSE:PATH: dines{Daniel Dines; RO} 20/85f
+NYSE:EE: kaiser_gb C
+NYSE:GHC: graham_fam{Graham family; US} C
+NYSE:PAY: accel_kkr{Accel-KKR; US; fund} C
+NYSE:FHI: donahue{Donahue family; US} C
+NYSE:HHH: =NYSE:PS 47
+NASDAQ:APPN: calkins{Matt Calkins; US} 42/75f
+NYSE:VSH: zandman{Zandman family; US} 8/40f
+NASDAQ:TFSL: thirdfed{Third Federal Savings (mutual holding company); US} 81
+NYSE:TDS: carlson_tds{Carlson family (TDS Voting Trust); US} 11/56f
+NYSE:AD: =NYSE:TDS 82
+NASDAQ:BATRA: malone 7/46
+NASDAQ:GLXY: novogratz{Mike Novogratz; US} 50f
+NYSE:JOE: fairholme{Bruce Berkowitz (Fairholme); US} 33
+AMEX:SUNC: energytransfer C
+NYSE:UNF: croatti{Croatti family; US} 19/68f
+NASDAQ:LEGN: =HKEX:1548 47
+NASDAQ:PPLI: diller 8/42
+NYSE:HIMS: dudum{Andrew Dudum; US} 8/88f
+NYSE:RSI: bluhm{Neil Bluhm; US} fC
+NYSE:XXI: tether C
+NASDAQ:CARG: steinert{Langley Steinert; US} 15/43f
+NASDAQ:DAVE: wilk{Jason Wilk; US} 11/56f
+NASDAQ:VERX: westphal{Westphal family; US} 38/85f
+NYSE:TNET: atairos{Atairos; US; fund} 37
+NYSE:WRBY: warby_founders{Neil Blumenthal and Dave Gilboa; US} 8/45f
+NYSE:ANDG: andersen_partners{Andersen partners; US} C
+NASDAQ:SRAD: koerl{Carsten Koerl; CH} 31/81f
+NASDAQ:OCTV: schorling 22f
+
+# ---- the rest of the world ----
+TSX:EMP.A: sobey{Sobey family; CA} fC
+TSX:ACO.X: southern_fam{Southern family (Sentgraf); CA} fC
+TSX:CIGI: hennick{Jay Hennick; CA} 14/45f
+TSX:GRGD: lutfy{Andrew Lutfy; CA} fC
+TSX:DOO: beaudoin{Beaudoin family (Beaudier); CA} 31/49f
+TSX:TFPM: elliott 66
+TSX:SRU.UN: goldhar{Mitchell Goldhar; CA} 21/25f
+TWSE:1301: wang_fpg{Wang family (Formosa Plastics Group); TW} C
+TWSE:1303: wang_fpg C
+TWSE:1326: wang_fpg C
+TWSE:2615: chen_wanhai{Chen family (Wan Hai Lines); TW} C
+TWSE:1590: wang_airtac{Wang family (Airtac); TW} C
+NASDAQ:NBIS: volozh{Arkady Volozh; IL} 12/50f
+JSE:NPN: nasbel{Nasbel and Keeromstraat 30 (holders of the A shares); ZA} C
+JSE:REM: rupert_fam 8/43
+BCBA:GGAL: eba_holding{Escasany, Ayerza and Braun families (EBA Holding); AR} 17/51f
+BCBA:TECO2: cvh{Cablevisión Holding (founders of Grupo Clarín); AR} 39C, david_martinez{David Martínez (Fintech); MX} 40
+BCBA:TGSU2: ciesa{CIESA (Pampa Energía and partners); AR; pvu} 54
+EURONEXT:WDP: depauw{Jos De Pauw family; BE} 21f
+NASDAQ:LBTYA: malone 5/31
+NYSE:TNK: teekay{Teekay Corporation; BM; pvu} 31/55
+NASDAQ:XP: xp_control{Guilherme Benchimol and partners (XP Control); BR} 19/68f
+BMFBOVESPA:SAUD3: bradesco 91
+NYSE:PAGS: frias{Frias family (UOL); BR} 40/87f
+BVC:GRUPOAVAL: sarmiento_fam{Luis Carlos Sarmiento family; CO} 79f
+BVC:BHI: sarmiento_fam C
+BVC:PFDAVVNDA: cortes_bolivar{Cortés family (Grupo Bolívar); CO} C
+NYSE:STVN: stevanato{Stevanato family; IT} 78/95f
+BMV:KIMBER/A: kimberly 48
+NYSE:CPA: ciasa{Motta, Heilbron and Arias families (CIASA); PA} 26fC
+BVB:DIGI: teszari{Zoltán Teszári; RO} 60fC
+RUS:MTSS: yevtushenkov{Vladimir Yevtushenkov (Sistema); RU} 42fC
+RUS:UNAC: gov_ru C
+RUS:HYDR: gov_ru 62
+OMXSTO:NIBE_B: nibe_mgmt{NIBE founders and managers; SE} 21/46f
+OMXSTO:GETI_B: bennet 19/49f
+OMXSTO:AAK: schorling 30
+OMXSTO:MCOV_B: jochnick{af Jochnick family; SE} fC
+OMXSTO:PNDX_B: eiendomsspar{Eiendomsspar and the Sundt family; NO} fC
+NASDAQ:JOYY: li_xueling{David Li Xueling; SG} 22/74f
+SGX:5E2: temasek 36
+BIST:ISBTR: isbank_fund{İşbank employees' pension fund; TR; fund} 37, ataturk_shares{Atatürk's shares, held by the CHP; TR} 28
+HOSE:VJC: nguyen_thao{Nguyen Thi Phuong Thao; VN} 45f
+HOSE:GVR: gov_vn 97
+HOSE:MSN: nguyen_quang{Nguyen Dang Quang; VN} 45f
+HOSE:TCX: =HOSE:TCB 80

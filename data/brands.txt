@@ -146,7 +146,7 @@ jd | JD.com; MediaMarkt; Saturn electronics
 =NASDAQ:EXPE | Expedia; Hotels.com; Vrbo; Trivago; Orbitz; Travelocity; Hotwire
 "Trip.com" | Trip.com; Ctrip; Skyscanner; Qunar
 makemytrip | MakeMyTrip; Goibibo; redBus
-"Uber" | Uber Eats; Postmates; Careem rides; Getir; Drizly
+"Uber" | Uber Eats; Postmates; Careem rides; Getir
 =NASDAQ:DASH | DoorDash; Wolt; Deliveroo
 "Delivery Hero" | Foodpanda; Talabat; Glovo; Baemin; PedidosYa; Yemeksepeti
 prosus | PayU; iFood; OLX; Just Eat; Takeaway.com; Lieferando; Stack Overflow
@@ -314,7 +314,7 @@ koc | Beko; Grundig; Hotpoint (Europe); Arçelik; Tofaş
 ~Amara Raja (Galla family) | Amaron
 =NYSE:SWK | DeWalt; Stanley tools; Black+Decker; Craftsman; Cub Cadet
 =HKEX:669 | Milwaukee Tool; Ryobi power tools; Hoover (US); Dirt Devil; Vax
-"Bharti Airtel" | Airtel; Airtel Payments Bank; Wynk; Airtel Africa
+"Bharti Airtel" | Airtel; Airtel Payments Bank; Airtel Africa
 "Vodafone Idea" | Vi
 "Deutsche Telekom" | T-Mobile; Magenta; Telekom; Sprint (via T-Mobile US)
 "Verizon" | TracFone; Visible; Frontier internet; Fios

@@ -42,6 +42,7 @@ function curatedOwners({dir, ids, nodesRaw, links, ext, amap, countries, stateOf
     if ((m[1][0] === '"') !== named) continue;
     const t = named ? byName(m[1]) : symId(m[1]);
     if (!t) { missing.push(m[1]); continue; }                     // not on the market list (any more)
+    if (named) for (let i = links.length - 1; i >= 0; i--) if (links[i][1] === t && links[i][7] === 'Wikidata') { pairs.delete(links[i][0] + '>' + t); links.splice(i, 1); }   // a line written here replaces what Wikidata says
     for (const part of m[2].split(/,\s*(?![^{]*\})(?=[=%a-z"])/)) {
       const o = /^(=[A-Z]+:[^\s{]+|%[A-Z]{2}|"[^"]+"|[a-z][a-z0-9_]*)(?:\{[^}]*\})?\s*(.*)$/.exec(part.trim());
       const st = o && /^(-|\d+(?:\.\d+)?)?(?:\/(\d+(?:\.\d+)?))?([fC]*)$/.exec(o[2].trim());

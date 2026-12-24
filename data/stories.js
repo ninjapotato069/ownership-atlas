@@ -53,7 +53,7 @@ module.exports = [
  {y:2008,cap:"2008: Tata Motors buys Jaguar Land Rover from Ford for $2.3B, in the middle of the financial crisis.",focus:["tata_motors","jlr","ford"]},
  {y:2018,cap:"2016–21: Cyrus Mistry is removed as chairman, setting off a court battle with the Shapoorji Pallonji family (18.4%). Tata Steel buys Bhushan Steel through insolvency (2018).",focus:["tata_trusts","sp_group","tata_sons","tata_steel","bhushan"]},
  {y:2022,cap:"2022: Air India returns to Tata for ₹18,000 crore. Vistara merges into it in 2024 and Singapore Airlines takes 25.1%.",focus:["tata_sons","air_india","vistara","sia","gov_in"]},
- {y:2026,cap:"2025–26: Tata Capital lists (October 2025) and Tata Motors moves to buy Iveco (€3.8B), its largest deal since JLR.",focus:["tata_motors","iveco","exor","tata_capital","tata_sons"]}
+ {y:2026,cap:"2025–26: Tata Capital lists (October 2025) and Tata Motors buys Iveco (€3.8B), its largest deal since JLR.",focus:["tata_motors","iveco","exor","tata_capital","tata_sons"]}
 ]},
 {id:"indiastate",title:"India's state: nationalise, then sell",blurb:"From the nationalisations of the 1950s–70s to strategic sales, rescues and the IDBI Bank deal.",steps:[
  {y:1956,cap:"1956: 245 private life insurers are nationalised into LIC.",focus:["lic","gov_in"]},

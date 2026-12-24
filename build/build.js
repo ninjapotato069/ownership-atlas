@@ -62,6 +62,7 @@ const LIVE = path.join(__dirname, '..', 'live');
 const readLive = f => { const p = path.join(LIVE, f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; };
 const universe = (readLive('universe.json') || {}).members || {};
 const wd = Object.assign({companies:{}, orgs:{}, rels:[]}, readLive('wikidata.json') || {});
+for (const o of [...Object.values(wd.companies), ...Object.values(wd.orgs)]) if (o.l) o.l = o.l.replace(/\s+/g, ' ').trim();      // labels with non-breaking spaces
 const IMAP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'industries.json'), 'utf8'));
 const AMAP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'atlas_map.json'), 'utf8'));
 const amap = AMAP.symbols, qmap = AMAP.wikidata || {};
@@ -70,7 +71,7 @@ const {curatedOwners, widelyHeld, managerHoldings} = require('./owners');
 let markets = readLive('markets.json');
 // A listing mapped to a hand-built entity after the pipeline had added it as a company of its own: one entity again.
 // ... and second lines of a company under another name (pipeline/markets.py merges them from the next refresh on).
-const EXTRA = new Set(['TSX:QSP.UN', 'HKEX:3986', 'SIX:UHRN', 'JSE:SOLBE1', 'HKEX:2985']);
+const EXTRA = new Set(['ASX:RIO', 'TSX:TPX.A', 'TSX:QSP.UN', 'HKEX:3986', 'SIX:UHRN', 'JSE:SOLBE1', 'HKEX:2985']);
 for (const k of EXTRA) delete universe[k];
 // foreign receipts and order-book lines that were left behind when a company was bought and delisted
 if (markets && Array.isArray(markets.rows)) { const si = markets.cols.indexOf('s'), on = new Set(markets.rows.map(r => r[si])); for (const k of Object.keys(universe)) if (!on.has(k) && /^(?:BMFBOVESPA:\w+3[2-9]|LSE:0\w{3}|LSIN:|NEO:|DUS:|FWB:|SWB:|TRADEGATE:|MUN:|HAM:|HAN:|GETTEX:)/.test(k)) delete universe[k]; }
@@ -78,6 +79,12 @@ if (markets && Array.isArray(markets.rows)) { const si = markets.cols.indexOf('s
 const remap = r => { const id = amap[r]; return id && ids.has(id) ? id : null; };
 if (markets && Array.isArray(markets.rows)) { const si = markets.cols.indexOf('s'), ai = markets.cols.indexOf('a'); for (const r of markets.rows) { const id = remap(r[si]); if (id) r[ai] = id; } }
 const YNOW = new Date().getUTCFullYear();
+// The free float says who does not hold a company only where every class of shares and every large holder is counted.
+// Compared in December 2026 with the companies whose owners are recorded: where more than 80% was reported as free,
+// 85 to 100% indeed had no controlling owner in these countries, but only 28% in mainland China. A high figure from
+// anywhere else, or for a company named in config/owner_fixes.json, is left out.
+const FLOAT_OK = new Set('US CA GB IE FR NL DE CH JP TW AU NZ IL ZA FI'.split(' ')), noFloat = new Set(FIX.float_no || []);
+if (markets && Array.isArray(markets.rows) && markets.cols.includes('ff')) { const [si, ci, fi] = ['s', 'cc', 'ff'].map(k => markets.cols.indexOf(k)); for (const r of markets.rows) if (r[fi] > 80 && (!FLOAT_OK.has(r[ci]) || noFloat.has(r[si]))) r[fi] = null; }
 const ext = {};
 const DROP = new Set('the inc incorporated corp corporation co company cos ltd limited llc lp plc sa sab de cv nv bv se spa ag kgaa ab publ asa oyj as bhd berhad tbk pt pcl public jsc pjsc ojsc kk class cl adr ads gdr reg registered share shares ord ordinary pref preferred non voting unitary unit units holding holdings group grp temp com a b c h n and of'.split(' '));
 const GENERIC = new Set('bank banking china chinese india indian national international global energy power oil gas industries industrial insurance life financial finance capital investment investments corporation general united american japan japanese korea korean technology technologies electric electronics services resources mining development commercial securities telecom communications pharmaceutical pharmaceuticals real estate properties property construction engineering systems solutions foods food chemical chemicals materials enterprises trading new first'.split(' '));
@@ -191,6 +198,7 @@ for (const [q, o] of Object.entries(wd.orgs)) { const id = FIX.same_names[o.l]; 
 const used = new Set(wd.rels.filter(r => qToId.has(r.t) || wd.orgs[r.t]).map(r => r.s));
 for (let pass = 0; pass < 3; pass++) for (const [q, o] of Object.entries(wd.orgs)) {   // repeated: owners of owners
   if (qToId.has(q) || !used.has(q)) continue;
+  { const same = FIX.same_names[o.l]; if (same && same[0] !== '%') { if (ids.has(same)) { qToId.set(q, same); continue; } if (pass < 2) continue; } }   // another name of an owner that may still be coming
   const kind = kindQ.get(q);
   if (kind === 'skip' || ended(o)) continue;
   if (!wd.rels.some(r => r.s === q && qToId.has(r.t))) continue;
@@ -216,25 +224,40 @@ for (const r of wd.rels) {
   if (r.p != null && (m.p == null || r.p > m.p)) m.p = r.p;
   if (r.y && (!m.y || r.y < m.y)) m.y = r.y;
 }
-const pairs = new Set(links.map(l => l[0] + '>' + l[1]));
+const pairs = new Set(links.map(l => l[0] + '>' + l[1])), DROP_PAIRS = new Set((FIX.drop_pairs || []).map(x => x.replace(/\s+/g, ''))), control = (r, p) => r.k === 'parent' && (p == null || p > 50);
+const floatOf = new Map(), doubted = [], MANAGERS = /^(Vanguard|BlackRock|State Street|Fidelity|Norges Bank Investment|Capital Group|T\. Rowe Price|Dimensional|Geode|MFS Investment|Invesco|Amundi|UBS Asset|JP ?Morgan Asset|Artisan Partners|Baillie Gifford|Wellington Management)/i;
+if (markets && markets.cols.includes('ff')) { const ai = markets.cols.indexOf('a'), fi = markets.cols.indexOf('ff'); for (const r of markets.rows) if (r[fi] != null) floatOf.set(r[ai], r[fi]); }
+// Hand-built companies that already have an owner: Wikidata would only repeat the stake through a holding company.
+const handOwned = new Set(links.filter(l => !l[3] && l[5] !== 'inv' && l[8] !== 'X' && l[8] !== 'P' && !ext[l[1]]).map(l => l[1]));
 let wdLinks = 0, undated = 0;
 for (const r of relBy.values()) {
   const s = qToId.get(r.s), t = qToId.get(r.t);
-  if (!s || !t || s === t || curatedFor.has(t) || kindQ.get(r.s) === 'skip' || (!ext[s] && !ext[t]) || pairs.has(s + '>' + t) || pairs.has(t + '>' + s)) continue;
+  if (DROP_PAIRS.has(r.s + '>' + r.t)) continue;
+  if (!s || !t || s === t || curatedFor.has(t) || handOwned.has(t) || kindQ.get(r.s) === 'skip' || (!ext[s] && !ext[t]) || pairs.has(s + '>' + t) || pairs.has(t + '>' + s)) continue;
   const S = ids.get(s), T = ids.get(t), p = r.p != null ? Math.round(r.p * 100) / 100 : null;
   if (S[6] || T[6]) continue;                                   // a hand-built entity that no longer exists
   if (p != null && p < 10) continue;                            // small holdings
   if (r.k === 'owner' && p == null && typeOf(S) !== 'gov') continue;   // undisclosed holdings count only for a state
-  const parent = r.k === 'parent', control = parent && (p == null || p > 50);
+  // A free float that leaves no room for the claim: a parent without a stake where three quarters trade freely, or a
+  // stake far above what is held closely. Wikidata keeps former parents and trading-group ties for years.
+  const ffT = floatOf.get(t);
+  if (ffT != null && r.k === 'parent' && p == null && ffT >= 75) { doubted.push(S[1] + ' > ' + T[1]); continue; }
+  if (MANAGERS.test(S[1]) && !control(r, p)) { doubted.push(S[1] + ' ' + p + '% > ' + T[1]); continue; }                 // fund managers' holdings move every quarter: see data/holders_*.txt
+  const parent = r.k === 'parent', ctl = control(r, p);
   // With a start date it is an event of that year: control bought, or a stake taken. Without one the link is
   // shown in the current year only, marked "year unknown" (the 11th field) and not counted as a deal.
   const dated = r.y && r.y >= S[5] && r.y >= T[5] && r.y <= YNOW;
-  const kind = parent ? (dated ? (control ? 'acq' : 'stk') : 'fnd') : 'stk';
-  const l = [s, t, dated ? r.y : YNOW, 0, p, kind, null, 'Wikidata', '', control ? 'C' : null];
+  const kind = parent ? (dated ? (ctl ? 'acq' : 'stk') : 'fnd') : 'stk';
+  const l = [s, t, dated ? r.y : YNOW, 0, p, kind, null, 'Wikidata', '', ctl ? 'C' : null];
   if (!dated) { l.push(1); undated++; }
   links.push(l); pairs.add(s + '>' + t); wdLinks++;
 }
 parentOwners();
+if (doubted.length) console.log(`owners from Wikidata that the free float contradicts: ${doubted.length} left out` + (process.env.VERBOSE ? ': ' + doubted.join('; ') : ''));
+// Legal forms say nothing here: "Randstad N.V." is Randstad. They stay where the short name is taken or would mean another company.
+const FORM = /(?:,?\s+(?:(?:Public\s+)?(?:Company|Co\.?),?\s*(?:Ltd\.?|Limited)|Ltd\.?|Limited|Inc\.?|PLC|Plc|plc|N\.?V\.?|S\.?A\.?|SE|AG(?:\s*&\s*Co\.?\s*KGaA)?|KGaA|A\/S|ASA|AS|A\.\s?[SŞ]\.?|AB|Oyj|Abp|PCL\.?|Bhd\.?|Berhad|Tbk\.?|P\.?J\.?S\.?C\.?|K\.\s?S\.\s?C\.?P?\.?|Q\.?\s?P\.?\s?S\.?\s?C\.?|B\.S\.C\.?|S\.\s?p\.\s?A\.?|SpA|S\.?\s?A\.?\s?B?\.?\s+(?:de\s+)?C\.?\s?V\.?|L\.?P\.?|LLC|Llc|SAA|S\.A\. E\.s\.p))+$/;
+{ const taken = new Set(nodesRaw.map(n => n[1])), keep = new Set([...(FIX.keep_form || []), ...Object.values(FIX.rename)]);
+  for (const n of nodesRaw) { if (!ext[n[0]] || keep.has(n[1])) continue; const x = n[1].replace(FORM, '').replace(/[\s,]+$/, ''); if (x.length > 1 && x !== n[1] && !taken.has(x)) { taken.add(x); n[1] = x; } } }
 // a company the state controls is a public-sector company
 for (const l of links) { const T = ids.get(l[1]); if (ext[l[1]] && T[4] === 'pvt' && typeOf(ids.get(l[0])) === 'gov' && (l[9] === 'C' || l[4] > 50)) T[4] = 'psu'; }
 // widely held companies, and what the largest fund managers hold
@@ -243,8 +266,8 @@ for (const l of links) if (l[8] === '' && !l[3] && (l[9] === 'C' || (l[4] || 0) 
 const NBIM = {nvidia:1.28, apple:1.24, alphabet:1.17, microsoft:1.27, tsmc:1.70, amazon:1.24, broadcom:1.30, samsung:1.88, asml:2.32, skhynix:1.44, meta:1.19, micron:1.25, tesla:1.00, lilly:1.16, amd:1.30, berkshire:0.59, jpm:1.34};
 for (const id of Object.keys(NBIM)) if (!ids.has(id)) console.log('  nbim: no entity ' + id);
 const holdings = managerHoldings({file: path.join(DATA_DIR, 'holders_2026q3.txt'), nbim: NBIM, ids, ext, amap, markets});
-// More about a company from Wikidata, shown on its page: what it owns, who founded and runs it, smaller holders.
-// {id: {s: [name | [name, id], ...], f: [founder, ...], c: [chief executive, since], h: [[holder, %, year | null], ...]}}
+// More about a company from Wikidata, shown on its page: what it owns, who founded it, smaller holders.
+// {id: {s: [name | [name, id], ...], f: [founder, ...], h: [[holder, %, year | null], ...]}}
 const more = {};
 {
   const byPlain = new Map();
@@ -261,7 +284,7 @@ const more = {};
       if (t && (ownedBy.get(id) || new Set()).has(t)) continue;                                       // recorded the wrong way round
       list.push(t && t !== id ? [name, t] : name);
     }
-    put(q, 's', list); put(q, 'f', x.fo); put(q, 'c', x.ceo);
+    put(q, 's', list); put(q, 'f', x.fo);                        // chief executives are left out: too many are out of date there
   }
   for (const [q, hs] of Object.entries(wd.minor || {})) { const id = qToId.get(q), own = ownedBy.get(id) || new Set(); put(q, 'h', hs.filter(h => !own.has(byPlain.get(norm(h[0]).join(' ')))).slice(0, 6)); }
 }
@@ -436,8 +459,10 @@ const DATA = {
   geo,
 };
 const json = JSON.stringify(DATA);
-const tpl = fs.readFileSync(path.join(__dirname, '..', 'template.html'), 'utf8');
-if (!tpl.includes('/*__DATA__*/')) { console.error('template placeholder missing'); process.exit(1); }
+// The page is kept in parts (page/): frame and styles, the drawing code, the views, the navigation.
+const part = f => fs.readFileSync(path.join(__dirname, '..', 'page', f), 'utf8');
+const tpl = part('head.html') + '<style>\n' + part('base.css').replace('/*__THEMES__*/', () => part('themes.css')) + part('components.css') + part('views.css') + '</style>\n\n' + part('body.html')
+  + '\n<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>\n<script>\n/*__DATA__*/\n/*__ENGINE__*/\n' + part('core.js') + part('views.js') + part('shell.js') + '}\n' + part('boot.js') + '</script>\n';
 const engine = fs.readFileSync(path.join(__dirname, 'engine.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?$/, '\n');
 if (!tpl.includes('/*__ENGINE__*/')) { console.error('engine placeholder missing'); process.exit(1); }
 const out = tpl.replace('/*__DATA__*/', () => 'const DATA = ' + json.replace(/<\/script/gi, '<\\/script') + ';').replace('/*__ENGINE__*/', () => engine);

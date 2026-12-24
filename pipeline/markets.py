@@ -381,7 +381,7 @@ FOREIGN_LINE = re.compile(r'^(?:BMFBOVESPA:\w+3[2-9]|LSE:0\w{3}|LSIN:|NEO:|DUS:|
 
 
 # Second lines of a company that the rules below cannot see, because the name differs.
-EXTRA_LINES = {'TSX:QSP.UN': 'NYSE:QSR', 'HKEX:3986': 'SSE:603986', 'SIX:UHRN': 'SIX:UHR', 'JSE:SOLBE1': 'JSE:SOL', 'HKEX:2985': 'HKEX:241'}
+EXTRA_LINES = {'ASX:RIO': 'LSE:RIO', 'TSX:TPX.A': 'NYSE:TAP', 'TSX:TPX.B': 'NYSE:TAP', 'TSX:QSP.UN': 'NYSE:QSR', 'HKEX:3986': 'SSE:603986', 'SIX:UHRN': 'SIX:UHR', 'JSE:SOLBE1': 'JSE:SOL', 'HKEX:2985': 'HKEX:241'}
 
 
 def dedupe(rows, amap=None):

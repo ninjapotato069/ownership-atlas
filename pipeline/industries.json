@@ -1,5 +1,5 @@
 {
- "about": "Screener industry and sector -> atlas industry code (see IND in template.html).",
+ "about": "Screener industry and sector -> atlas industry code (see IND in page/core.js).",
  "industry": {
   "Advertising/Marketing Services": "prof",
   "Aerospace & Defense": "aero",

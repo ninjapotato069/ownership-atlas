@@ -1,10 +1,11 @@
 # Global Ownership Atlas
 
-Who owns and who controls the world's companies, from 1900 to today: governments, families, funds and companies linked by their stakes, takeovers, bailouts and mergers. One page works as a website and inside the Android app.
+Who owns and who controls the world's companies, from 1900 to today: governments, families, funds and companies linked by their stakes, takeovers, bailouts and mergers. Look up a company, a brand or an owner and the first line is the answer: who controls it, and with how much. One page works as a website and inside the Android app.
 
 - **Web app:** https://ninjapotato069.github.io/ownership-atlas/
 - **Android app:** the newest APK is at https://ninjapotato069.github.io/ownership-atlas/app/ (file named in [`app/releases/latest.json`](app/releases/latest.json)). Download it on the phone and open it. Installing over an older version keeps your settings. From 1.8 on, the app updates its own pages, so new features arrive without a reinstall. From 1.9 on, it also downloads a newer app by itself and offers a one-tap **Install** (Android asks once to allow installs from the app, then to confirm).
-- **On a phone:** a bottom bar (Atlas, News, Markets, Search, More), a side tab on the right edge (Details of the selected company, Today's status and biggest moves, Menu), lists drawn by the page instead of system drop-downs, suggestions under every search field, and notices that stack above the bar and stay until answered when they need an answer. One finger scrolls the page over the network; pinch (or full screen) to move inside it.
+- **On a phone:** a bottom bar (Home, Owners, Companies, Explore, News), search at the top of every screen, and a side tab on the right edge (details, today's status and biggest moves, menu). One finger scrolls the page over the network; pinch (or full screen) to move inside it.
+- **Colours** mean one thing everywhere: whose hands a company is in. Red a state, blue a family, founder or foundation, green another company, ochre an investment fund, grey nobody, an outline not recorded. A company is drawn as a hundred squares, one per percent of its shares.
 
 ## How it stays up to date
 
@@ -24,7 +25,7 @@ Who owns and who controls the world's companies, from 1900 to today: governments
    - market headlines.
 
    Headlines come from Google News search feeds (Bing News as a fallback): the headline, source, time and link only.
-4. **`build/build.js`** merges the hand-built atlas with this automatic layer and writes the page and `data.json`. Hand-built entities and links always win.
+4. **`build/build.js`** merges the hand-built atlas, the reviewed owners in `data/owners/` and this automatic layer, and writes the page and `data.json`. Hand-built entities and links always win, then the reviewed owners, then Wikidata.
 5. The result is published to the `gh-pages` branch, which GitHub Pages serves. That branch keeps a single commit.
 
 The Android app downloads `data.json` when it opens, when it comes back to the screen (at most every 20 minutes), and about once a day in the background. It also checks `app/page.json`: when the page's code changed (and this app can run it), it downloads `app/page.html`, checks its SHA-256 and shows it instead of the page built into the app. A downloaded page that does not start is set aside and the built-in page comes back. `app/make-page.js` builds that page; raise `MIN_CODE` there when a page needs a newer app.
@@ -38,8 +39,10 @@ A push to `main` rebuilds and republishes the site straight away. The *Refresh t
 | Path | What it holds |
 |---|---|
 | `data/` | The hand-built atlas: entities (`nodesN.js`), links (`linksN.js`), stories, countries, cities, headquarters |
+| `data/owners/` | Who controls about 1,500 more listed companies, and which are known to have no controlling owner ([format](data/owners/README.md)) |
+| `data/brands.txt`, `data/holders_*.txt` | Brands by owner; what the largest fund managers hold |
 | `fin/` | Financial figures for the hand-built entities |
-| `template.html` | The page: charts, network, maps and the Markets tab |
+| `page/` | The page: `head.html`, `body.html`, the styles (`base.css` holds the colours), `core.js` (data, network, maps, charts), `views.js` (home, profiles, lists, countries, brands, news), `shell.js` (navigation, addresses, search) and `boot.js` |
 | `build/` | `build.js` (validate and inline everything) and `engine.js` (who controls whom) |
 | `pipeline/` | Daily market list, Wikidata lookups, news, industry mapping, extra site files |
 | `config/atlas_map.json` | Which stock listing is which hand-built entity |
