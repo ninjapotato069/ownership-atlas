@@ -1,0 +1,111 @@
+# ---- United States: controlling holders and large blocks ----
+NYSE:CVNA: garcia{Garcia family (Carvana); US} fC
+NASDAQ:CTAS: farmer{Farmer family (Cintas); US} 14f
+NYSE:BAM: =TSX:BN 73
+NYSE:EPD: duncan{Duncan family (EPCO); US} 32fC
+NYSE:RSG: cascade{Cascade Investment (Bill Gates); US; fund} 35
+NASDAQ:DASH: xu_tony{Tony Xu and DoorDash founders; US} fC
+NYSE:KMI: kinder{Richard Kinder; US} 11f
+NASDAQ:HOOD: tenev{Vlad Tenev and Baiju Bhatt; US} fC
+NYSE:PSA: hughes{Hughes family (Public Storage); US} 10f
+NYSE:MPLX: =NYSE:MPC 64
+NYSE:UI: pera{Robert Pera; US} 93f
+NASDAQ:ZS: chaudhry{Jay Chaudhry family; US} 36f
+NYSE:LYV: =NASDAQ:LLYVA 30
+NASDAQ:LLYVA: malone 8/48f
+NYSE:XYZ: dorsey{Jack Dorsey; US} 8/44f
+NYSE:RKT: gilbert{Dan Gilbert (Rock Holdings); US} fC
+NYSE:EL: lauder{Lauder family; US} 35/84f
+NASDAQ:FOX: murdoch{Lachlan Murdoch (Murdoch family trust); US} -/36f
+NASDAQ:NWS: murdoch -/33f
+NYSE:HSY: hershey_trust{Hershey Trust; US} 28/80f
+NASDAQ:EXPE: diller{Barry Diller; US} 4/30f
+NYSE:VG: vg_partners{Mike Sabel and Bob Pender (Venture Global); US} 83/97f
+NASDAQ:TW: =LSE:LSEG 45/51C
+NYSE:CQP: =NYSE:LNG 49C
+NYSE:WRB: berkley{Berkley family; US} 20f, =TSE:8725 15
+NYSE:RL: lauren{Ralph Lauren family; US} 35/84f
+NYSE:RDDT: newhouse{Newhouse family (Advance); US} 23/33
+NYSE:LVS: adelson{Adelson family; US} 56f
+NYSE:L: tisch{Tisch family; US} 15f
+NASDAQ:SYM: cohen_rick{Rick Cohen (C&S); US} fC
+NASDAQ:SMMT: duggan{Robert Duggan; US} 55f
+NYSE:ROL: rollins_fam{Rollins family; US} 38f
+NASDAQ:MEDP: troendle{August Troendle; US} 18f
+NYSE:WES: =NYSE:OXY 41C
+NYSE:H: pritzker{Pritzker family; US} 54/88f
+NASDAQ:SMCI: liang{Charles Liang; US} 11f
+NYSE:ULS: ul_standards{UL Standards & Engagement; US} 62/94C
+NYSE:BEN: johnson_franklin{Johnson family (Franklin Templeton); US} 37f
+NASDAQ:SAIL: thomabravo{Thoma Bravo; US; fund} 86
+NASDAQ:LAMR: reilly{Reilly family (Lamar); US} 15/62f
+NYSE:PS: ackman{Bill Ackman; US} fC
+NASDAQ:QNT: honeywell C
+NYSE:OWL: blueowl_partners{Blue Owl's founding partners; US} fC
+NYSE:LEN: miller_lennar{Stuart Miller family; US} 8/36f
+NASDAQ:COKE: harrison{J. Frank Harrison family; US} fC
+NASDAQ:SIRI: berkshire 37
+NYSE:PAG: penske{Penske Corporation; US; pvu} 52f, =TSE:8031 20
+NYSE:CRBG: nipponlife 21
+NASDAQ:VNOM: =NASDAQ:FANG 43C
+NASDAQ:TEM: lefkofsky{Eric Lefkofsky; US} fC
+NYSE:W: wayfair_founders{Niraj Shah and Steve Conine; US} 18/72f
+NYSE:AFG: lindner{Lindner family; US} 16f
+NYSE:BF.A: brown_family{Brown family (Brown-Forman); US} 50/67f
+NYSE:NYT: sulzberger{Ochs-Sulzberger family; US} fC
+NYSE:UHS: miller_uhs{Miller family (Universal Health); US} fC
+NYSE:MSGK: dolan{Dolan family; US} fC
+NYSE:SNAP: spiegel{Evan Spiegel and Bobby Murphy; US} fC
+NASDAQ:ERIE: hirt{Hagen family (H.O. Hirt trusts); US} -/76f
+NYSE:RYAN: ryan_pat{Patrick Ryan family; US} fC
+NASDAQ:BSY: bentley_fam{Bentley family (Bentley Systems); US} fC
+NASDAQ:GSAT: thermo_monroe{James Monroe III (Thermo); US} 57f
+NYSE:PAYC: richison{Chad Richison; US} 11f
+NYSE:CHWY: bc_partners{BC Partners; GB; fund} C
+NYSE:GMED: paul_david{David Paul; US} 16fC
+NYSE:DKS: stack{Stack family (Dick's); US} -/50f
+NYSE:GME: cohen_ryan{Ryan Cohen; US} 9
+NYSE:HRL: hormel_found{Hormel Foundation; US} 47f
+NYSE:BIO: schwartz_biorad{Schwartz family (Bio-Rad); US} 17fC
+NYSE:UHAL: shoen{Shoen family; US} fC
+NASDAQ:BRKR: laukien{Frank Laukien; US} 26f
+NASDAQ:CELH: pepsico 11
+NASDAQ:DKNG: robins{Jason Robins; US} fC
+NASDAQ:MORN: mansueto{Joe Mansueto; US} 36f
+NYSE:MGM: iac{IAC (Barry Diller); US; pvu} 24
+NYSE:LEVI: haas{Haas family; US} 60/90f
+NASDAQ:WYNN: fertitta{Tilman Fertitta; US} 13
+NASDAQ:DUOL: vonahn{Luis von Ahn and Severin Hacker; US} fC
+NASDAQ:CBC: cook_central{Cook family (Central Bancompany); US} fC
+NYSE:VIRT: viola{Vincent Viola; US} fC
+NASDAQ:AMRX: patel_amneal{Patel families (Amneal); US} 44f
+NASDAQ:AMKR: kim_amkor{Kim family (Amkor); US} 52f
+NYSE:YOU: seidman{Caryn Seidman Becker; US} fC
+NASDAQ:TTD: green_jeff{Jeff Green; US} 9/48f
+NYSE:MP: gov_us 15
+NYSE:OSCR: thrive C
+NASDAQ:IMVT: =NASDAQ:ROIV 55
+NYSE:WLK: chao{Chao family; US} 72f
+NASDAQ:BOKF: kaiser_gb{George Kaiser; US} 56f
+NYSE:TAP: molson_coors{Molson and Coors families; US} fC
+NYSE:GAP: fisher{Fisher family (Gap); US} 43f
+NYSE:AGCO: tafe{TAFE (Amalgamations Group); IN; pvu} 16
+NYSE:CWEN: clearway_group{Clearway Energy Group (GIP and TotalEnergies); US; pvu} 42/54
+NASDAQ:LINE: baygrove{Bay Grove (Lineage founders); US; fund} fC
+NASDAQ:ASTS: avellan{Abel Avellan; US} fC
+NYSE:WSO: nahmad{Nahmad family (Watsco); US} 12/54f
+NYSE:AM: =NYSE:AR 29
+NASDAQ:FCNCA: holding_fam{Holding family (First Citizens); US} -/45f
+NYSE:LYB: access_ind{Access Industries (Len Blavatnik); US; fund} 20
+NASDAQ:FRHC: turlov{Timur Turlov; KZ} 69f
+NYSE:VIK: hagen_t{Torstein Hagen; NO} 52fC
+NYSE:FRO: fredriksen{John Fredriksen; CY} 35f
+NASDAQ:TIGO: niel{Xavier Niel; FR} 42
+NASDAQ:FUTU: leaf_li{Leaf Hua Li; HK} fC, =HKEX:700 20
+NASDAQ:WSE: kaarmann{Kristo Käärmann; GB} 18/50f
+NYSE:CNH: exor 27/45
+NYSE:BAP: romero{Romero family; PE} 13f
+NYSE:ONON: on_founders{On's founders and co-CEOs; CH} fC
+NYSE:TX: techint{Techint (Rocca family); IT; pvu} 62f
+OTC:LKNCY: centurium{Centurium Capital; CN; fund} C
+NASDAQ:ANT: anthropic_cofounders{Anthropic's co-founders; US} -/50.1f     # one Class F share, 50.1% of the votes

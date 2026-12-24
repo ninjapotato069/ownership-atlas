@@ -112,7 +112,7 @@ module.exports = [
 ["idfcfirst","capfirst",2018,0,null,"mrg",null,"Merger created IDFC First Bank",""],
 ["idfcfirst","idfc",2024,0,null,"mrg",null,"Reverse merger of the parent",""],
 ["fairfax","csb",2019,0,49,"stk",0.17,"About ₹1,200 crore for 51% (diluted to ~49%)",""],
-["enbd","rbl",2026,0,60,"acq",2.75,"Preferential issue at ₹280 a share; largest foreign investment in Indian banking",""],
+["enbd","rbl",2026,0,60,"acq",2.75,"Preferential issue at ₹280 a share, completed in June 2026; largest foreign investment in Indian banking",""],
 ["dbs","dbsindia",2019,0,100,"fnd",null,"Converted its branches into a local subsidiary",""],
 ["dbsindia","lvb",2020,0,null,"mrg",null,"Government-ordered amalgamation (November 2020)",""],
 ["aubank","fincare",2024,0,null,"mrg",null,"All-share merger",""],
@@ -161,7 +161,7 @@ module.exports = [
 ["tata_steel","corus",2007,0,100,"acq",12.1,"Won after nine rounds of bidding against CSN",""],
 ["tata_steel","bhushan",2018,0,72.7,"acq",5.2,"₹35,200 crore through insolvency; merged into Tata Steel in 2021",""],
 ["tata_motors","jlr",2008,0,100,"acq",2.3,"Bought from Ford during the financial crisis",""],
-["tata_motors","iveco",2026,0,100,"acq",4.4,"€3.8B for Iveco's civilian business; approvals received, tender offer under way","P"],
+["tata_motors","iveco",2026,0,89.42,"acq",4.4,"€3.8B for Iveco's civilian business; 89.42% settled in October 2026, the rest to follow",""],
 ["tata_motors","ford",2023,2024,null,"asset",0.09,"Bought Ford's Sanand plant for ₹726 crore",""],
 // ---------- Reliance ----------
 ["ambani_fam","reliance",1958,0,50.3,"fnd",null,"Promoter group",""],

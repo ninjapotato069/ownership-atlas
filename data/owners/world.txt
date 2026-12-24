@@ -1,0 +1,530 @@
+# ---- Local and regional governments, sovereign and semi-state holders used below ----
+# cn_local stands for the provinces and cities of China (their state-asset agencies).
+
+# ---- China and Hong Kong ----
+SSE:688256: chen_tianshi{Chen Tianshi; CN} 28.6f
+HKEX:981: gov_cn 21
+SSE:603259: ge_li{Ge Li and WuXi founders; CN} 18f
+HKEX:9633: zhong_shanshan{Zhong Shanshan; CN} 84f
+SSE:688041: =SSE:603019 27.9
+SSE:603019: cas{Chinese Academy of Sciences; CN; gov} 16
+SZSE:002371: cn_local{Chinese provinces and cities; CN; gov} 42
+SZSE:002475: wang_luxshare{Wang Laichun family (Luxshare); CN} 37f
+SSE:600030: =HKEX:267 19.8
+HKEX:267: gov_cn 53
+SZSE:002415: gov_cn 40
+SZSE:000858: cn_local 55
+SSE:600276: sun_hengrui{Sun Piaoyang family (Hengrui, Hansoh); CN} 24f
+HKEX:3692: sun_hengrui 65f
+SSE:601225: cn_local 65
+SZSE:300059: qi_shi{Qi Shi; CN} 19f
+SSE:688836: wang_xingxing{Wang Xingxing; CN} fC
+SSE:600150: gov_cn 45
+HKEX:16: kwok{Kwok family (Sun Hung Kai); HK} 45f
+HKEX:2259: =SSE:601899 85
+SSE:603993: yu_yong{Yu Yong (Cathay Fortune); CN} 24.9f, =SZSE:300750 24.7
+SSE:601211: cn_local 20
+SZSE:002142: =SGX:O39 20, cn_local 19
+SZSE:300760: mindray_founders{Li Xiting and Xu Hang (Mindray); CN} 50f
+SZSE:002714: qin_yinglin{Qin Yinglin and Qian Ying (Muyuan); CN} 54f
+SZSE:003816: gov_cn 59
+SSE:600309: cn_local 21.6C
+HKEX:669: pudwill{Horst Pudwill; HK} 19f
+SSE:600406: gov_cn 56
+SSE:603288: pang_kang{Pang Kang and Haitian partners; CN} 58f
+SSE:601985: gov_cn 60
+HKEX:2020: ding_anta{Ding family (Anta); CN} 53f
+SSE:603268: chen_hengli{Chen Jianhua and Fan Hongwei (Hengli); CN} 75f
+SSE:600346: chen_hengli 75f
+SSE:600809: cn_local 56.6
+SSE:600930: gov_cn C
+HKEX:2: kadoorie{Kadoorie family; HK} 35f
+SSE:688795: zhang_jianzhong{Zhang Jianzhong; CN} -/36f
+SZSE:002379: =HKEX:1378 88
+HKEX:1378: zhang_hongqiao{Zhang family (China Hongqiao); CN} 64f
+SZSE:000338: cn_local 16C
+SSE:601009: =EURONEXT:BNP 16
+HKEX:9992: wang_ning{Wang Ning; CN} 48f
+SSE:600989: dang_yanbao{Dang Yanbao; CN} 70f
+SZSE:300124: zhu_xingming{Zhu Xingming and Inovance founders; CN} 20f
+SSE:688347: cn_local 21C
+SZSE:000725: cn_local 11C
+SSE:601100: wang_liping{Wang Liping family; CN} 69f
+SSE:600188: cn_local 52.8
+HKEX:1113: ck_li 48f
+HKEX:1038: =HKEX:1 75.7
+HKEX:6: =HKEX:1038 36
+SZSE:002050: zhang_sanhua{Zhang Daocai family (Sanhua); CN} 45f
+SSE:600031: liang_wengen{Liang Wengen; CN} 33f
+SZSE:300394: tfc_founders{TFC Optical founders; CN} 37f
+SSE:601066: cn_local 36, gov_cn 31
+SZSE:300033: yi_zheng{Yi Zheng; CN} 36f
+SSE:600660: cao_dewang{Cao Dewang family; CN} 22f
+SSE:601688: cn_local 15
+SZSE:302132: gov_cn C
+SSE:601336: gov_cn 31C
+SSE:600018: cn_local 45, =HKEX:144 28
+SZSE:300274: cao_renxian{Cao Renxian; CN} 30f
+SZSE:001248: gov_cn C
+SZSE:000568: cn_local 51
+HKEX:788: gov_cn 73
+SZSE:002384: yuan_dsbj{Yuan family (DSBJ); CN} 28f
+SZSE:002916: gov_cn 64
+SSE:601169: =EURONEXT:INGA 13
+SSE:600050: gov_cn 37C
+SSE:601995: gov_cn 40
+SZSE:300433: zhou_qunfei{Zhou Qunfei and Zheng Junlong; CN} 60f
+SSE:600999: gov_cn 44
+SSE:600111: cn_local 37
+SSE:600886: gov_cn 50C
+SZSE:300408: zhang_wanzhen{Zhang Wanzhen; CN} 33f
+SSE:601600: gov_cn 34C
+SSE:600760: gov_cn 66
+SSE:601869: gov_cn 23.7
+SZSE:000792: gov_cn 30C
+HKEX:1972: =HKEX:19 83
+SZSE:300476: chen_tao{Chen Tao and Liu Chunlan; CN} 33f
+HKEX:27: lui{Lui family (Galaxy); HK} 48f
+HKEX:12: lee_sk{Lee Shau-kee family; HK} 72f
+HKEX:3: =HKEX:12 41.5
+SZSE:300498: wen{Wen family (Wens); CN} 17fC
+HKEX:1179: ji_qi{Ji Qi; CN} 29f
+SSE:688120: cn_local 28C
+SSE:600176: gov_cn 29C
+SZSE:001280: gov_cn C
+HKEX:2057: lai_meisong{Lai Meisong; CN} 26fC
+HKEX:1698: =HKEX:700 53/92
+SSE:601888: gov_cn 50C
+HKEX:1308: yang_sitc{Yang Shaopeng; HK} 39f
+SZSE:000538: cn_local 25, chen_fashu{Chen Fashu; CN} 24
+SSE:603501: yu_renrong{Yu Renrong; CN} 28f
+SSE:600547: cn_local 43
+SSE:688111: =HKEX:3888 51
+HKEX:3888: leijun 23f
+SZSE:000166: gov_cn 47C
+SSE:601881: gov_cn 47C
+HKEX:6618: jd 67
+SSE:688506: zhu_yi{Zhu Yi; CN} 74f
+SSE:603893: li_min{Li Min; CN} 36f
+SSE:688271: xue_min{Xue Min; CN} 22f
+SZSE:002938: =TWSE:4958 72
+HKEX:1929: cheng_ctf{Cheng family (Chow Tai Fook); HK} 72f
+SZSE:000408: =SSE:601899 26C
+HKEX:1177: tse_ping{Tse family (Sino Biopharm); HK} 43f
+SZSE:002600: zeng_fangqin{Zeng Fangqin; CN} 59f
+SSE:600795: gov_cn 50C
+SZSE:000895: =HKEX:288 70
+SSE:600489: gov_cn 46C
+SSE:600584: gov_cn 22.5C
+SZSE:002736: cn_local 33C
+SSE:601689: wu_jianshu{Wu Jianshu; CN} 58f
+HKEX:6990: =SZSE:002422 65
+SZSE:002422: liu_gexin{Liu Gexin family; CN} 24f
+SZSE:300014: liu_jincheng{Liu Jincheng; CN} 31f
+SSE:600893: gov_cn 53
+SSE:600905: gov_cn 52
+SSE:601868: gov_cn 45C
+SSE:600674: cn_local 49C
+SSE:600487: cui_genliang{Cui Genliang; CN} 24f
+SSE:601633: wei_jianjun{Wei Jianjun; CN} 60f
+SZSE:002648: yang_weidong{Yang Weidong; CN} 46f
+HKEX:83: ng_sino{Ng family (Sino Land); HK} 57f
+SSE:601698: gov_cn 81
+HKEX:916: gov_cn 58.6
+SSE:600010: cn_local 55
+HKEX:1997: woo{Woo family (Wheelock); HK} 50f
+HKEX:4: woo 72f
+HKEX:316: =SSE:601919 71
+HKEX:1024: kuaishou_founders{Su Hua and Cheng Yixiao (Kuaishou); CN} 20fC, =HKEX:700 15.7
+SSE:600362: cn_local 44C
+SZSE:002241: jiang_bin{Jiang Bin (Goertek); CN} 25f
+SSE:601727: cn_local 44C
+SZSE:300015: chen_bang{Chen Bang; CN} 49f
+SSE:600436: cn_local 52
+SSE:605499: lin_muqin{Lin Muqin; CN} 49f
+SZSE:002027: jiang_nanchun{Jiang Nanchun; CN} 23.7f
+HKEX:1093: cai_dongchen{Cai Dongchen; CN} 24f
+SZSE:002001: hu_baifan{Hu Baifan (NHU); CN} 50f
+SSE:605117: zhang_hejun{Zhang Hejun; CN} fC
+SZSE:002311: xue_hua{Xue Hua; CN} 54f
+SSE:601669: gov_cn 53
+SZSE:000617: gov_cn 77
+SZSE:002128: gov_cn 56
+SSE:600039: cn_local 80
+SSE:603195: ruan{Ruan family (Gongniu); CN} 84f
+SSE:600236: gov_cn 52
+SSE:600875: gov_cn 54
+HKEX:1209: =HKEX:1109 72
+SZSE:002353: jereh_founders{Jereh's founders; CN} 44f
+SZSE:300442: zhou_chaonan{Zhou Chaonan; CN} 33f
+SZSE:000425: cn_local 21C
+HKEX:1548: genscript_corp{Zhang Fangliang (GenScript Corp); CN} 40f
+SZSE:002281: gov_cn 37C
+SSE:600522: xue_jiping{Xue Jiping; CN} 23f
+SSE:601018: cn_local 61
+SSE:600023: cn_local 69
+SZSE:001965: gov_cn 62
+SZSE:002179: gov_cn 40C
+SSE:600115: gov_cn 56
+HKEX:2268: =HKEX:2269 50
+SSE:688036: zhu_zhaojiang{Zhu Zhaojiang; CN} fC
+HKEX:2319: gov_cn 24
+SSE:600958: cn_local 26
+SZSE:001979: gov_cn 58
+SZSE:000975: =SSE:600547 29C
+SZSE:000807: =SSE:601600 29C
+SSE:600160: cn_local 53
+SSE:600415: cn_local 55
+HKEX:1876: =EURONEXT:ABI 87
+HKEX:144: gov_cn 72
+SZSE:001872: gov_cn 63
+HKEX:1519: jet_li{Jet Jie Li; CN} 11fC
+SZSE:301308: cai_huabo{Cai Huabo family (Longsys); CN} 39f
+SSE:601127: zhang_xinghai{Zhang Xinghai; CN} 24f
+SSE:600803: wang_yusuo{Wang Yusuo family (ENN); CN} fC
+SSE:600482: gov_cn C
+SZSE:000977: cn_local 32C
+SSE:601298: cn_local 55
+SZSE:002653: wang_junmin{Wang Junmin; CN} 36f
+SSE:688818: gov_cn C
+SZSE:000708: =HKEX:267 84
+SSE:600233: yu_huijiao{Yu Huijiao; CN} 38f
+HKEX:291: gov_cn 52
+SSE:600377: cn_local 54
+SZSE:300866: yang_meng{Steven Yang (Anker); CN} 44f
+HKEX:322: wei_tinghsin{Wei family (Ting Hsin); TW} 33.6f
+SSE:601360: zhou_hongyi{Zhou Hongyi; CN} 50f
+SSE:600600: cn_local 32C
+SZSE:002156: shi_mingda{Shi Mingda; CN} 20f
+SSE:603799: chen_xuehua{Chen Xuehua; CN} 22f
+HKEX:1208: gov_cn 67.5
+HKEX:2382: sunny_group{Wang Wenjian and Sunny employees; CN} 35f
+SSE:688396: gov_cn 66
+SSE:600009: cn_local 58
+HKEX:2097: zhang_mixue{Zhang brothers (Mixue); CN} 81f
+SZSE:000301: miao_hangen{Miao Hangen and Zhu Hongmei; CN} 64f
+SSE:600673: hec_family{Zhang family (HEC); CN} 45f
+SZSE:002304: cn_local 34C
+SSE:688183: =SSE:600183 62
+SZSE:000630: cn_local 45C
+SZSE:301638: gov_cn C
+SZSE:000768: gov_cn 55
+SSE:600118: gov_cn 52
+SZSE:300666: yao_lijun{Yao Lijun; CN} 21f
+SSE:688249: cn_local 40C
+SSE:601901: pingan 28.7C
+SZSE:002460: li_liangbin{Li Liangbin; CN} 18f
+SSE:600027: gov_cn 45C
+HKEX:1888: =HKEX:148 73
+HKEX:2313: ma_jianrong{Ma Jianrong family; CN} 47f
+SSE:601958: cn_local 73
+SSE:601788: gov_cn 46C
+HKEX:2423: zuo_family{Family of Zuo Hui (KE); CN} 22f, =HKEX:700 11
+
+# ---- Japan, Korea, Taiwan ----
+TSE:4519: roche 61
+TSE:8015: =TSE:7203 21.7
+TSE:9766: kozuki{Kozuki family (Konami); JP} 28f
+TSE:1605: gov_jp 21
+TSE:4612: goh{Goh Hup Jin (Wuthelam); SG} 55
+TSE:7181: =TSE:6178 49.8C
+TSE:7182: =TSE:6178 49.9C
+TSE:8113: takahara{Takahara family (Unicharm); JP} 28f
+TSE:7550: ogawa{Ogawa family (Zensho); JP} 37f
+TSE:8593: =TSE:8058 18
+TSE:9435: shigeta{Shigeta family (Hikari Tsushin); JP} 45f
+TSE:9107: effissimo{Effissimo Capital; SG; fund} 38
+TSE:5016: =TSE:5020 42
+TSE:7532: yasuda{Takao Yasuda family; JP} 27f
+TSE:4768: otsuka_corp{Otsuka family (Otsuka Corporation); JP} 31f
+TSE:4716: =NYSE:ORCL 74
+KRX:373220: =KRX:051910 79
+KRX:009150: =KRX:005930 23.7
+KRX:068270: seo_jungjin{Seo Jung-jin; KR} 26f
+KRX:329180: =KRX:009540 70
+KRX:009540: =KRX:267250 35
+KRX:267250: chung_mj{Chung Mong-joon family (HD Hyundai); KR} 33f
+KRX:267260: =KRX:267250 37
+KRX:010120: =KRX:006260 48
+KRX:000810: =KRX:032830 15.4
+KRX:011200: gov_kr 71
+KRX:138040: cho_meritz{Cho Jung-ho; KR} 51f
+KRX:003670: =KRX:005490 59.7
+KRX:086280: chung_fam 20f
+KRX:042700: kwak{Kwak family (Hanmi); KR} 50f
+KRX:028050: =KRX:006400 11.7, =KRX:028260 7
+KRX:272210: =KRX:012450 46.7
+KRX:307950: =KRX:005380 31.6, =KRX:012330 20, =KRX:000270 16
+KRX:196170: park_sj{Park Soon-jae; KR} 19f
+KRX:006800: park_hj{Park Hyeon-joo (Mirae Asset); KR} 31f
+TWSE:3711: chang_ase{Chang family (ASE); TW} 17f
+TWSE:2881: tsai_fubon{Tsai family (Fubon); TW} 20f
+TWSE:2882: tsai_cathay{Tsai family (Cathay); TW} 22f
+TWSE:2412: %TW 35C
+TWSE:2408: =TWSE:1303 29
+TWSE:6669: =TWSE:3231 37
+TWSE:3037: =TWSE:2303 13
+TWSE:3443: =TWSE:2330 34.8
+TWSE:2344: =TWSE:1605 22
+TWSE:4958: =TWSE:2317 30
+TWSE:3045: tsai_fubon 28f
+TWSE:4904: hsu_feg{Hsu family (Far Eastern Group); TW} 38f
+TWSE:8046: =TWSE:1303 67
+TPEX:6488: =TPEX:5483 47
+
+# ---- South-East Asia, Australia, New Zealand ----
+SET:DELTA: deltaelec 64
+SET:GULF: sarath{Sarath Ratanavadi; TH} 30f
+SET:ADVANC: =SET:GULF 40.4
+SET:AOT: gov_th 70
+SET:KTB: gov_th 55
+SET:SCB: king_th{King of Thailand; TH} 23.4, gov_th 23.1
+SET:SCC: king_th 33.6
+SET:CPN: chirathivat{Chirathivat family (Central Group); TH} 53f
+SGX:U11: wee{Wee family (UOB); SG} 18f
+SGX:S63: temasek 51
+SGX:9CI: temasek 53
+SGX:C38U: =SGX:9CI 22
+SGX:H78: =SGX:J36 53
+SGX:BS6: ren_yuanlin{Ren Yuanlin family; SG} 22f
+SGX:U96: temasek 49.5C
+PSE:ICT: razon{Enrique Razon; PH} 49f
+PSE:BDO: sy_fam 54f
+IDX:BREN: =IDX:BRPT 64.7
+IDX:BRPT: pangestu{Prajogo Pangestu; ID} 71f
+IDX:DCII: toto_sugiri{Otto Toto Sugiri; ID} 29.9f, salim 11
+MYX:MAYBANK: pnb_my 46C
+MYX:CIMB: khazanah 21.5
+MYX:PBBANK: teh{Teh Hong Piow family; MY} 20f
+MYX:PMETAL: koon{Koon family (Press Metal); MY} 34f
+MYX:HLBANK: =MYX:HLFG 64
+MYX:HLFG: quek{Quek Leng Chan (Hong Leong); MY} 77f
+MYX:SDG: pnb_my 47C
+MYX:MISC: petronas 51
+HOSE:VCB: gov_vn 74.8, =TSE:8411 15
+HOSE:CTG: gov_vn 64.5, =TSE:8306 19.7
+ASX:REA: =NASDAQ:NWS 61.4
+ASX:SIG: chemist_wh{Verrocchi and Gance families (Chemist Warehouse); AU} 49f
+ASX:PME: hupert{Sam Hupert and Anthony Hall; AU} 46f
+ASX:WTC: white_r{Richard White; AU} 36f
+ASX:SGH: stokes{Kerry Stokes family; AU} 51f
+ASX:RHC: paul_ramsay{Paul Ramsay Foundation; AU} 19
+
+# ---- Gulf, Middle East, Africa ----
+ADX:ADNOCGAS: adnoc 86
+ADX:ADNOCDRILL: adnoc 78.5
+ADX:ADNOCLS: adnoc 81
+ADX:ADNOCDIST: adnoc 77
+ADX:BOROUGE: adnoc 54
+ADX:ADCB: mubadala 60
+ADX:ADIB: eiic{Emirates International Investment Co; AE; pvu} 39
+ADX:ALDAR: =ADX:ALPHADHABI 33, mubadala 25
+ADX:ALPHADHABI: ihc 87
+ADX:2POINTZERO: ihc C
+DFM:DEWA: gov_dubai 82
+DFM:DIB: icd 28
+DFM:DU: eia_uae{Emirates Investment Authority; AE; gov} 50.1
+DFM:SALIK: gov_dubai 75
+DFM:EMAARDEV: =DFM:EMAAR 80
+DFM:MASQ: ghurair{Al Ghurair family; AE} 87f
+TADAWUL:4013: alhabib{Sulaiman Al Habib; SA} 40f
+TADAWUL:5110: pif 75, =TADAWUL:2222 6.9
+TADAWUL:7203: pif 67
+TADAWUL:1060: =LSE:HSBA 31
+TADAWUL:2020: =TADAWUL:2010 50.1
+TADAWUL:1050: =TADAWUL:4280 16
+TADAWUL:7020: eand 28
+TADAWUL:1080: arabbank{Arab Bank; JO; pvu} 40
+TADAWUL:2280: alkabeer{Prince Sultan bin Mohammed Al Kabeer; SA} 24f, pif 16
+TADAWUL:2380: =TADAWUL:2222 60, =TSE:4005 15
+TADAWUL:4030: pif 22.6, =TADAWUL:2222 20
+KSE:BOUBYAN: =KSE:NBK 60
+QSE:IQCD: gov_qa 51
+QSE:QIBK: qia 17
+QSE:ORDS: qia 52
+BIST:ASELS: tskgv{Turkish Armed Forces Foundation; TR; gov} 74.2
+BIST:QNBTR: =QSE:QNBK 99.9
+BIST:ENKAI: tara{Tara family (Enka); TR} 85f
+BIST:THYAO: twf 49.1C
+TASE:ESLT: federmann{Federmann family (Elbit); IL} 42f
+TASE:MZTF: ofer_wertheim{Ofer and Wertheim families; IL} 42f
+TASE:AZRG: azrieli_fam{Azrieli family; IL} 55f
+TASE:HARL: hamburger{Hamburger family (Harel); IL} 41f
+NSENG:BUAFOODS: rabiu{Abdul Samad Rabiu; NG} 92f
+JSE:SHP: wiese{Christo Wiese; ZA} 11/40f
+JSE:OUT: =JSE:REM 30
+CSEMA:MNG: almada{Al Mada (Moroccan royal family); MA; pvu} 81
+CSEMA:ATW: almada 46
+
+# ---- Europe ----
+EURONEXT:EL: delfin{Del Vecchio family (Delfin); IT} 32f, =NASDAQ:META 3
+EURONEXT:UCB: =EURONEXT:TUB 36
+EURONEXT:TUB: janssen_ucb{Janssen family (UCB); BE} 52f
+EURONEXT:STMPA: gov_it 13.8, gov_fr 13.8
+EURONEXT:EDP: gov_cn 21
+EURONEXT:EDPR: =EURONEXT:EDP 71
+EURONEXT:HAL: vandervorm{Van der Vorm family; NL} 72f
+EURONEXT:ERF: martin_g{Gilles Martin family (Eurofins); FR} 35/62f
+EURONEXT:KRX: murtagh{Eugene Murtagh family; IE} 15f
+EURONEXT:AGS: =EURONEXT:BNP 15
+EURONEXT:BCP: fosun{Fosun; CN; pvu} 20, sonangol{Sonangol; AO; psu} 19.5
+EURONEXT:IPN: beaufour{Beaufour family (Ipsen); FR} 57f
+EURONEXT:GALP: amorim{Amorim family; PT} 37f
+EURONEXT:JMT: soares{Soares dos Santos family; PT} 56f
+EURONEXT:AGN: vereniging_aegon{Vereniging Aegon; NL} 18/32
+EURONEXT:LOTB: boone{Boone and Stevens families (Lotus); BE} 50.5f
+EURONEXT:BOL: bollore_fam{Bolloré family; FR} 70f
+EURONEXT:GBLB: frere_desmarais{Frère and Desmarais families (Pargesa); BE} 33/47f
+EURONEXT:SW: bellon{Bellon family (Sodexo); FR} 43/58f
+EURONEXT:DIE: dieteren{D'Ieteren family; BE} 60f
+EURONEXT:ACKB: ackermans{Bertrand family (Scaldis Invest); BE} 33f
+EURONEXT:SYENS: solvac{Solvac (Solvay families); BE} 31f
+OMXSTO:ATCO_A: =OMXSTO:INVE_A 17/22.3
+OMXSTO:EPI_A: =OMXSTO:INVE_A 17/22.7
+OMXSTO:SAAB_B: =OMXSTO:INVE_A 30.2/39.7
+OMXSTO:SOBI: =OMXSTO:INVE_A 34
+OMXHEX:WRT1V: =OMXSTO:INVE_A 17.7
+OMXSTO:ASSA_B: =OMXSTO:LATO_B 9.5/29.4
+OMXSTO:SECU_B: =OMXSTO:LATO_B 11/29.6
+OMXSTO:LATO_B: douglas{Douglas family (Latour); SE} 75/79f
+OMXSTO:SAND: =OMXSTO:INDU_A 14
+OMXSTO:ESSITY_A: =OMXSTO:INDU_A 11/30
+OMXSTO:SKA_B: =OMXSTO:INDU_A 8/24
+OMXSTO:SHB_A: =OMXSTO:INDU_A 13
+OMXSTO:INDU_A: =OMXSTO:LUND_B 19
+OMXSTO:LUND_B: lundberg{Fredrik Lundberg family; SE} 70/92f
+OMXSTO:INDT: =OMXSTO:LUND_B 27
+OMXSTO:HEXA_B: schorling{Melker Schörling family; SE} 21.7/42.6f
+OMXSTO:ALFA: tetralaval{Tetra Laval (Rausing family); CH; pvu} 29.5
+OMXSTO:LIFCO_B: bennet{Carl Bennet; SE} 50.1/68.6f
+OMXSTO:SKF_A: wallenberg_found 15/30
+OMXSTO:TREL_B: dunker{Dunker Foundations; SE} 11/54
+OMXSTO:SAVE: ohman{Dinkelspiel family (Öhman); SE} 22f
+OMXCOP:ORSTED: gov_dk 50.1, =OSL:EQNR 10
+OMXCOP:NSIS_B: novo_found 25C
+OMXCOP:COLO_B: louis_hansen{Louis-Hansen family (Coloplast); DK} 42/67f
+OMXCOP:HLUN_A: lundbeck_found{Lundbeck Foundation; DK} 69
+OMXHEX:KNEBV: herlin{Herlin family (KONE); FI} 23/62f
+OMXHEX:METSO: solidium_fi{Solidium (Finnish State); FI; gov} 14.9
+OSL:TEL: gov_no 54
+OSL:NHY: gov_no 34
+OSL:AKRBP: =OSL:AKER 21.2, =LSE:BP. 15.9, lundin{Lundin family; SE} 14
+OSL:AKER: rokke{Kjell Inge Røkke; NO} 68f
+OSL:GJF: gjensidige_f{Gjensidige Foundation; NO} 62
+OSL:SUBC: siem{Kristian Siem family; NO} 24f
+OSL:MOWI: fredriksen 14
+OSL:ORK: hagen_se{Stein Erik Hagen family; NO} 25f
+TSX:LUG: lundin 26f
+TSX:LUN: lundin 16f
+XETR:HNR1: =XETR:TLX 50.2
+XETR:HEN: henkel_fam{Henkel family; DE} -/62f
+XETR:EBK: bw_state{State of Baden-Württemberg; DE; gov} 46.75, oew{OEW (Upper Swabian districts); DE; gov} 46.75
+XETR:SRT: sartorius_heirs{Heirs of Horst Sartorius; DE} -/52f, =NYSE:BIO -/38
+XETR:BEI: herz{Herz family (maxingvest); DE} 51f
+XETR:KBX: thiele{Thiele family (Knorr-Bremse); DE} 53f
+XETR:NDX1: =BME:ANA 47
+XETR:EVK: rag{RAG Foundation; DE} 46
+XETR:BNR: kuehne_kmk 15
+VIE:RBI: rlb{Raiffeisen regional banks (Austria); AT; pvu} 61
+VIE:ANDR: leitner{Wolfgang Leitner; AT} 31f
+SIX:GALD: =EURONEXT:OR 20
+SIX:SCHN: schindler_fam{Schindler and Bonnard families; CH} 44/70f
+SIX:STMN: straumann_t{Thomas Straumann; CH} 16f
+SIX:EMSN: blocher{Blocher family (EMS); CH} 70f
+SIX:PGHN: gantner{Partners Group founders; CH} 15f
+SIX:BCVN: vaud{Canton of Vaud; CH; gov} 67
+SIX:VZN: reinhart{Matthias Reinhart (VZ); CH} 61f
+SIX:UHR: hayek{Hayek family (Swatch); CH} 26/44f
+BME:NTGY: caixa_found 28, ifm{IFM Investors; AU; fund} 15
+BME:ACS: perez_f{Florentino Pérez; ES} 14f, caixa_found 9.4
+BME:MAP: fund_mapfre{Fundación Mapfre; ES} 70
+BME:PUIG: puig_fam{Puig family (Exea); ES} 72/92f
+BME:BKT: botin_jaime{Jaime Botín family (Cartival); ES} 23f
+BME:RED: gov_es 20
+BME:ANA: entrecanales{Entrecanales family; ES} 58f
+BME:UNI: fund_unicaja{Fundación Unicaja; ES} 31
+MIL:BPE: =MIL:UNI 19.8
+MIL:TRN: gov_it 29.9C
+MIL:IG: gov_it 26C
+MIL:TPRO: crippa{Crippa family (Technoprobe); IT} 60f
+MIL:MONC: ruffini{Remo Ruffini; IT} 17f
+MIL:CPR: garavoglia{Garavoglia family (Lagfin); IT} 51/81f
+MIL:SPM: =MIL:ENI 21, gov_it 12.8
+OTC:RICFY: cvc 47
+HKEX:1913: prada_fam{Prada and Bertelli family; IT} 80f
+LSE:ABF: weston{Weston family; GB} 58f
+TSX:WN: weston 58f
+LSE:SBRY: qia 10
+LSE:MNG: =TSE:8750 15
+GPW:PKO: gov_pl 29.4C
+GPW:PZU: gov_pl 34C
+GPW:KGH: gov_pl 31.8C
+GPW:EBP: =VIE:EBS 49
+GPW:LPP: piechocki{Piechocki family (Semper Simul); PL} 31/61f
+GPW:DNP: biernacki{Tomasz Biernacki; PL} 51f
+BVB:H2O: %RO 80
+BVB:SNG: %RO 70
+ATHEX:EUROB: =TSX:FFH 33
+ATHEX:ALPHA: =MIL:UCG 29.5
+ATHEX:HTO: =XETR:DTE 53
+RUS:LKOH: alekperov{Vagit Alekperov; RU} 28f
+RUS:TATN: tatarstan{Republic of Tatarstan; RU; gov} 36C
+RUS:T: interros_fam{Vladimir Potanin (Interros); RU} 41f
+NASDAQ:INIO: advent{Advent International; US; fund} C
+
+# ---- Canada and Latin America ----
+TSX:GWO: =TSX:POW 70
+TSX:POW: desmarais{Desmarais family; CA} 15/51f
+TSX:CVE: ck_li 15
+TSX:H: ontario{Province of Ontario; CA; gov} 47C
+TSX:RCI.A: rogers_trust{Rogers family trust; CA} 29/97.5f
+TSX:GIB.A: godin{Serge Godin; CA} 11/53f
+TSX:FM: =SSE:600362 18.5
+TSX:SAP: saputo_fam{Saputo family; CA} 40f
+TSX:ATZ: hill_brian{Brian Hill; CA} 17fC
+TSX:CCL.A: lang{Lang family (CCL); CA} 11/95f
+TSX:QBR.A: peladeau{Pierre Karl Péladeau; CA} 30/76f
+TSX:BEP.UN: =TSX:BN 47C
+TSX:EDV: sawiris{Naguib Sawiris (La Mancha); EG} 15
+TSX:ATRL: cdpq{CDPQ; CA; fund} 17
+BMFBOVESPA:BPAC3: btg_partners{BTG Pactual partners; BR} fC
+BMFBOVESPA:WEGE3: weg_families{WEG founding families; BR} 50.1f
+BMFBOVESPA:VIVT3: =BME:TEF 77
+BMFBOVESPA:RDOR3: moll{Moll family (Rede D'Or); BR} 49f
+BMFBOVESPA:BBSE3: =BMFBOVESPA:BBAS3 68
+BMFBOVESPA:SUZB3: feffer{Feffer family (Suzano); BR} 49f
+BMFBOVESPA:ENEV3: =BMFBOVESPA:BPAC3 48C
+BMFBOVESPA:CXSE3: gov_br 80
+BMV:FEMSA/UB: femsa_trust{FEMSA founding families; MX} 39/75f
+BMV:AC: arca_families{Arca Continental control trust; MX} fC
+BMV:GCARSO/A1: slim 78f
+BMV:GFINBUR/O: slim fC
+BMV:BIMBO/A: servitje{Servitje family (Bimbo); MX} 38f
+BVC:CIBEST: =BVC:GRUPOSURA 24.4/46
+BVL:CREDITC1: =NYSE:BAP 97.7
+BVL:BACKUAC1: =EURONEXT:ABI 93
+BVL:CVERDEC1: =NYSE:FCX 55
+BCS:CHILE: luksic 51f
+BCS:FALABELLA: solari{Falabella's founding families; CL} 66f
+BCS:SQM_A: ponce{Julio Ponce Lerou (Pampa Group); CL} 26f, =SZSE:002466 22
+BCS:BCI: yarur{Yarur family; CL} 55f
+BCS:ENELAM: =MIL:ENEL 82
+
+# ---- Corrections and additions to what Wikidata records ----
+NYSE:SPOT: ek{Daniel Ek; SE} 14/30f, lorentzon{Martin Lorentzon; SE} 11/42f
+LSE:CCH: karteess{David and Leventis families (Kar-Tess); CY} 23f, =NYSE:KO 21
+TSE:9023: tokyo_gov{Tokyo Metropolitan Government; JP; gov} 23.3, gov_jp 26.7
+BMFBOVESPA:TIMS3: =MIL:TIT 66.6
+MIL:TIT: =MIL:PST 24.8
+NASDAQ:CHKP: shwed{Gil Shwed; IL} 18f
+NASDAQ:COIN: armstrong{Brian Armstrong; US} 9/45f
+BMV:PE_OLES: bailleres{Baillères family (Grupo BAL); MX} 75f
+TSE:8303: =TSE:8473 C
+ATHEX:AIA: aviaalliance{AviAlliance (PSP Investments); DE; fund} 50, %GR 25.5
+EURONEXT:SOF: boel{Boël family; BE} 54f
+EURONEXT:OR: bettencourt{Bettencourt Meyers family; FR} 35f
+EURONEXT:KER: pinault{Pinault family (Artémis); FR} 42/59f
+EURONEXT:RMS: hermes_fam{Hermès family (H51); FR} 67f
+EURONEXT:CDI: arnault 97.5f
+MIL:RACE: exor 20/32, piero_ferrari{Piero Ferrari; IT} 10.5/16f
+EURONEXT:PRX: =JSE:NPN 43/72

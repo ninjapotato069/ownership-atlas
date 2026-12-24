@@ -132,7 +132,7 @@ module.exports = [
 ["philips","Philips","NL","ind","pvt",1891,0,3,"Dutch electronics pioneer that helped found ASML (1984) and TSMC (1987).",""],
 // ---------- AI ----------
 ["openai","OpenAI","US","ai",[[2015,"fam"],[2019,"st"]],2015,0,5,"ChatGPT maker; raised $122B at an $852B valuation (March 2026) and filed confidentially for an IPO.","Founded as a non-profit in 2015 with Elon Musk among its funders; Musk later sued it."],
-["anthropic","Anthropic","US","ai","st",2021,0,5,"Claude maker; raised $65B at a $965B valuation (May 2026) and filed confidentially for an IPO.","FTX's bankrupt estate sold its 2022 Anthropic stake for about $1.3B to repay creditors."],
+["anthropic","Anthropic","US","ai",[[2021,"st"],[2026,"pvt"]],2021,0,5,"Claude maker; listed on Nasdaq in November 2026 at $83 a share. Its founders hold 50.1% of the votes and a trust elects most directors.","FTX's bankrupt estate sold its 2022 Anthropic stake for about $1.3B to repay creditors."],
 ["xai","xAI","US","ai","pvu",2023,0,4,"Elon Musk's AI company (Grok); absorbed X in 2025 and merged with SpaceX in February 2026.",""],
 ["deepmind","Google DeepMind","GB","ai","pvu",2010,0,3,"London AI lab bought by Google for about $500M (2014); AlphaGo and AlphaFold.",""],
 ["mistral","Mistral AI","FR","ai","st",2023,0,3,"Paris-based AI lab; ASML became its largest shareholder in 2025.",""],

@@ -1,0 +1,341 @@
+# Brands people know -> the company that owns them. Compiled as of October 2026.
+# owner | brand; brand; ...      owner: an atlas id, =LISTING, "Entity name", or ~free text when the owner is not in the atlas.
+# A region in brackets means that the brand has another owner elsewhere.
+"Nestlé" | Nescafé; Nespresso; KitKat (outside the US); Maggi; Milo; Milkybar; Smarties; Purina; Friskies; Felix; Gerber; Cerelac; Perrier; S.Pellegrino; Nesquik; Coffee-mate; Stouffer's; DiGiorno; Hot Pockets; Lean Cuisine; Munch; Aero; Quality Street; Rolo (outside the US); After Eight; Lactogen; NAN; Polo mints (UK)
+"Hindustan Unilever" | Surf Excel; Rin; Wheel; Horlicks; Boost; Lakmé; Glow & Lovely; Brooke Bond Red Label; Taj Mahal tea; Bru; Kissan; Indulekha; Hamam; Clinic Plus; Pears (India); Minimalist; Annapurna
+"Unilever" | Dove; Axe; Lynx; Rexona; Sure deodorant; Lux; Lifebuoy; Sunsilk; TRESemmé; Vaseline; Pond's; Vim; Domestos; Comfort; Hellmann's; Knorr; Closeup; Pepsodent (outside the US); Signal; Dermalogica; Liquid I.V.; Nutrafol; Paula's Choice; Persil (UK); Omo; Cif; Simple; Dr. Squatch
+=EURONEXT:MICC | Magnum; Ben & Jerry's; Cornetto; Wall's ice cream; Kwality Wall's; Breyers; Heartbrand ice cream
+"Procter & Gamble" | Tide; Ariel; Pampers; Gillette; Head & Shoulders; Pantene; Herbal Essences; Oral-B; Crest; Old Spice; Olay; Whisper; Always; Vicks; Ambi Pur; Febreze; Downy; Bounty paper towels; Charmin; Dawn; Fairy; SK-II; Tampax; Swiffer; Mr. Clean; Gain; Venus razors; Native deodorant
+"Reckitt" | Dettol; Harpic; Durex; Strepsils; Nurofen; Gaviscon; Lysol; Vanish; Veet; Finish; Enfamil; Moov; Disprin; Mucinex; Lizol
+"Colgate-Palmolive" | Colgate; Palmolive; Sanex; Ajax; Hill's Science Diet; Speed Stick; Tom's of Maine; elmex; Irish Spring
+"Coca-Cola" | Sprite; Fanta; Thums Up; Limca; Maaza; Minute Maid; Dasani; smartwater; vitaminwater; Costa Coffee; Powerade; BodyArmor; Fairlife; Topo Chico; Fuze Tea; Innocent smoothies; Kinley; Georgia Coffee; Gold Peak; Simply juices; Diet Coke; Coke Zero
+"PepsiCo" | Pepsi; Lay's; Doritos; Cheetos; Kurkure; Mountain Dew; 7Up (outside the US); Mirinda; Gatorade; Quaker Oats; Aquafina; Tostitos; Ruffles; SodaStream; Poppi; Siete; Walkers crisps; Sting energy; Slice; Fritos; Cap'n Crunch; Smartfood; Uncle Chipps
+"Mondelez" | Cadbury; Oreo; Toblerone; Milka; Ritz; Chips Ahoy!; Philadelphia (outside North America); Bournvita; Dairy Milk; 5 Star; Cadbury Gems; Tang; belVita; Halls; Côte d'Or; LU biscuits; Clif Bar; Perk; Sour Patch Kids
+"Mars" | Snickers; M&M's; Twix; Milky Way; Galaxy chocolate; Bounty chocolate; Skittles; Starburst; Orbit gum; Wrigley's; Doublemint; Extra gum; Altoids; Pedigree; Whiskas; Royal Canin; Sheba; Cesar; Iams; Ben's Original; Dolmio; VCA animal hospitals; Pringles; Cheez-It; Pop-Tarts; Kellogg's (outside North America)
+"Ferrero" | Nutella; Ferrero Rocher; Kinder; Tic Tac; Butterfinger; Baby Ruth; Keebler; Famous Amos; Kellogg's cereals (North America); Thorntons; Raffaello
+"Kraft Heinz" | Heinz; Kraft Mac & Cheese; Philadelphia (North America); Oscar Mayer; Jell-O; Capri Sun (US); Kool-Aid; Lunchables; Velveeta; Maxwell House; HP Sauce; Lea & Perrins; Classico
+"General Mills" | Cheerios; Pillsbury; Betty Crocker; Nature Valley; Häagen-Dazs; Old El Paso; Blue Buffalo; Bugles; Lucky Charms; Cinnamon Toast Crunch; Annie's; Totino's
+"Danone" | Activia; Evian; Volvic; Alpro; Silk plant milk; Aptamil; Dannon; Oikos; Protinex; Actimel; International Delight; Badoit
+"Lactalis" | Président; Galbani; Parmalat; Siggi's; Stonyfield; Yoplait (US); Cracker Barrel cheese; Lactel
+=NYSE:HSY | Reese's; Hershey's Kisses; KitKat (US); Almond Joy; York Peppermint Pattie; Jolly Rancher; Twizzlers; SkinnyPop; Ice Breakers; Dot's Pretzels
+abinbev | Budweiser; Bud Light; Corona beer (outside the US); Stella Artois; Beck's; Hoegaarden; Leffe; Michelob Ultra; Brahma; Haywards 5000; Castle Lager; Jupiler; Goose Island
+"Constellation Brands" | Modelo (US); Corona beer (US); Pacifico
+"Heineken" | Amstel; Tiger Beer; Sol; Desperados; Strongbow; Birra Moretti; Red Stripe; Tecate; Bintang; Lagunitas; Dos Equis; Affligem
+"United Breweries" | Kingfisher
+"Carlsberg" | Tuborg; Kronenbourg 1664; Somersby; Grimbergen; Robinsons squash; J2O; Tango drink; Fruit Shoot
+"Diageo" | Johnnie Walker; Smirnoff; Guinness; Baileys; Captain Morgan; Tanqueray; Gordon's; Don Julio; Casamigos; Crown Royal; Black & White whisky; VAT 69; Talisker; Lagavulin; Bulleit; Zacapa
+"United Spirits" | McDowell's No.1; Royal Challenge; Signature whisky; Antiquity; Godawan
+"Pernod Ricard" | Absolut; Chivas Regal; Jameson; Ballantine's; Beefeater; Malibu rum; Havana Club; Martell; The Glenlivet; Royal Stag; Blenders Pride; 100 Pipers; Kahlúa; Mumm; Perrier-Jouët
+~Bacardi family | Bacardi; Grey Goose; Bombay Sapphire; Martini; Dewar's; Patrón
+"Brown-Forman" | Jack Daniel's; Woodford Reserve; Old Forester; Herradura
+=MIL:CPR | Aperol; Campari; Wild Turkey; SKYY Vodka; Grand Marnier; Courvoisier; Espolòn
+"Suntory Holdings" | Jim Beam; Maker's Mark; Yamazaki; Hibiki; Laphroaig; Lucozade; Ribena; Orangina
+=TSE:2502 | Asahi Super Dry; Peroni; Grolsch; Pilsner Urquell; Foster's; Fuller's London Pride
+~William Grant & Sons (Grant Gordon family) | Glenfiddich; Balvenie; Hendrick's Gin; Monkey Shoulder; Drambuie
+=NYSE:TAP | Coors; Miller Lite; Blue Moon; Carling
+"Red Bull" | Red Bull Racing; RB Leipzig; ServusTV
+"Monster Beverage" | Monster Energy; NOS; Reign; Burn energy
+"Keurig Dr Pepper" | Dr Pepper; Keurig; Green Mountain Coffee; Snapple; 7UP (US); Canada Dry; Mott's; Jacobs coffee; Douwe Egberts; L'OR; Senseo; Peet's Coffee
+"LVMH" | Louis Vuitton; Dior; Fendi; Givenchy; Celine; Loewe; Kenzo; Bulgari; Tiffany & Co.; TAG Heuer; Hublot; Zenith watches; Sephora; Moët & Chandon; Dom Pérignon; Veuve Clicquot; Hennessy; Krug; Ruinart; Belvedere Vodka; Glenmorangie; Ardbeg; Rimowa; Loro Piana; Berluti; Fenty Beauty; Benefit Cosmetics; Guerlain; Chaumet; Belmond hotels
+"Kering" | Gucci; Saint Laurent; Bottega Veneta; Balenciaga; Alexander McQueen; Brioni; Boucheron; Pomellato
+"L'Oréal" | L'Oréal Paris; Maybelline; Garnier; Lancôme; Kiehl's; La Roche-Posay; CeraVe; Vichy; Redken; Matrix; NYX; Essie; Urban Decay; Kérastase; Aesop; SkinCeuticals; Creed perfume; Medik8; IT Cosmetics
+=NYSE:EL | MAC Cosmetics; Clinique; Jo Malone; La Mer; Bobbi Brown; Tom Ford; Aveda; The Ordinary; Too Faced; Le Labo; Origins; Smashbox
+"Richemont" | Cartier; Van Cleef & Arpels; Montblanc; IWC; Jaeger-LeCoultre; Panerai; Piaget; Vacheron Constantin; A. Lange & Söhne; Chloé; Dunhill; Buccellati
+=SIX:UHR | Omega; Longines; Tissot; Swatch; Rado; Breguet; Blancpain; Harry Winston; Hamilton watches; Mido
+~Hans Wilsdorf Foundation (Rolex) | Rolex; Tudor watches; Bucherer
+~Wertheimer family | Chanel; Bourjois
+=HKEX:1913 | Prada; Miu Miu; Church's; Versace
+"Tapestry" | Coach; Kate Spade
+~Capri Holdings | Michael Kors; Jimmy Choo
+~PVH | Calvin Klein; Tommy Hilfiger
+=NYSE:VFC | The North Face; Vans; Timberland
+=EURONEXT:EL | Ray-Ban; Oakley; Persol; Sunglass Hut; LensCrafters; Vogue Eyewear; Oliver Peoples; Supreme; Varilux; Crizal
+"Inditex" | Zara; Massimo Dutti; Bershka; Pull&Bear; Stradivarius; Oysho; Zara Home
+hm | H&M; COS; & Other Stories; Arket; Weekday
+"Fast Retailing" | Uniqlo; GU; Theory; Helmut Lang
+"Nike" | Jordan; Converse; Air Max
+=HKEX:2020 | Anta; Fila (China); Jack Wolfskin
+"Amer Sports" | Arc'teryx; Salomon; Wilson; Atomic skis; Louisville Slugger
+"3G Capital" | Skechers; Hunter Douglas
+"ASICS" | Onitsuka Tiger
+"Deckers" | UGG; Hoka
+=NYSE:LEVI | Levi's; Beyond Yoga
+=NYSE:GAP | Old Navy; Banana Republic; Athleta; Gap clothing
+~Authentic Brands Group | Reebok; Forever 21; Champion; Ted Baker; Brooks Brothers; Aéropostale; Nautica; Lucky Brand; Dockers
+=LSE:ABF | Primark; Twinings; Ovaltine; Kingsmill; Ryvita; Patak's
+"Titan Company" | Titan watches; Tanishq; Fastrack; Sonata; Mia jewellery; Zoya; CaratLane; Titan Eye+; Taneira; Helios
+"Trent" | Westside; Zudio; Star Bazaar
+"Tata Consumer Products" | Tetley; Tata Tea; Tata Salt; Tata Sampann; Himalayan water; Eight O'Clock Coffee; Good Earth tea; Ching's Secret; Organic India; Soulfull; Starbucks (India, joint venture)
+"Indian Hotels" | Taj Hotels; Vivanta; Ginger Hotels; SeleQtions
+"Tata Sons" | Air India; Air India Express; Croma; BigBasket; Tata 1mg; Tata Neu; Tata Play; Vistara
+=NSE:TMPV | Jaguar; Land Rover; Range Rover; Defender; Tata Nexon; Tata Punch; Tata Harrier
+"Reliance Retail" | Reliance Fresh; Reliance Digital; Reliance Trends; JioMart; Ajio; Hamleys; Tira; Zivame; Urban Ladder; Netmeds; Justdial; Smart Bazaar; Clovia
+"Reliance Industries" | Campa Cola; Independence staples; Jio-bp; Mumbai Indians; Velvette; Lotus Chocolate
+"Jio Platforms" | Jio; JioSaavn; Haptik; JioPhone
+"Eicher Motors" | Royal Enfield; Bullet motorcycles
+"Mahindra & Mahindra" | Mahindra Thar; Scorpio; XUV700; BE 6; Swaraj tractors; Jawa Motorcycles; Yezdi; BSA Motorcycles; Club Mahindra; Pininfarina
+"Bajaj Auto" | Pulsar; Chetak; KTM; Husqvarna Motorcycles; GasGas; Dominar; Avenger
+"Hero MotoCorp" | Splendor; Vida scooters; Passion bikes; Xtreme
+"TVS Motor" | TVS Apache; TVS Jupiter; TVS Ntorq; Norton Motorcycles
+"Maruti Suzuki" | Swift; Baleno; Alto; Brezza; WagonR; Ertiga; Nexa
+"ITC" | Gold Flake; Classmate; Aashirvaad; Sunfeast; Bingo!; YiPPee! noodles; Fiama; Savlon (India); Mangaldeep; Vivel; Engage perfumes; Wills; B Natural; Dark Fantasy; Yoga Bar; Navy Cut
+"Britannia Industries" | Good Day; Marie Gold; Britannia Bourbon; Tiger biscuits; NutriChoice; Little Hearts; Milk Bikis; Jim Jam
+~Chauhan family (Parle Products) | Parle-G; Monaco biscuits; Hide & Seek; Melody toffee; KrackJack; Mango Bite; Parle Magix
+~Prakash Chauhan family (Parle Agro) | Frooti; Appy Fizz; Bailley water; Smoodh
+~Ramesh Chauhan family | Bisleri
+"Dabur" | Real juice; Vatika; Hajmola; Dabur Red; Dabur Chyawanprash; Odonil; Pudin Hara; Badshah Masala; Fem; Dabur Honey
+"Marico" | Parachute; Saffola; Set Wet; Livon; Beardo; Nihar; Hair & Care; Plix; True Elements
+"Godrej Consumer Products" | Cinthol; Goodknight; HIT; Godrej No.1; Godrej Expert; Park Avenue deodorant; KamaSutra; Godrej aer
+~Goenka and Agarwal families (Emami) | BoroPlus; Navratna Oil; Zandu Balm; Fair and Handsome; Kesh King; Dermicool; The Man Company
+"Pidilite" | Fevicol; Fevikwik; Dr. Fixit; M-Seal; Fevistik; Araldite (India)
+"Asian Paints" | Royale paints; Apcolite; Tractor Emulsion
+"Havells" | Lloyd appliances; Crabtree (India); Standard Electricals; REO
+"Amul" | Amul Butter; Amul Milk; Amul Ice Cream
+~National Dairy Development Board (Government of India) | Mother Dairy; Safal; Dhara
+~Agarwal families (Haldiram Snacks) | Haldiram's
+=OSL:ORK | MTR Foods; Eastern Condiments; Grandiosa
+patanjalifoods | Patanjali; Ruchi Gold; Nutrela; Mahakosh
+~Mahashay Dharampal family | MDH Masala
+~Shah family | Everest Masala
+~Patel family (Nirma Group) | Nirma; Nima; Nuvoco Cement; Alivus Life Sciences
+"Wipro" | Santoor; Yardley London; Chandrika soap; Wipro Lighting
+~Jyothy Labs (Ramachandran family) | Ujala; Exo; Margo soap; Pril (India); Henko
+"Zydus" | Complan; Glucon-D; Sugar Free; Nycil; Everyuth; Nutralite; RiteBite Max Protein
+"Mankind Pharma" | Manforce; Prega News; Gas-O-Fast; AcneStar; Unwanted-72
+"Sun Pharma" | Volini; Revital H; Pepfiz
+"Abbott" | Ensure; PediaSure; Similac; FreeStyle Libre; Pedialyte; Digene; Glucerna; Cologuard
+"Haleon" | Sensodyne; Crocin; Eno; Iodex; Centrum; Panadol; Voltaren; Advil; Parodontax; Otrivin; Tums; Theraflu; Polident; Robitussin
+"Kimberly-Clark" | Huggies; Kleenex; Kotex; Scott paper towels; Cottonelle; Depend; Andrex; Tylenol; Listerine; Neutrogena; Aveeno; Band-Aid; Johnson's Baby; Benadryl; Zyrtec (US); Nicorette; Clean & Clear; Stayfree; Carefree; Imodium; Calpol
+"Johnson & Johnson" | Janssen; Acuvue; Ethicon; DePuy Synthes; Biosense Webster; Stelara; Darzalex
+"Alphabet" | Google; YouTube; Android; Waymo; Gmail; Google Chrome; Nest; Fitbit; DeepMind; Gemini AI; Waze; Pixel phones; Google Maps; Google Pay; Kaggle; Wiz; Mandiant; Firebase
+"Meta" | Facebook; Instagram; WhatsApp; Messenger; Threads; Quest VR; Oculus; Llama AI
+"Microsoft" | Windows; Microsoft Office; Xbox; LinkedIn; GitHub; Azure; Bing; Teams; Outlook; Minecraft; Activision; Blizzard; Call of Duty; Candy Crush; World of Warcraft; Bethesda; Surface; Copilot; Halo; Diablo; Overwatch; Nuance
+"Apple" | iPhone; iPad; Mac; Beats; Shazam; App Store; Apple Music; AirPods; Apple TV; Siri; Final Cut Pro; Pixelmator; Apple Watch
+"Amazon" | Alexa; Kindle; Prime Video; Twitch; Ring doorbells; Audible; IMDb; Whole Foods Market; Zappos; MGM Studios; AWS; Goodreads; Zoox; MX Player; Wondery; One Medical; Echo; Fire TV; Eero; Blink cameras; Amazon Fresh; Souq
+"SpaceX" | X (Twitter); Twitter; Grok; xAI; Starlink; Starship; Falcon 9; Dragon capsule
+"Tesla" | Tesla Model Y; Cybertruck; Powerwall; Optimus robot
+"Elon Musk" | Neuralink; The Boring Company
+"ByteDance" | TikTok (outside the US); Douyin; CapCut; Lemon8; Toutiao; Lark; Pico VR; Doubao
+"Tencent" | WeChat; QQ; PUBG Mobile; Honor of Kings; Riot Games; League of Legends; Valorant; Supercell; Clash of Clans; Clash Royale; Brawl Stars; Tencent Video
+"Alibaba" | Taobao; Tmall; AliExpress; Lazada; Trendyol; Ele.me; Qwen; Amap; Youku; UC Browser; Fliggy; Hema Fresh; Alibaba Cloud
+"Ant Group" | Alipay
+"PDD Holdings" | Pinduoduo; Temu
+jd | JD.com; MediaMarkt; Saturn electronics
+"Xiaomi" | Redmi; Poco; Mi TV; Xiaomi SU7
+~BBK Electronics (Duan Yongping) | Oppo; Vivo; OnePlus; Realme; iQOO
+=SSE:688036 | Tecno; Infinix; itel
+"Lenovo" | ThinkPad; Motorola phones; Legion; IdeaPad; Yoga laptops
+=NYSE:HPQ | HP laptops; Omen; HyperX; Poly headsets; Victus
+"Dell" | Alienware; XPS laptops; Inspiron; Dell EMC; Latitude
+"Sony" | PlayStation; Bravia; Crunchyroll; Walkman; Columbia Pictures; Sony Music; Naughty Dog; Bungie; SonyLIV; SAB TV; Sony Alpha cameras
+"Samsung Electronics" | Samsung Galaxy; Harman Kardon; JBL; AKG; Bowers & Wilkins; Denon; Marantz; SmartThings; Bixby
+"Nintendo" | Nintendo Switch; Super Mario; The Legend of Zelda; Animal Crossing
+"Adobe" | Photoshop; Acrobat; Illustrator; Premiere Pro; Lightroom; Firefly; Behance
+"Salesforce" | Slack; Tableau; MuleSoft; Informatica; Heroku; Agentforce
+"Oracle" | Java; MySQL; NetSuite; Cerner; VirtualBox
+"IBM" | Red Hat; HashiCorp; Watson; Confluent; Ansible
+"Cisco" | Webex; Splunk; Meraki; Duo Security
+"AMD" | Ryzen; Radeon; Xilinx; EPYC
+"NVIDIA" | GeForce; CUDA; Mellanox; Omniverse; Shield TV
+"Broadcom" | VMware; Symantec; CA Technologies; Brocade
+"Qualcomm" | Snapdragon; Arduino
+"SoftBank Group" | Arm; Ampere Computing; Yahoo Japan (via LY); PayPay
+"OpenAI" | ChatGPT; Sora; DALL-E; Codex
+"Anthropic" | Claude; Claude Code
+"Booking Holdings" | Booking.com; Priceline; Agoda; Kayak; OpenTable; Rentalcars.com
+=NASDAQ:EXPE | Expedia; Hotels.com; Vrbo; Trivago; Orbitz; Travelocity; Hotwire
+"Trip.com" | Trip.com; Ctrip; Skyscanner; Qunar
+makemytrip | MakeMyTrip; Goibibo; redBus
+"Uber" | Uber Eats; Postmates; Careem rides; Getir; Drizly
+=NASDAQ:DASH | DoorDash; Wolt; Deliveroo
+"Delivery Hero" | Foodpanda; Talabat; Glovo; Baemin; PedidosYa; Yemeksepeti
+prosus | PayU; iFood; OLX; Just Eat; Takeaway.com; Lieferando; Stack Overflow
+"Eternal" | Zomato; Blinkit; District; Hyperpure
+swiggy | Swiggy; Instamart; Dineout
+"Walmart" | Flipkart; Myntra; PhonePe; Sam's Club; Vizio; Cleartrip; Ekart; Great Value; Massmart
+"Sea" | Shopee; Garena; Free Fire
+~GoTo Group | Gojek; GoPay
+"Coupang" | Farfetch; Coupang Play
+=TSE:4755 | Viber; Kobo
+"eBay" | Depop; TCGplayer
+"PayPal" | Venmo; Braintree; Xoom; Honey (browser extension); Zettle
+=NYSE:XYZ | Cash App; Square; Afterpay; Tidal
+=NASDAQ:MTCH | Tinder; Hinge; OkCupid; Match.com; Plenty of Fish
+=NYSE:SNAP | Snapchat; Bitmoji
+disney | Pixar; Marvel; Lucasfilm; Star Wars; ESPN; Hulu; ABC network; National Geographic; 20th Century Studios; FX; Disney+; Disneyland; The Simpsons; The Muppets; Winnie the Pooh
+"Comcast" | NBC; Universal Pictures; Sky; Peacock; DreamWorks Animation; Telemundo; Xfinity; Illumination; Universal Studios parks; Shrek
+skydance | Paramount Pictures; CBS; MTV; Nickelodeon; Comedy Central; Showtime; Pluto TV; HBO; Warner Bros.; CNN; DC Comics; Discovery Channel; Cartoon Network; HBO Max; Food Network; TNT; SpongeBob SquarePants; Harry Potter films; Star Trek
+=NASDAQ:FOX | Fox News; Fox Sports; Tubi
+=NASDAQ:NWS | The Wall Street Journal; The Times (London); The Sun; New York Post; HarperCollins; Barron's; MarketWatch; The Australian; Realtor.com
+=NYSE:NYT | The New York Times; Wirecutter; The Athletic; Wordle
+"Jeff Bezos" | The Washington Post; Blue Origin
+~Nikkei (employee-owned) | Financial Times; Nikkei Asia
+~Friede Springer and Mathias Döpfner (Axel Springer) | Politico; Business Insider; Bild; Die Welt; Morning Brew
+newhouse | Vogue; GQ; The New Yorker; Wired; Vanity Fair; Condé Nast; Architectural Digest; Pitchfork
+~Hearst family trust | Cosmopolitan; Esquire; Harper's Bazaar; Fitch Ratings; Men's Health; Good Housekeeping
+~Michael Bloomberg | Bloomberg; Businessweek
+"Thomson Reuters" | Reuters; Westlaw; CoCounsel
+"RELX" | LexisNexis; Elsevier; ScienceDirect; Scopus; The Lancet; Comic Con (Reedpop)
+"Bertelsmann" | Penguin Random House; RTL; BMG; Arvato
+"Universal Music Group" | Abbey Road Studios; Def Jam; Interscope; Island Records; Capitol Records; EMI
+"Warner Music Group" | Atlantic Records; Elektra; Parlophone
+"Live Nation" | Ticketmaster; Lollapalooza; Bonnaroo
+"TKO" | UFC; WWE; Professional Bull Riders
+"Liberty Media" | Formula 1; MotoGP
+"Exor" | Juventus; The Economist (43%); Shang Xia; Christian Louboutin (24%)
+~Sheikh Mansour (City Football Group) | Manchester City; Girona FC; Mumbai City FC; Melbourne City
+"Public Investment Fund" | Newcastle United; LIV Golf; EA Sports FC; The Sims; Battlefield; Apex Legends; Electronic Arts; Scopely; Monopoly Go!; Pokémon Go; Lucid; Riyadh Air; Savvy Games
+manutd | Manchester United
+~Qatar Sports Investments (Qatar) | Paris Saint-Germain; PSG
+~BlueCo (Todd Boehly and Clearlake) | Chelsea FC
+~Fenway Sports Group (John Henry) | Liverpool FC; Boston Red Sox; The Boston Globe (John Henry)
+~Stan Kroenke | Arsenal FC; Los Angeles Rams; Denver Nuggets
+~Oaktree (Brookfield) | Inter Milan
+~RedBird Capital | AC Milan; Toulouse FC
+~Mumtalakat (Bahrain) and CYVN (Abu Dhabi) | McLaren Racing; McLaren F1
+~CYVN Holdings (Abu Dhabi) | McLaren Automotive; McLaren cars; Gordon Murray Technologies
+~Lawrence Stroll's Yew Tree consortium | Aston Martin
+"Adani Enterprises" | NDTV; Mumbai Airport; Adani One; Kutch Copper
+~Bennett Coleman (Jain family) | The Times of India; The Economic Times; Times Now; Radio Mirchi; Cricbuzz; Gaana
+"JioStar" | JioHotstar; Star Plus; Star Sports; Colors TV
+"Network18" | CNN-News18; CNBC-TV18; Moneycontrol; Firstpost
+"Volkswagen Group" | Volkswagen; Audi; Porsche; Lamborghini; Bentley; Škoda; SEAT; Cupra; Ducati; MAN trucks; Scania; Scout Motors
+bmw | BMW; Mini; Rolls-Royce Motor Cars; BMW Motorrad; Alpina
+"Mercedes-Benz Group" | Mercedes-Benz; Maybach; AMG; Mercedes-Benz Vans
+"Stellantis" | Jeep; Peugeot; Citroën; Fiat; Opel; Vauxhall; Chrysler; Dodge; Ram Trucks; Alfa Romeo; Maserati; Lancia; DS Automobiles; Abarth
+"Toyota" | Lexus; Daihatsu; Prius; Land Cruiser; Innova; Fortuner
+"Honda" | Acura; Honda Activa; Honda City; Civic
+nissan | Infiniti; Datsun; Nissan Magnite
+renault | Dacia; Alpine; Renault Kwid
+gm | Chevrolet; Cadillac; GMC; Buick; Hummer
+"Ford" | Lincoln; Mustang; F-150; Ford Transit
+"Hyundai Motor" | Hyundai Creta; Genesis; Ioniq; i20
+"Kia" | Kia Seltos; Kia Sonet; Kia Carnival
+"Geely Holding" | Geely; Volvo Cars; Polestar; Lotus Cars; Zeekr; Lynk & Co; LEVC (London taxis)
+"BYD" | BYD Atto 3; BYD Seal; Denza; Yangwang; Fangchengbao
+"SAIC Motor" | MG Motor; Roewe; Maxus
+=SSE:601633 | Haval; Ora; Tank SUVs; Wey
+"Ferrari" | Scuderia Ferrari
+~Colaninno family (Immsi) | Vespa; Aprilia; Moto Guzzi
+volvogroup | Volvo Trucks; Mack Trucks; Renault Trucks
+"Daimler Truck" | Freightliner; Western Star; BharatBenz; Fuso
+"CNH" | New Holland; Case IH; Steyr tractors
+"Michelin" | BFGoodrich; Michelin Guide; Camso
+"Bridgestone" | Firestone; Bandag
+"Rolls-Royce" | Rolls-Royce jet engines
+"Caterpillar" | Cat; Perkins; Solar Turbines
+iag | British Airways; Iberia; Vueling; Aer Lingus
+lufthansa | Lufthansa; SWISS; Austrian Airlines; Eurowings; Brussels Airlines; ITA Airways
+afklm | Air France; KLM; Transavia; SAS airline
+"Singapore Airlines" | Scoot
+=ASX:QAN | Jetstar; Qantas
+"Investment Corporation of Dubai" | Emirates; flydubai; Atlantis The Palm; dnata
+"State of Qatar" | Qatar Airways; Al Jazeera; beIN Sports; Harrods
+"Marriott" | Sheraton; Ritz-Carlton; Westin; St. Regis; W Hotels; Courtyard; Le Méridien; Renaissance Hotels; JW Marriott; Fairfield; Moxy
+hilton | Waldorf Astoria; Conrad Hotels; DoubleTree; Hampton; Embassy Suites; Hilton Garden Inn
+"Accor" | Novotel; Ibis; Sofitel; Fairmont; Raffles; Mercure; Pullman
+=LSE:IHG | Holiday Inn; InterContinental; Crowne Plaza; Kimpton; Six Senses; Regent Hotels
+=NYSE:H | Park Hyatt; Grand Hyatt; Andaz; Thompson Hotels
+"OYO" | Motel 6; OYO Rooms; Townhouse; Belvilla
+"EIH" | Oberoi Hotels; Trident Hotels
+cascade | Four Seasons Hotels
+"Brookfield" | The Leela; Westinghouse (51%); Center Parcs
+"Yum" | KFC; Taco Bell; Habit Burger
+"Restaurant Brands" | Burger King; Popeyes; Tim Hortons; Firehouse Subs
+~Roark Capital | Subway; Dunkin'; Baskin-Robbins; Arby's; Buffalo Wild Wings; Sonic Drive-In; Jimmy John's; Cinnabon; Auntie Anne's
+"Jubilant FoodWorks" | Domino's (India); Popeyes (India); Hong's Kitchen
+"JAB Holding Company" | Pret A Manger; Panera Bread; Espresso House; National Veterinary Associates
+"Philip Morris International" | Marlboro (outside the US); IQOS; Zyn; L&M; Chesterfield
+"Altria" | Marlboro (US); Copenhagen; NJOY; Black & Mild
+"British American Tobacco" | Dunhill cigarettes; Lucky Strike; Kent; Pall Mall; Vuse; Newport; Camel (US); Rothmans
+"Japan Tobacco" | Camel (outside the US); Winston (outside the US); Mevius; Benson & Hedges
+"Costco" | Kirkland Signature
+"CVS Health" | CVS Pharmacy; Aetna; Caremark; Omnicare
+"UnitedHealth" | Optum; UnitedHealthcare; Change Healthcare
+ahold | Albert Heijn; Stop & Shop; Food Lion; Giant Food; Hannaford; bol; Delhaize
+=LSE:SBRY | Argos; Nectar
+~TDR Capital | Asda; David Lloyd Clubs
+~Sycamore Partners | Walgreens; Boots; Staples; Hot Topic
+~Albrecht family (Aldi Nord) | Trader Joe's; Aldi Nord
+~Albrecht family (Aldi Süd) | Aldi Süd; Aldi (US, UK, Australia)
+"Schwarz Group" | Lidl; Kaufland
+~Mulliez family | Auchan; Decathlon; Leroy Merlin; Kiabi; Norauto
+"IKEA" | IKEA stores; TaskRabbit
+"Seven & i" | 7-Eleven; Speedway
+"Alimentation Couche-Tard" | Circle K; Couche-Tard
+"Avenue Supermarts" | DMart
+"Berkshire Hathaway" | GEICO; BNSF Railway; Duracell; Dairy Queen; Fruit of the Loom; See's Candies; Benjamin Moore; NetJets; Brooks running shoes; Clayton Homes; Pampered Chef; Pilot Flying J; Precision Castparts
+"Morgan Stanley" | E*Trade; Eaton Vance
+"Charles Schwab" | TD Ameritrade; thinkorswim
+"UBS" | Credit Suisse; PaineWebber
+"Allianz" | PIMCO; Euler Hermes; Allianz Trade
+"JPMorgan Chase" | Chase; First Republic; Nutmeg; Sapphire card
+"Capital One" | Discover; Diners Club
+"Lloyds" | Halifax; Bank of Scotland; Scottish Widows; MBNA (UK)
+"NatWest" | Royal Bank of Scotland; Coutts; Ulster Bank
+"HSBC" | First Direct; Hang Seng Bank
+paytm | Paytm
+"AbbVie" | Humira; Botox; Skyrizi; Rinvoq; Juvéderm
+"Merck" | Keytruda; Gardasil; Januvia
+"Pfizer" | Comirnaty; Paxlovid; Prevnar; Eliquis (shared)
+=NASDAQ:VTRS | Viagra; Lipitor; EpiPen; Lyrica; Zoloft
+"Novo Nordisk" | Ozempic; Wegovy; Rybelsus; NovoLog
+"Eli Lilly" | Mounjaro; Zepbound; Trulicity; Humalog
+"Sanofi" | Dupixent; Lantus
+~CD&R and Sanofi (Opella) | Doliprane; Dulcolax; Allegra; Buscopan; Enterogermina
+"Bayer" | Aspirin; Claritin; Monsanto; Roundup; Canesten; Bepanthen; Alka-Seltzer; Saridon
+"Sherwin-Williams" | Valspar; Dutch Boy; Krylon; Minwax; Suvinil
+=EURONEXT:AKZA | Dulux (UK); Sikkens; International Paint
+"JSW Group" | Dulux (India); JSW Paints; JSW Steel; JSW Cement
+kirkbi | LEGO; Legoland (part of Merlin); Madame Tussauds (part of Merlin); BrickLink
+"Mattel" | Barbie; Hot Wheels; Fisher-Price; UNO; Thomas & Friends; American Girl; Matchbox
+"Hasbro" | Monopoly; Nerf; Transformers; My Little Pony; Play-Doh; Magic: The Gathering; Dungeons & Dragons; Peppa Pig
+"Bandai Namco" | Gundam; Pac-Man; Tamagotchi; Elden Ring; Tekken
+"Take-Two" | Grand Theft Auto; Rockstar Games; NBA 2K; Zynga; FarmVille; Civilization; Red Dead Redemption
+~Sega Sammy | Sonic the Hedgehog; Angry Birds; Football Manager
+krafton | PUBG; Battlegrounds Mobile India; Subnautica
+"Epic Games" | Fortnite; Unreal Engine; Rocket League; Fall Guys
+~Gabe Newell (Valve) | Steam; Counter-Strike; Dota 2; Steam Deck
+=HKEX:9992 | Labubu; Pop Mart
+"Haier" | GE Appliances; Candy; Hoover (Europe); Fisher & Paykel; Casarte; Haier Smart Home
+~Whirlpool Corporation | Whirlpool; KitchenAid; Maytag; Brastemp; JennAir
+~Electrolux (Wallenberg-backed) | AEG; Frigidaire; Zanussi; Electrolux
+bosch | Bosch appliances; Siemens home appliances; Neff; Gaggenau; Bosch power tools; Dremel
+koc | Beko; Grundig; Hotpoint (Europe); Arçelik; Tofaş
+"Midea" | Toshiba home appliances; Eureka vacuums; Kuka robots; Comfee
+~Hisense Group (Qingdao city) | Hisense; Gorenje; Toshiba TVs; ASKO; Vidaa
+=EURONEXT:SK | Tefal; Moulinex; Krups; Rowenta; WMF; All-Clad
+~James Dyson | Dyson
+~De Longhi family | De'Longhi; Kenwood kitchen machines; La Marzocco; Nutribullet
+~Newell Brands | Sharpie; Rubbermaid; Coleman; Yankee Candle; Crock-Pot; Parker Pen; Paper Mate; Graco
+~Crompton Greaves Consumer (widely held) | Crompton fans; Butterfly appliances
+"Schneider Electric" | APC; Luminous; Square D; Conzerv
+"Exide" | Exide batteries (India)
+~Amara Raja (Galla family) | Amaron
+=NYSE:SWK | DeWalt; Stanley tools; Black+Decker; Craftsman; Cub Cadet
+=HKEX:669 | Milwaukee Tool; Ryobi power tools; Hoover (US); Dirt Devil; Vax
+"Bharti Airtel" | Airtel; Airtel Payments Bank; Wynk; Airtel Africa
+"Vodafone Idea" | Vi
+"Deutsche Telekom" | T-Mobile; Magenta; Telekom; Sprint (via T-Mobile US)
+"Verizon" | TracFone; Visible; Frontier internet; Fios
+"BT Group" | EE; Openreach; Plusnet
+"Nokia" | Bell Labs; Alcatel-Lucent; Infinera
+"ExxonMobil" | Esso; Mobil 1; Mobil; Exxon; XTO Energy
+"Chevron" | Texaco; Caltex; Hess
+"Indian Oil" | Indane; Servo lubricants; IndianOil pumps
+"BP" | Aral; Amoco; bp pulse; TravelCenters of America
+"DHL" | DHL Express; Blue Dart; Deutsche Post
+"FedEx" | TNT Express; FedEx Office
+"3M" | Post-it; Scotch tape; Scotch-Brite; Command strips; Nexcare; Littmann stethoscopes
+=ASX:WES | Bunnings; Kmart Australia; Officeworks; Priceline Pharmacy
+"Clorox" | Pine-Sol; Brita (Americas); Burt's Bees; Glad; Hidden Valley Ranch; Kingsford
+"Church & Dwight" | Arm & Hammer; Trojan; OxiClean; Batiste; Nair; Waterpik; Touchland
+=XETR:BEI | Nivea; Eucerin; La Prairie; Hansaplast; Aquaphor; Coppertone; tesa tape
+=XETR:HEN | Persil (Germany); Schwarzkopf; Loctite; Pritt; Pril (Germany); Syoss; got2b; Purex; Dial soap
+"Kao" | Bioré; Jergens; Curél; John Frieda; Laurier; Molton Brown
+=TSE:8113 | MamyPoko; Sofy
+=EURONEXT:ENX | Euronext Paris; Euronext Amsterdam; Borsa Italiana; Athens Stock Exchange
+"Intercontinental Exchange" | New York Stock Exchange; NYSE; Brent futures (ICE); Black Knight
+"Nasdaq" | Nasdaq Stock Market; Nasdaq Stockholm; Verafin
+=LSE:LSEG | London Stock Exchange; Refinitiv; FTSE Russell; Tradeweb
+"S&P Global" | S&P 500 index; Dow Jones Industrial Average; Platts; Crisil; Capital IQ

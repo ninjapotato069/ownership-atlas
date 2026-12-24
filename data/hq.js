@@ -284,4 +284,5 @@ module.exports = {
   tyson_fam: 'springdale', vachani: 'noida', vietcombank: 'hanoi', viettel: 'hanoi', vinfast: 'haiphong', vingroup: 'hanoi',
   vodacom: 'johannesburg', wallenberg_found: 'stockholm', walmex: 'mexicocity', wangwei: 'shenzhen', wangxing: 'beijing',
   yoovidhya: 'bangkok', ypf: 'buenosaires', zengyuqun: 'ningde', zhang_ym: 'beijing', zuckerberg: 'menlopark',
+  organon: 'newyork', jetro: 'newyork', aes: 'arlington', gip: 'newyork', biotechne: 'minneapolis', ltbt: 'sanfrancisco',
 };

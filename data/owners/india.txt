@@ -1,0 +1,110 @@
+# ---- Indian companies: promoters and parents ----
+NSE:ICICIAMC: icici 53, =LSE:PRU 35
+NSE:ENRIN: siemensenergy 69, =XETR:SIE 6
+NSE:MAXHEALTH: soi{Abhay Soi; IN} 23.7f
+NSE:GVT&D: =NYSE:GEV 51
+NSE:PERSISTENT: deshpande{Anand Deshpande family; IN} 30.5f
+NSE:TMPV: tata_sons 42.6
+NSE:LLOYDSME: gupta_lloyds{Gupta family (Lloyds) and Thriveni; IN} 63f
+NSE:MOTILALOFS: motilal{Motilal Oswal and Raamdeo Agrawal; IN} 68f
+NSE:UNOMINDA: minda{Nirmal Minda family; IN} 68.5f
+NSE:JSWINFRA: jswgroup 83f
+NSE:BAJAJHFL: =NSE:BAJFINANCE 87
+NSE:LTF: =NSE:LT 66
+NSE:MAHABANK: gov_in 73.6
+NSE:APARINDS: desai_apar{Desai family (Apar); IN} 57.8f
+NSE:WELCORP: goenka_welspun{B.K. Goenka family (Welspun); IN} 50f
+NSE:SONACOMS: kapur_sona{Kapur family (Sona Autocomp); IN} 28f
+NSE:FLUOROCHEM: jain_inox{Jain family (INOXGFL); IN} 61.5f
+NSE:NAVINFLUOR: mafatlal{Vishad Mafatlal; IN} 27f
+NSE:ANTHEM: bhardwaj_anthem{Ajay Bhardwaj and founders (Anthem); IN} 74.7f
+NSE:SCHAEFFLER: =XETR:SHA0 74
+NSE:JSL: jindal_ratan{Ratan Jindal family; IN} 60.7f
+NSE:GICRE: gov_in 82.4
+NSE:RADICO: khaitan_radico{Lalit Khaitan family; IN} 40f
+NSE:PIRAMALFIN: piramal_fam{Ajay Piramal family; IN} 46f
+NSE:PPLPHARMA: piramal_fam 35f
+NSE:AEGISLOG: chandaria{Chandaria family (Aegis); IN} 58f
+NSE:AEGISVOPAK: =NSE:AEGISLOG 47, =EURONEXT:VPK 42
+NSE:ABBOTINDIA: abbott 75
+NSE:GLAND: =SSE:600196 51.8
+NSE:CUPID: halwasiya{Aditya Kumar Halwasiya; IN} 45f
+NSE:FACT: gov_in 90
+NSE:CPPLUS: khemka{Khemka family (Aditya Infotech); IN} 77f
+NSE:SBICARD: sbi 68.6
+NSE:BERGEPAINT: dhingra{Dhingra family; IN} 75f
+NSE:LTTS: =NSE:LT 73.6
+NSE:POONAWALLA: poonawalla 64f
+NSE:GLAXO: gsk 75
+NSE:IPCALAB: godha{Godha family (Ipca); IN} 44.7f
+NSE:MPHASIS: blackstone 40
+NSE:SUNDARMFIN: santhanam{Santhanam family (TVS group); IN} 37f
+NSE:BALKRISIND: poddar_bkt{Poddar family (BKT); IN} 58f
+NSE:SAILIFE: kanumuri{Kanumuri family; IN} 35f
+NSE:APLAPOLLO: gupta_apl{Sanjay Gupta family (APL Apollo); IN} 28f
+NSE:COLPAL: colgate 51
+NSE:AIIL: dangi{Sanjay Dangi family; IN} 68f
+NSE:PTCIL: agarwal_ptc{Sachin Agarwal family; IN} 59f
+NSE:EMCURE: mehta_emcure{Satish Mehta family (Emcure); IN} 78f
+NSE:KPRMILL: ramasamy{K.P. Ramasamy family; IN} 67.5f
+NSE:MEDANTA: trehan{Naresh Trehan; IN} 33f
+NSE:HDBFS: hdfcbank 74
+NSE:ANANDRATHI: rathi{Anand Rathi family; IN} 42.7f
+NSE:ENDURANCE: jain_endurance{Anurang Jain family; IN} 75f
+NSE:AJANTPHARM: agrawal_ajanta{Agrawal family (Ajanta); IN} 66f
+NSE:NH: shetty_d 64f
+NSE:VOLTAS: tata_sons 26.6, =NSE:TATAINVEST 3
+NSE:TIINDIA: murugappa 44f
+NSE:VMM: samayat{Samayat (Partners Group and Kedaara); IN; fund} 54
+NSE:JKCEMENT: singhania_jkc{Singhania family (JK Cement); IN} 45.7f
+NSE:SUPREMEIND: taparia{Taparia family; IN} 48.9f
+NSE:WOCKPHARMA: khorakiwala{Habil Khorakiwala family; IN} 49f
+NSE:ACUTAAS: patel_acutaas{Naresh Patel family (Acutaas); IN} 32f
+NSE:NHIT: cpp 25
+NSE:M&MFIN: mahindra 52.5
+NSE:GODREJIND: godrej 69f
+NSE:SHYAMMETL: agarwal_shyam{Agarwal family (Shyam Metalics); IN} 74.6f
+NSE:BLUESTARCO: advani{Advani family (Blue Star); IN} 36.5f
+NSE:KEI: gupta_kei{Anil Gupta family (KEI); IN} 35f
+NSE:FORCEMOT: firodia{Abhay Firodia family; IN} 61.6f
+NSE:ANGELONE: thakkar{Dinesh Thakkar family; IN} 29f
+NSE:CRAFTSMAN: ravi_craftsman{Srinivasan Ravi family; IN} 48.7f
+NSE:IRCTC: gov_in 62.4
+NSE:MINDSPACE.RR: raheja_k{K Raheja Corp; IN; pvu} 64f
+NSE:EXIDEIND: raheja_exide{Rajan Raheja group (Chloride Eastern); IN} 46f
+NSE:PAGEIND: genomal{Genomal family; IN} 42.9f
+NSE:SYRMA: tandon{Tandon family (Syrma SGS); IN} 43f
+NSE:LALPATHLAB: lal_path{Arvind Lal family; IN} 53.5f
+NSE:NUVAMA: pag{PAG; HK; fund} 54.7
+NSE:KIMS: bollineni{Bhaskar Rao Bollineni family; IN} 34f
+NSE:THERMAX: aga{Aga and Pudumjee family; IN} 62f
+NSE:PREMIERENE: saluja{Saluja family (Premier Energies); IN} 64f
+NSE:ASTRAL: engineer{Sandeep Engineer family; IN} 54f
+NSE:HUDCO: gov_in 75
+NSE:3MINDIA: threem 75
+NSE:LINDEINDIA: linde 75
+NSE:ASAHIINDIA: labroo{Labroo family; IN} 29f, =TSE:5201 22, =NSE:MARUTI 11
+NSE:DATAPATTNS: rangarajan{S. Rangarajan and Rekha Murthy; IN} 42f
+NSE:TATAINVEST: tata_sons 68.5
+NSE:LICHSGFIN: lic 45
+NSE:NEULANDLAB: davuluri{Davuluri family; IN} 32.6f
+NSE:AIAENG: shah_aia{Bhadresh Shah family; IN} 58.5f
+NSE:CDSL: bse 15
+NSE:ACMESOLAR: upadhyay{Manoj Upadhyay family (ACME); IN} 83f
+NSE:PNBHOUSING: pnb 28C
+NSE:HSCL: choudhary_h{Choudhary family (Himadri); IN} 51f
+NSE:STLTECH: agarwal_sterlite{Agarwal family (Sterlite Technologies); IN} 44f
+NSE:GABRIEL: anand_g{Anand family (Anand Group); IN} 55f
+NSE:JUBLFOOD: bhartia{Bhartia family (Jubilant); IN} 40f
+NSE:MSUMI: =NSE:MOTHERSON 33.4, =TSE:5802 25
+NSE:APOLLOTYRE: kanwar{Kanwar family; IN} 37f
+NSE:TATATECH: =NSE:TMPV 53.4
+NSE:HFCL: nahata{Mahendra Nahata; IN} 31f
+NSE:MRPL: ongc 71.6, hpcl 17
+NSE:ESCORTS: =TSE:6326 54, nanda{Nanda family (Escorts); IN} 11
+NSE:ABSLAMC: =NSE:ABCAPITAL 44.9, =TSX:SLF 29.9
+NSE:GODFRYPHLP: modi_kk{K.K. Modi family; IN} 47f, =NYSE:PM 25
+NSE:SCHNEIDER: =EURONEXT:SU 75
+NSE:MANAPPURAM: nandakumar{V.P. Nandakumar family; IN} 29f, bain 18
+NSE:PIIND: singhal_pi{Singhal family (PI Industries); IN} 46f
+NSE:IIFL: jain_iifl{Nirmal Jain and R. Venkataraman; IN} 25f, =TSX:FFH 15

@@ -109,7 +109,7 @@ module.exports = [
 ["pfizer","allergan",2016,2016,null,"mrg",160,"Tax-inversion merger killed by new US Treasury rules","X"],
 ["abbvie","allergan",2020,0,100,"acq",63,"",""],
 ["jnj","kenvue",2023,2024,null,"fnd",null,"Spun off in 2023",""],
-["kimberly","kenvue",2025,0,100,"acq",48.7,"Expected to close by the end of 2026","P"],
+["kimberly","kenvue",2026,0,100,"acq",48.7,"Agreed in November 2025, completed 2 November 2026",""],
 ["roche","genentech",1990,2009,60,"stk",2.1,"60% for $2.1B in 1990",""],
 ["roche","genentech",2009,0,100,"acq",46.8,"Bought the remaining 44%",""],
 ["novartis","roche",2001,2021,33,"stk",null,"Sold back to Roche for $20.7B in 2021",""],

@@ -66,7 +66,7 @@ module.exports = [
 ["reliance","mumbaiindians",2008,0,100,"fnd",0.112,"Won the 2008 IPL auction for $111.9M",""],
 ["india_cements","csk",2008,2015,100,"fnd",0.091,"Won the 2008 auction for $91M; moved to a separate company in 2015",""],
 ["unitedspirits","rcb",2008,2026,100,"fnd",0.112,"Vijay Mallya's group won the 2008 auction for $111.6M; part of Diageo-controlled United Spirits from 2014",""],
-["birla_fam","rcb",2026,0,null,"acq",1.78,"Led the consortium (with Times Internet, Bolt Ventures and Blackstone) that bought 100% for ₹16,660 crore; cleared by the Competition Commission in July 2026",""],
+["birla_fam","rcb",2026,0,null,"acq",1.78,"Led the consortium (with Times Internet, Bolt Ventures and Blackstone) that bought 100% for ₹16,660 crore; completed 17 December 2026",""],
 ["timesgroup","rcb",2026,0,null,"stk",null,"Co-led the 2026 purchase through Times Internet",""],
 ["blackstone","rcb",2026,0,null,"stk",null,"Joined the 2026 purchase through its BXPE fund",""],
 ["cvc","gujarattitans",2021,2025,100,"fnd",0.75,"Won the new franchise for ₹5,625 crore in 2021",""],

@@ -1,0 +1,59 @@
+# ---- Who stands behind the parent companies that Wikidata adds (names in quotes, as they appear in the atlas) ----
+"China COSCO Shipping": gov_cn 100
+"China Ocean Shipping Co., Ltd.": "China COSCO Shipping" 100
+"China Shipping Group": "China COSCO Shipping" 100
+"China South Industries Group": gov_cn 100
+"China Minmetals": gov_cn 100
+"China Metallurgical Group Corporation": "China Minmetals" 100
+"China National Nuclear Corporation": gov_cn 100
+"China State Railway Group": gov_cn 100
+"China Resources": gov_cn 100
+"China Three Gorges Corporation": gov_cn 100
+"China Telecommunications Corporation": gov_cn 100
+"China Taiping Insurance Group Limited": gov_cn 100
+"China National Aviation Fuel": gov_cn 100
+"China National Coal Group": gov_cn 100
+"China Southern Air Holding Company": gov_cn 100
+"China Railway Engineering Corporation": gov_cn 100
+"State Power Investment Corporation": gov_cn 100
+"China Datang Corporation Ltd.": gov_cn 100
+"CRRC Group Corporation": gov_cn 100
+"China Huaneng Group Co., Ltd.": gov_cn 100
+"Huaneng International Power Development Corporation": "China Huaneng Group Co., Ltd." 75
+"North United Power Corporation": "China Huaneng Group Co., Ltd." 51
+"China Poly Group Corporation": gov_cn 100
+"China Film Group Corporation": gov_cn 100
+"China National Aviation Holding": gov_cn 100
+"China Everbright Group Ltd.": gov_cn 63
+"Wuhan Iron and Steel Corporation": baowu 100
+"China Bluestar": sinochem 100
+"Beijing Energy Holding Co., Ltd.": cn_local 100
+"Shanghai Automotive Industry Corporation (Group)": cn_local 100
+"BAIC Group": cn_local 100
+"Shanghai Media Group": cn_local 100
+"Shanghai Lujiazui Group": cn_local 100
+"Jiangsu Guoxin Investment Group Limited": cn_local 100
+"China National Heavy Duty Truck Group": cn_local 65
+"Phoenix Publishing & Media Group": cn_local 100
+"Anhui Conch Group Co., Ltd": cn_local 51
+"Shanghai Springtour International Travel Agency (Group) C…": wang_zhenghua{Wang Zhenghua (Spring Airlines); CN} fC
+"Shagang Group": shen_wenrong{Shen Wenrong family (Shagang); CN} fC
+"State Grid Brazil Power Participações S.A.": stategrid 100
+"Rostec": gov_ru 100
+"Hanjin": cho_hanjin{Cho Won-tae family (Hanjin); KR} 20f
+"Suntory Holdings": torii_saji{Saji and Torii families (Suntory); JP} 89f
+"Österreichische Beteiligungs AG": %AT 100
+"ENAIRE": gov_es 100
+"JAB Holding Company": reimann{Reimann family (JAB); DE} 90f
+"Bertelsmann": mohn{Mohn family and Bertelsmann foundations; DE} fC
+"Schott AG": "Carl-Zeiss-Stiftung" 100
+"Solidium": %FI 100
+"Employees Provident Fund": gov_my C
+"Korea Development Bank": gov_kr 100
+"Kirkbi Invest": kirkbi 100
+"APMH Invest": apm_found 100
+"Vedanta Resources": anil_agarwal{Anil Agarwal family; GB} 100f
+"Pentland Group": rubin{Rubin family (Pentland); GB} 100f
+"Evergreen Group": chang_evergreen{Chang family (Evergreen); TW} fC
+"WME Group": silverlake C
+"Zhengzhou Yutong Group": tang_yuxiang{Tang Yuxiang and Yutong managers; CN} fC

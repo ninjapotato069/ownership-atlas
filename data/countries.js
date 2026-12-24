@@ -15,7 +15,7 @@ BS:["Bahamas","LA","044",-77.4,25.0], LU:["Luxembourg","EU","442",6.1,49.8], IL:
 KR:["South Korea","EA","410",127.8,36.3], FI:["Finland","EU","246",26,62], SE:["Sweden","EU","752",16,62],
 CZ:["Czechia","EU","203",15.5,49.8], AT:["Austria","EU","040",14.5,47.6], AU:["Australia","SE","036",134,-25],
 GR:["Greece","EU","300",22,39.5], IE:["Ireland","EU","372",-8,53.2],
-ID:["Indonesia","SE","360",117,-2.5], NG:["Nigeria","ME","566",8,9.5], DZ:["Algeria","ME","012",3,28],
+ID:["Indonesia","SE","360",117,-2.5], NG:["Nigeria","ME","566",8,9.5], AO:["Angola","ME","024",18,-12.5], DZ:["Algeria","ME","012",3,28],
 TH:["Thailand","SE","764",101,15], TR:["Turkey","EU","792",35,39], PH:["Philippines","SE","608",122,12.5], PL:["Poland","EU","616",19.4,52],
 AR:["Argentina","LA","032",-64,-34], NZ:["New Zealand","SE","554",174,-41], SV:["El Salvador","LA","222",-88.9,13.8],
 VN:["Vietnam","SE","704",106,16], CL:["Chile","LA","152",-71,-35], CO:["Colombia","LA","170",-74,4.5],

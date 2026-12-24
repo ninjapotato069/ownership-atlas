@@ -166,7 +166,7 @@ TV_HEAD = {'Origin': 'https://www.tradingview.com', 'Referer': 'https://www.trad
 TV_COLS = ['name', 'description', 'country', 'sector', 'industry', 'market_cap_basic', 'close',
            'currency', 'change', 'Perf.W', 'Perf.1M', 'Perf.YTD', 'Perf.Y', 'total_revenue_ttm',
            'net_income_ttm', 'number_of_employees', 'exchange', 'type', 'subtype', 'typespecs',
-           'is_primary', 'isin']
+           'is_primary', 'isin', 'float_shares_percent_current', 'number_of_shareholders_fy']
 MARKETS = ['america', 'argentina', 'australia', 'austria', 'bahrain', 'bangladesh', 'belgium', 'brazil',
            'canada', 'chile', 'china', 'colombia', 'cyprus', 'czech', 'denmark', 'egypt', 'estonia',
            'finland', 'france', 'germany', 'greece', 'hongkong', 'hungary', 'iceland', 'india', 'indonesia',
@@ -355,6 +355,8 @@ def tradingview(amap=None):
         m = num(r.get('market_cap_basic'))
         if m is None or m < READ_MIN:
             continue
+        if FOREIGN_LINE.match(r['s']) and not r.get('pri', True) and r['s'] not in amap:
+            continue                             # a receipt or second line abroad; the company's own line counts
         rows.append({
             's': r['s'], 'n': (r.get('description') or r.get('name') or '').strip(),
             'cc': country_code(r.get('country'), unknown), 'sec': r.get('sector') or '',
@@ -364,6 +366,8 @@ def tradingview(amap=None):
             'rev': num(r.get('total_revenue_ttm')), 'ni': num(r.get('net_income_ttm')),
             'emp': num(r.get('number_of_employees')), 'dr': t == 'dr', 'pri': r.get('pri', True),
             'isin': r.get('isin') if isinstance(r.get('isin'), str) else None,
+            # who holds it: the share of the company that trades freely, and how many shareholders it reports
+            'ff': num(r.get('float_shares_percent_current')), 'nsh': num(r.get('number_of_shareholders_fy')),
         })
     if unknown:
         log('countries without a code:', ', '.join(sorted(unknown)))
@@ -371,6 +375,13 @@ def tradingview(amap=None):
 
 
 TEMP = re.compile(r'\bTEMP\b')
+# Lines of foreign companies on exchanges that list the whole world (Brazilian and Canadian receipts, London's
+# international order book, German regional exchanges). Left alone, they linger after a company is bought and delisted.
+FOREIGN_LINE = re.compile(r'^(?:BMFBOVESPA:\w+3[2-9]|LSE:0\w{3}|LSIN:|NEO:|DUS:|FWB:|SWB:|TRADEGATE:|MUN:|HAM:|HAN:|GETTEX:)')
+
+
+# Second lines of a company that the rules below cannot see, because the name differs.
+EXTRA_LINES = {'TSX:QSP.UN': 'NYSE:QSR', 'HKEX:3986': 'SSE:603986', 'SIX:UHRN': 'SIX:UHR', 'JSE:SOLBE1': 'JSE:SOL', 'HKEX:2985': 'HKEX:241'}
 
 
 def dedupe(rows, amap=None):
@@ -380,11 +391,17 @@ def dedupe(rows, amap=None):
     amap = amap or {}
     rows.sort(key=lambda r: (r.get('dr', False), bool(NOT_COMMON.search(r['n'])), not r.get('pri', True),
                              bool(TEMP.search(r['n'])), r['s'] not in amap, -r['m']))
-    seen, out, dropped, near = {}, [], [], {}
+    seen, out, dropped, near, books = {}, [], [], {}, {}
+    here = {r['s']: r for r in rows}
     for r in rows:
         name = norm(r['n'], strict=True)
         key = (r['cc'], name)
-        twin = seen.get(key)
+        twin = seen.get(key) or here.get(EXTRA_LINES.get(r['s']))
+        if twin is None and (r.get('rev') or 0) > 1e8 and r.get('ni'):
+            # the same revenue and profit to the dollar at the same value: another line under another name
+            q = books.get((r['cc'], r['rev'], r['ni']))
+            if q is not None and abs(q['m'] - r['m']) <= 0.02 * q['m']:
+                twin = q
         secondary = r.get('dr') or not r.get('pri', True) or NOT_COMMON.search(r['n'])
         if twin is None and secondary:
             # Another line of a company already listed: same country, same first word, same value.
@@ -397,6 +414,8 @@ def dedupe(rows, amap=None):
             dropped.append(r['s'])
             continue
         seen[key] = r
+        if r.get('rev') and r.get('ni'):
+            books.setdefault((r['cc'], r['rev'], r['ni']), r)
         near.setdefault((r['cc'], (name.split() or [''])[0]), []).append(r)
         out.append(r)
     if dropped:
@@ -549,7 +568,7 @@ def update_universe(rows, amap):
 
 # ---------------------------------------------------------------- output
 
-COLS = ['s', 'n', 'cc', 'sec', 'ind', 'm', 'px', 'd1', 'w1', 'm1', 'ytd', 'y1', 'rev', 'ni', 'emp', 'a']
+COLS = ['s', 'n', 'cc', 'sec', 'ind', 'm', 'px', 'd1', 'w1', 'm1', 'ytd', 'y1', 'rev', 'ni', 'emp', 'a', 'ff', 'nsh']
 
 
 def sig(x, digits=4):
@@ -582,9 +601,10 @@ def write(rows, uni, amap, checks):
                  sig(r.get('px')), sig(r.get('d1'), 3), sig(r.get('w1'), 3), sig(r.get('m1'), 3), sig(r.get('ytd'), 3),
                  sig(r.get('y1'), 3), None if r.get('rev') is None else round(r['rev'] / 1e6),
                  None if r.get('ni') is None else round(r['ni'] / 1e6), None if r.get('emp') is None else int(r['emp']),
-                 r['a']] for r in keep]
+                 r['a'], None if r.get('ff') is None or not 0 <= r['ff'] <= 100 else round(r['ff']),
+                 None if not r.get('nsh') or r['nsh'] < 1 else int(r['nsh'])] for r in keep]
     doc = {'v': 1, 'asOf': now.isoformat().replace('+00:00', 'Z'), 'source': 'TradingView screener',
-           'units': 'm, rev and ni in US$ millions; px in US$; d1 w1 m1 ytd y1 are % changes',
+           'units': 'm, rev and ni in US$ millions; px in US$; d1 w1 m1 ytd y1 are % changes; ff is the free float in %; nsh the number of shareholders',
            'threshold': ADD_MIN, 'floor': READ_MIN, 'count': len(keep),
            'matched': sum(1 for r in keep if r['a'] in amap.values()), 'cols': COLS,
            'sectors': sectors, 'industries': industries,

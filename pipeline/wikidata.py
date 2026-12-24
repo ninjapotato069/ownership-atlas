@@ -334,6 +334,44 @@ def org_details(qids):
     return out
 
 
+def extras(qids):
+    """What a company owns and who founded and runs it: {qid: {sub: [names], fo: [names], ceo: [name, since]}}.
+    Subsidiaries, holdings and brands are listed with the best known first (by the number of Wikipedia editions)."""
+    q = ('SELECT ?item ?v ?l ?n ?start WHERE { VALUES ?item { %s } ?item p:%s ?st . ?st ps:%s ?v . '
+         'FILTER NOT EXISTS { ?st pq:P582 [] } FILTER NOT EXISTS { ?st wikibase:rank wikibase:DeprecatedRank } '
+         'FILTER NOT EXISTS { ?v wdt:P576 [] } '
+         '?v rdfs:label ?l FILTER(LANG(?l) = "en") OPTIONAL { ?v wikibase:sitelinks ?n } OPTIONAL { ?st pq:P580 ?start } }')
+    own, fo, ceo = {}, {}, {}
+    stop = time.time() + 15 * 60
+
+    def ask(part, prop):
+        if time.time() > stop:
+            raise TimeoutError('time for this step is up')
+        return sparql(q % (' '.join('wd:' + i for i in part), prop, prop))
+    for prop, kind in (('P355', 'own'), ('P1830', 'own'), ('P1716', 'own'), ('P112', 'fo'), ('P169', 'ceo')):
+        for r in batched(sorted(qids), 120, lambda part: ask(part, prop)):
+            i, v, name = qid(r.get('item')), qid(r.get('v')), (r.get('l') or '').strip()
+            if not i or not name or len(name) > 60 or i == v:
+                continue
+            n = int(r['n']) if (r.get('n') or '').isdigit() else 0
+            if kind == 'own':
+                own.setdefault(i, {})[v] = (n, name)
+            elif kind == 'fo':
+                fo.setdefault(i, {})[v] = (n, name)
+            else:
+                ceo.setdefault(i, []).append((r.get('start') or '', name))
+    out = {}
+    for i, d in own.items():
+        out.setdefault(i, {})['sub'] = [n for _, n in sorted(d.values(), key=lambda x: (-x[0], x[1]))][:24]
+    for i, d in fo.items():
+        out.setdefault(i, {})['fo'] = [n for _, n in sorted(d.values(), key=lambda x: (-x[0], x[1]))][:4]
+    for i, xs in ceo.items():
+        dated = sorted(x for x in xs if x[0])
+        if dated:
+            out.setdefault(i, {})['ceo'] = [dated[-1][1], year(dated[-1][0])]       # only with a start date: undated ones are often old
+    return out
+
+
 # ---------------------------------------------------------------- run
 
 def save_doc(cache, companies, orgs, rels, tried, full, partial=False):
@@ -342,7 +380,9 @@ def save_doc(cache, companies, orgs, rels, tried, full, partial=False):
            'companies': companies, 'orgs': orgs, 'rels': rels, 'tried': tried,
            'note': 'From Wikidata (CC0). Owners: parent organisations (P749) and holders (P127) with a stated share of '
                    '%d%% or more, or a state; statements with an end date, owners that were dissolved and custodian or '
-                   'nominee holders are left out.' % int(MIN_STAKE * 100)}
+                   'nominee holders are left out. minor: smaller stated holdings; extra: subsidiaries and brands, '
+                   'founders and chief executives.' % int(MIN_STAKE * 100)}
+    doc.update({k: cache[k] for k in ('minor', 'extra') if cache.get(k)})
     os.makedirs(LIVE, exist_ok=True)
     with open(OUT + '.part', 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
@@ -412,13 +452,15 @@ def main(mode):
     rels2 = owners(level2) if level2 else []
     up2 = {r['s'] for r in rels2} - known - set(orgs)
     orgs.update(org_details(up2))
-    seen, all_rels = set(), []
+    seen, all_rels, minor = set(), [], {}
     for r in prev_rels + rels + rels2:
         o = orgs.get(r['s'], {})
         if o.get('k') == 'none' or o.get('x'):
             continue          # not an owner, or an owner that no longer exists
         if r['p'] is not None and r['p'] < MIN_STAKE * 100:
-            continue          # small holdings
+            if r['p'] >= 0.5 and r['t'] in known and o.get('l'):      # small holdings: shown on the profile, not as links
+                minor.setdefault(r['t'], {})[r['s']] = [o['l'], round(r['p'], 2), r['y']]
+            continue
         if r['k'] == 'owner' and r['p'] is None and o.get('k') not in ('country', 'gov'):
             continue          # undisclosed holdings count only for a state
         key = (r['s'], r['t'], r['k'])
@@ -429,7 +471,19 @@ def main(mode):
     for q in list(orgs):
         if q in known:
             orgs.pop(q)
+    cache['minor'] = {t: sorted(d.values(), key=lambda x: -x[1])[:12] for t, d in minor.items()} if full else \
+        dict(cache.get('minor', {}), **{t: sorted(d.values(), key=lambda x: -x[1])[:12] for t, d in minor.items()})
     save_doc(cache, companies, orgs, all_rels, tried, full)
+    # What they own, who founded and who runs them: read last, so that trouble here loses nothing above.
+    want = known if full or not cache.get('extra') else {c['q'] for s, c in companies.items() if s in found}
+    if want:
+        try:
+            ex = extras(want)
+            cache['extra'] = ex if full else dict(cache.get('extra', {}), **ex)
+            save_doc(cache, companies, orgs, all_rels, tried, full)
+            log('  what they own and who founded them: %d companies; small holders: %d companies' % (len(cache['extra']), len(cache['minor'])))
+        except Exception as e:
+            log('  extras not read this time: %r' % (e,))
     kinds = {}
     for o in orgs.values():
         kinds[o.get('k')] = kinds.get(o.get('k'), 0) + 1

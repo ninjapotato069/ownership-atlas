@@ -23,12 +23,12 @@ for (const n of nodesRaw) {
   if (!(n[7] >= 1 && n[7] <= 5)) errors.push('bad tier ' + n[0]);
 }
 const KINDS = new Set(['acq', 'mrg', 'stk', 'inv', 'gov', 'jv', 'fnd', 'asset']);
-const links = [];
-for (const l of linksRaw) {
+const links = [], later = [];                                  // later: links with an "=EXCHANGE:SYMBOL" end
+function addLink(l) {
   let [s, t, y, e, p, k, v, note, flag, vt] = l;
   if (l.length !== 9 && l.length !== 10) errors.push('link length ' + s + '>' + t);
   const S = ids.get(s), T = ids.get(t);
-  if (!S || !T) { errors.push('missing endpoint ' + s + '>' + t); continue; }
+  if (!S || !T) { errors.push('missing endpoint ' + s + '>' + t); return; }
   // year null = the later founding year (founders and long-standing owners)
   if (y == null) y = Math.max(S[5], T[5]);
   // optional 10th field: voting power (%) where it differs from the stake, or "C" = controls, figure undisclosed
@@ -43,6 +43,7 @@ for (const l of linksRaw) {
   if (e && e <= y) e = y + 1;
   links.push(vt != null ? [s, t, y, e || 0, p, k, v, note, flag, vt] : [s, t, y, e || 0, p, k, v, note, flag]);
 }
+for (const l of linksRaw) if (l[0][0] === '=' || l[1][0] === '=') later.push(l); else addLink(l);
 for (const g of graveyard) {
   if (g.length !== 11) errors.push('graveyard length ' + g[1]);
   if (g[0] && !ids.has(g[0])) errors.push('graveyard node missing ' + g[0]);
@@ -64,7 +65,18 @@ const wd = Object.assign({companies:{}, orgs:{}, rels:[]}, readLive('wikidata.js
 const IMAP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'industries.json'), 'utf8'));
 const AMAP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'atlas_map.json'), 'utf8'));
 const amap = AMAP.symbols, qmap = AMAP.wikidata || {};
+const FIX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'owner_fixes.json'), 'utf8'));
+const {curatedOwners, widelyHeld, managerHoldings} = require('./owners');
 let markets = readLive('markets.json');
+// A listing mapped to a hand-built entity after the pipeline had added it as a company of its own: one entity again.
+// ... and second lines of a company under another name (pipeline/markets.py merges them from the next refresh on).
+const EXTRA = new Set(['TSX:QSP.UN', 'HKEX:3986', 'SIX:UHRN', 'JSE:SOLBE1', 'HKEX:2985']);
+for (const k of EXTRA) delete universe[k];
+// foreign receipts and order-book lines that were left behind when a company was bought and delisted
+if (markets && Array.isArray(markets.rows)) { const si = markets.cols.indexOf('s'), on = new Set(markets.rows.map(r => r[si])); for (const k of Object.keys(universe)) if (!on.has(k) && /^(?:BMFBOVESPA:\w+3[2-9]|LSE:0\w{3}|LSIN:|NEO:|DUS:|FWB:|SWB:|TRADEGATE:|MUN:|HAM:|HAN:|GETTEX:)/.test(k)) delete universe[k]; }
+if (markets && Array.isArray(markets.rows)) { const si = markets.cols.indexOf('s'); markets.rows = markets.rows.filter(r => !EXTRA.has(r[si])); markets.count = markets.rows.length; }
+const remap = r => { const id = amap[r]; return id && ids.has(id) ? id : null; };
+if (markets && Array.isArray(markets.rows)) { const si = markets.cols.indexOf('s'), ai = markets.cols.indexOf('a'); for (const r of markets.rows) { const id = remap(r[si]); if (id) r[ai] = id; } }
 const YNOW = new Date().getUTCFullYear();
 const ext = {};
 const DROP = new Set('the inc incorporated corp corporation co company cos ltd limited llc lp plc sa sab de cv nv bv se spa ag kgaa ab publ asa oyj as bhd berhad tbk pt pcl public jsc pjsc ojsc kk class cl adr ads gdr reg registered share shares ord ordinary pref preferred non voting unitary unit units holding holdings group grp temp com a b c h n and of'.split(' '));
@@ -86,6 +98,7 @@ for (const r of wd.rels) (ownersOf.get(r.t) || ownersOf.set(r.t, []).get(r.t)).p
 // listed companies
 for (const [sym, m] of Object.entries(universe).sort((a, b) => (mcapB[b[0]] || 0) - (mcapB[a[0]] || 0))) {
   if (ids.has(m.id)) continue;
+  if (amap[sym] && ids.has(amap[sym])) continue;                // a listing of a hand-built entity
   let c = wd.companies[sym] || {};
   // Matched to an operating subsidiary whose parent is the listed holding company (Kirin Brewery for Kirin
   // Holdings, Fifth Third Bank for Fifth Third Bancorp): use the parent instead.
@@ -97,7 +110,7 @@ for (const [sym, m] of Object.entries(universe).sort((a, b) => (mcapB[b[0]] || 0
   const cc = countries[m.cc] ? m.cc : c.cc && countries[c.cc] ? c.cc : null;
   if (!cc) { skipped.push(sym + ' (' + m.cc + ')'); continue; }
   const ind = IMAP.industry[m.ind] || IMAP.sector[m.sec] || 'grp';
-  const name = c.l && c.l.length <= 60 ? c.l : cleanName(m.n);
+  const name = FIX.rename[sym] || (c.l && c.l.length <= 60 ? c.l : cleanName(m.n));
   const f = c.f && c.f >= 1500 && c.f <= YNOW ? c.f : YNOW, v = mcapB[sym] || 0;
   const generic = !c.d || /^(?:[\w-]+ ){0,2}(?:company|corporation|business|enterprise|organi[sz]ation|firm|conglomerate|holding company)$/i.test(c.d.trim());
   const desc = !generic ? capFirst(c.d).replace(/\.?$/, '.') : `Listed company based in ${theName(countries[cc][0])}${m.ind ? ' (' + m.ind.toLowerCase() + ')' : ''}.`;
@@ -142,7 +155,8 @@ function ownerKind(o) {
   if (FUNDLIKE.test(l + ' ' + d)) return 'fund';
   return 'company';
 }
-const kindQ = new Map(Object.entries(wd.orgs).map(([q, o]) => [q, ownerKind(o)]));
+const DROPPED = new Set(FIX.drop_names);
+const kindQ = new Map(Object.entries(wd.orgs).map(([q, o]) => [q, DROPPED.has(o.l) ? 'skip' : ownerKind(o)]));
 // an owner that no longer exists (a dissolution date, or a closed span such as "(1892–2024)" in its description)
 const ended = o => !!o.x || /\(\s*\d{3,4}\s*[–-]\s*\d{3,4}\s*\)/.test(o.d || '');
 const KIND_OF = {human:['fam', 'grp'], gov:['gov', 'gov'], psu:['psu', 'grp'], fund:['fund', 'inv'], foundation:['fam', 'org'], company:['pvu', 'grp']};
@@ -160,6 +174,20 @@ function stateOf(cc, o) {
   }
   return id;
 }
+// Curated owners of listed companies come before anything from Wikidata, and replace it for the companies they cover.
+const {covered: curatedFor, late: parentOwners} = curatedOwners({dir: path.join(DATA_DIR, 'owners'), ids, nodesRaw, links, ext, amap, countries, stateOf, YNOW});
+// hand-built links to companies of the automatic layer; skipped when a company is no longer on the market list
+const bySymbol = new Map(Object.entries(ext).filter(([, x]) => x.s).map(([id, x]) => [x.s, id]));
+for (const l of later) {
+  const [s, t] = l.slice(0, 2).map(x => x[0] !== '=' ? x : amap[x.slice(1)] && ids.has(amap[x.slice(1)]) ? amap[x.slice(1)] : bySymbol.get(x.slice(1)));
+  if (!s || !t) { console.log('  link skipped, not on the market list: ' + l[0] + ' > ' + l[1]); continue; }
+  if (!ids.has(s) || !ids.has(t)) { errors.push('missing endpoint ' + s + '>' + t); continue; }
+  for (const id of [s, t]) if (ext[id] && ext[id].fu && ids.get(id)[5] > l[2]) ids.get(id)[5] = l[2];   // founding year unknown: known to exist by then
+  const y = Math.max(l[2], ids.get(s)[5], ids.get(t)[5]);        // a founding year that Wikidata has later than the deal
+  addLink([s, t, y, ...l.slice(3)]);
+}
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+for (const [q, o] of Object.entries(wd.orgs)) { const id = FIX.same_names[o.l]; if (id && id[0] === '%') qToId.set(q, stateOf(id.slice(1), null)); else if (id && ids.has(id)) qToId.set(q, id); }
 const used = new Set(wd.rels.filter(r => qToId.has(r.t) || wd.orgs[r.t]).map(r => r.s));
 for (let pass = 0; pass < 3; pass++) for (const [q, o] of Object.entries(wd.orgs)) {   // repeated: owners of owners
   if (qToId.has(q) || !used.has(q)) continue;
@@ -192,7 +220,7 @@ const pairs = new Set(links.map(l => l[0] + '>' + l[1]));
 let wdLinks = 0, undated = 0;
 for (const r of relBy.values()) {
   const s = qToId.get(r.s), t = qToId.get(r.t);
-  if (!s || !t || s === t || (!ext[s] && !ext[t]) || pairs.has(s + '>' + t) || pairs.has(t + '>' + s)) continue;
+  if (!s || !t || s === t || curatedFor.has(t) || kindQ.get(r.s) === 'skip' || (!ext[s] && !ext[t]) || pairs.has(s + '>' + t) || pairs.has(t + '>' + s)) continue;
   const S = ids.get(s), T = ids.get(t), p = r.p != null ? Math.round(r.p * 100) / 100 : null;
   if (S[6] || T[6]) continue;                                   // a hand-built entity that no longer exists
   if (p != null && p < 10) continue;                            // small holdings
@@ -206,10 +234,43 @@ for (const r of relBy.values()) {
   if (!dated) { l.push(1); undated++; }
   links.push(l); pairs.add(s + '>' + t); wdLinks++;
 }
+parentOwners();
 // a company the state controls is a public-sector company
 for (const l of links) { const T = ids.get(l[1]); if (ext[l[1]] && T[4] === 'pvt' && typeOf(ids.get(l[0])) === 'gov' && (l[9] === 'C' || l[4] > 50)) T[4] = 'psu'; }
+// widely held companies, and what the largest fund managers hold
+const wide = widelyHeld({file: path.join(DATA_DIR, 'owners', 'wide.txt'), ids, ext, amap, markets});
+for (const l of links) if (l[8] === '' && !l[3] && (l[9] === 'C' || (l[4] || 0) >= 30)) wide.delete(l[1]);   // a controlling owner is recorded
+const NBIM = {nvidia:1.28, apple:1.24, alphabet:1.17, microsoft:1.27, tsmc:1.70, amazon:1.24, broadcom:1.30, samsung:1.88, asml:2.32, skhynix:1.44, meta:1.19, micron:1.25, tesla:1.00, lilly:1.16, amd:1.30, berkshire:0.59, jpm:1.34};
+for (const id of Object.keys(NBIM)) if (!ids.has(id)) console.log('  nbim: no entity ' + id);
+const holdings = managerHoldings({file: path.join(DATA_DIR, 'holders_2026q3.txt'), nbim: NBIM, ids, ext, amap, markets});
+// More about a company from Wikidata, shown on its page: what it owns, who founded and runs it, smaller holders.
+// {id: {s: [name | [name, id], ...], f: [founder, ...], c: [chief executive, since], h: [[holder, %, year | null], ...]}}
+const more = {};
+{
+  const byPlain = new Map();
+  for (const n of nodesRaw) if (!n[6]) { const k = norm(n[1]).join(' '); if (k && !byPlain.has(k)) byPlain.set(k, n[0]); }
+  const ownedBy = new Map(); for (const l of links) if (!l[3] && l[8] !== 'X') (ownedBy.get(l[1]) || ownedBy.set(l[1], new Set()).get(l[1])).add(l[0]);
+  const put = (q, k, v) => { const id = qToId.get(q); if (id && v && v.length && !(ids.get(id) || [])[6]) (more[id] = more[id] || {})[k] = v; };
+  for (const [q, x] of Object.entries(wd.extra || {})) {
+    const id = qToId.get(q); if (!id) continue;
+    const own = norm(ids.get(id)[1]).join(' '), seen = new Set([own]), list = [];
+    for (const name of x.sub || []) {
+      const k = norm(name).join(' '); if (!k || seen.has(k) || list.length >= 18) continue; seen.add(k);
+      const t = byPlain.get(k);
+      if (t && t !== id && (ownedBy.get(t) || new Set()).size && !ownedBy.get(t).has(id)) continue;   // the atlas knows another owner
+      if (t && (ownedBy.get(id) || new Set()).has(t)) continue;                                       // recorded the wrong way round
+      list.push(t && t !== id ? [name, t] : name);
+    }
+    put(q, 's', list); put(q, 'f', x.fo); put(q, 'c', x.ceo);
+  }
+  for (const [q, hs] of Object.entries(wd.minor || {})) { const id = qToId.get(q), own = ownedBy.get(id) || new Set(); put(q, 'h', hs.filter(h => !own.has(byPlain.get(norm(h[0]).join(' ')))).slice(0, 6)); }
+}
+console.log('more about companies: ' + Object.keys(more).length);
+const {list: brands, errors: brandErrors} = require('./brands')({file: path.join(DATA_DIR, 'brands.txt'), ids, nodesRaw, ext, amap, markets, verbose: process.env.VERBOSE});
+if (brandErrors.length && !process.env.GITHUB_ACTIONS) process.exit(1);
 const extCount = Object.keys(ext).length;
-console.log(`automatic layer: ${extCount} entities (${extCount - orgAdded} listed companies, ${orgAdded} owners), ${wdLinks} ownership links from Wikidata (${undated} without a start year)` + (skipped.length ? `; ${skipped.length} left out for want of a country: ${skipped.slice(0, 8).join(', ')}` : ''));
+const listedExt = Object.values(ext).filter(x => x.s).length;
+console.log(`automatic layer: ${extCount} entities (${listedExt} listed companies, ${extCount - listedExt} owners), ${wdLinks} ownership links from Wikidata (${undated} without a start year)` + (skipped.length ? `; ${skipped.length} left out for want of a country: ${skipped.slice(0, 8).join(', ')}` : ''));
 if (markets) {
   const ai = markets.cols.indexOf('a'); let cleared = 0;
   for (const r of markets.rows) if (r[ai] && !ids.has(r[ai])) { r[ai] = 0; cleared++; }
@@ -281,7 +342,7 @@ if (news && news.v === 1) {
     return n / Math.max(1, wa.size + wb.size - n) >= 0.35;
   };
   const days = Object.keys(news.days || {}).sort().reverse().slice(0, 7);
-  const byDay = new Map(days.map(d => [d, {d, moves:(news.days[d].moves || []).map(r => ({s:r.s, n:r.n, cc:r.cc, a:r.a && ids.has(r.a) ? r.a : 0, m:r.m, d1:r.d1, w1:r.w1, m1:r.m1, dv:r.dv})), items:[]}]));
+  const byDay = new Map(days.map(d => [d, {d, moves:(news.days[d].moves || []).map(r => ({s:r.s, n:r.n, cc:r.cc, a:remap(r.s) || (r.a && ids.has(r.a) ? r.a : 0), m:r.m, d1:r.d1, w1:r.w1, m1:r.m1, dv:r.dv})), items:[]}]));
   const perMover = new Map(); let kept = 0, dealsIn = 0, dealsKept = 0;
   for (const x of news.items || []) {
     const day = byDay.get(x.d), u = safe(x.u);
@@ -358,6 +419,10 @@ const DATA = {
   markets,
   news,
   ext,
+  wide: [...wide],
+  hold: holdings,
+  brands,
+  more,
   fin,
   nodes: nodesRaw,
   links,

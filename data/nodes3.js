@@ -90,7 +90,7 @@ module.exports = [
 ["volvo_cars","Volvo Cars","SE","auto","pvt",1927,0,3,"Swedish carmaker owned by Ford (1999–2010), then China's Geely ($1.8B).",""],
 ["geely","Geely Holding","CN","auto","pvu",1986,0,4,"Li Shufu's group: Volvo Cars, Polestar, Lotus, Zeekr and about 10% of Mercedes-Benz.","Li started out making refrigerator parts."],
 ["tata_motors","Tata Motors","IN","auto","pvt",1945,0,3,"India's largest commercial-vehicle maker and owner of Jaguar Land Rover; split into separate PV and CV companies in October 2025.",""],
-["iveco","Iveco Group","IT","auto","pvt",1975,0,3,"Italian truck and bus maker being bought by Tata Motors (€3.8B); its defence arm went to Leonardo.",""],
+["iveco","Iveco Group","IT","auto","pvt",1975,0,3,"Italian truck and bus maker; Tata Motors bought 89.42% in October 2026 (€3.8B offer). Its defence arm went to Leonardo.",""],
 ["maruti","Maruti Suzuki","IN","auto",[[1981,"psu"],[2002,"pvt"]],1981,0,3,"India's largest carmaker; began as a government company with Suzuki as a 26% partner (1982).","The Maruti 800 (1983) put a generation of Indian families on four wheels."],
 ["suzuki","Suzuki","JP","auto","pvt",1909,0,3,"Japanese small-car maker that earns much of its profit in India through Maruti.","Volkswagen bought 19.9% in 2009; Suzuki won it back through arbitration in 2015."],
 ["hyundai","Hyundai Motor","KR","auto","pvt",1967,0,4,"Korean carmaker that rescued Kia (1998), bought Boston Dynamics (2021) and listed its Indian arm in a $3.3B IPO (2024).",""],
@@ -192,7 +192,7 @@ module.exports = [
 ["allergan","Allergan","IE","pharma","pvt",1948,2020,3,"Botox maker; Pfizer's $160B deal collapsed (2016); bought by AbbVie for $63B (2020).",""],
 ["abbvie","AbbVie","US","pharma","pvt",2013,0,4,"Humira maker spun out of Abbott (2013); bought Allergan for $63B (2020).",""],
 ["jnj","Johnson & Johnson","US","pharma","pvt",1886,0,4,"Healthcare giant that spun off its consumer arm Kenvue in 2023.",""],
-["kenvue","Kenvue","US","cons","pvt",2023,0,3,"Band-Aid and Tylenol maker spun out of J&J; Kimberly-Clark agreed to buy it for $48.7B (pending).",""],
+["kenvue","Kenvue","US","cons",[[2023,"pvt"],[2026,"pvu"]],2023,0,3,"Band-Aid and Tylenol maker spun out of J&J in 2023; bought by Kimberly-Clark for $48.7B in November 2026.",""],
 ["kimberly","Kimberly-Clark","US","cons","pvt",1872,0,3,"Kleenex and Huggies maker buying Kenvue.",""],
 ["roche","Roche","CH","pharma","pvt",1896,0,4,"Swiss drugmaker controlled by the Hoffmann and Oeri families; bought out Genentech for $46.8B (2009).","Novartis held a third of Roche's voting shares for 20 years and sold them back for $20.7B (2021)."],
 ["genentech","Genentech","US","pharma","pvu",1976,0,3,"The first biotech company; wholly owned by Roche since 2009.",""],
@@ -202,7 +202,7 @@ module.exports = [
 ["lilly","Eli Lilly","US","pharma","pvt",1876,0,5,"Mounjaro and Zepbound maker; the most valuable drug company in the world.","The Lilly Endowment, its founding family's charity, still owns about 10%."],
 ["takeda","Takeda","JP","pharma","pvt",1781,0,4,"Japan's largest drugmaker, founded in Osaka in 1781; bought Shire for $62B (2019).",""],
 ["shire","Shire","IE","pharma","pvt",1986,2019,3,"Rare-disease drugmaker bought by Takeda for $62B, the largest overseas takeover by a Japanese company.",""],
-["sunpharma","Sun Pharma","IN","pharma","pvt",1983,0,3,"India's largest drugmaker; bought Ranbaxy from Daiichi Sankyo (2015).","Dilip Shanghvi started it with ₹10,000 and five psychiatric drugs."],
+["sunpharma","Sun Pharma","IN","pharma","pvt",1983,0,3,"India's largest drugmaker; bought Ranbaxy from Daiichi Sankyo (2015) and Organon ($11.75B, December 2026).","Dilip Shanghvi started it with ₹10,000 and five psychiatric drugs."],
 ["ranbaxy","Ranbaxy","IN","pharma","pvt",1961,2015,3,"India's first global drugmaker; Daiichi Sankyo bought control for $4.6B (2008) before US bans over falsified data.","Daiichi later won a ₹3,500 crore arbitration award against the Singh brothers who sold it."],
 ["daiichi","Daiichi Sankyo","JP","pharma","pvt",2005,0,4,"Japanese drugmaker that bought, then sold, Ranbaxy.",""],
 ["fortis_health","Fortis Healthcare","IN","health","pvt",1996,0,2,"Hospital chain founded by the Singh brothers; Malaysia's IHH took control in 2018.",""],
@@ -250,5 +250,5 @@ module.exports = [
 ["zomato","Eternal (Zomato)","IN","ret","pvt",2008,0,3,"Food delivery and quick commerce (Blinkit); renamed Eternal in 2025.","Started as Foodiebay, a restaurant-menu website."],
 ["blinkit","Blinkit","IN","ret","pvu",2013,0,2,"Quick-commerce app bought by Zomato for about $570M (2022).",""],
 ["swiggy","Swiggy","IN","ret","pvt",2014,0,3,"Food and grocery delivery company; Prosus is the largest investor; listed in November 2024.",""],
-["deliveryhero","Delivery Hero","DE","ret","pvt",2011,0,3,"Berlin-based food-delivery group; Uber agreed to buy it for $14.8B (July 2026).",""]
+["deliveryhero","Delivery Hero","DE","ret","pvt",2011,0,3,"Berlin-based food-delivery group; Uber's $14.8B offer closed with 87% of the shares in November 2026 and awaits regulators.",""]
 ];
